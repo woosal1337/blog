@@ -10,12 +10,12 @@ export function generateStaticParams() {
 	return fame.map((person) => ({ slug: person.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
 	params,
 }: {
-	params: { slug: string };
-}): Metadata {
-	const person = getFamePerson(params.slug);
+	params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+	const person = getFamePerson((await params).slug);
 	if (!person) return {};
 	return createPageMetadata({
 		title: person.name,
@@ -24,12 +24,12 @@ export function generateMetadata({
 	});
 }
 
-export default function FamePersonPage({
+export default async function FamePersonPage({
 	params,
 }: {
-	params: { slug: string };
+	params: Promise<{ slug: string }>;
 }) {
-	const person = getFamePerson(params.slug);
+	const person = getFamePerson((await params).slug);
 	if (!person) notFound();
 
 	return (

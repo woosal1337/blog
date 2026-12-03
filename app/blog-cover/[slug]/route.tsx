@@ -11,10 +11,11 @@ export function generateStaticParams() {
 
 export async function GET(
 	_request: Request,
-	{ params }: { params: { slug: string } },
+	{ params }: { params: Promise<{ slug: string }> },
 ) {
-	const post = await getPostMeta(params.slug);
-	const title = post?.title ?? params.slug;
+	const { slug } = await params;
+	const post = await getPostMeta(slug);
+	const title = post?.title ?? slug;
 
 	const svg = await generateContour(title, "#f5f5f5");
 	const dataUri = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;

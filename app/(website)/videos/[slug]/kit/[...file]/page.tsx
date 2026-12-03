@@ -20,7 +20,7 @@ import { notFound } from "next/navigation";
 import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
 
-type KitPageProps = { params: { slug: string; file: string[] } };
+type KitPageProps = { params: Promise<{ slug: string; file: string[] }> };
 
 export async function generateStaticParams() {
 	const episodes = await getAllEpisodes();
@@ -34,7 +34,7 @@ export async function generateStaticParams() {
 	);
 }
 
-async function loadKitPage(params: KitPageProps["params"]) {
+async function loadKitPage(params: Awaited<KitPageProps["params"]>) {
 	const episodes = await getAllEpisodes();
 	const episode = episodes.find((e) => e.slug === params.slug);
 	if (!episode?.kit) return null;
@@ -51,7 +51,7 @@ async function loadKitPage(params: KitPageProps["params"]) {
 export async function generateMetadata({
 	params,
 }: KitPageProps): Promise<Metadata> {
-	const loaded = await loadKitPage(params);
+	const loaded = await loadKitPage(await params);
 	if (!loaded) return {};
 
 	const { episode, file } = loaded;
@@ -122,7 +122,7 @@ function asCodeBlock(source: string, language: string): string {
 }
 
 export default async function KitFilePage({ params }: KitPageProps) {
-	const loaded = await loadKitPage(params);
+	const loaded = await loadKitPage(await params);
 	if (!loaded) notFound();
 
 	const { episode, kit, file, source } = loaded;

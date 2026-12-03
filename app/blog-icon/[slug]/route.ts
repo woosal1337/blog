@@ -10,9 +10,10 @@ export function generateStaticParams() {
 
 export async function GET(
 	request: Request,
-	{ params }: { params: { slug: string } },
+	{ params }: { params: Promise<{ slug: string }> },
 ) {
-	const post = await getPostMeta(params.slug);
+	const { slug } = await params;
+	const post = await getPostMeta(slug);
 	if (!post) {
 		return Response.redirect(new URL("/favicon.svg?v=7", request.url), 307);
 	}
