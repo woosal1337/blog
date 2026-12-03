@@ -1,4 +1,4 @@
-import { BioProse, BioTerm } from "@/components/blocks/bio-prose";
+import { BioProse } from "@/components/blocks/bio-prose";
 import { FameShelf } from "@/components/blocks/fame-shelf";
 import { LabOrbit } from "@/components/blocks/lab-orbit";
 import { SocialIcons } from "@/components/blocks/social-icons";
@@ -74,11 +74,7 @@ export default async function HomePage() {
 				<BioProse>
 					<ProfileLockup
 						name="ege (e/acc)"
-						tagline={
-							<>
-								<BioTerm id="ai">AI</BioTerm> engineer at Refik Anadol Studio
-							</>
-						}
+						tagline="AI engineer at Refik Anadol Studio"
 					/>
 				</BioProse>
 
@@ -93,9 +89,7 @@ export default async function HomePage() {
 						</IconLink>
 						, working where code meets large scale{" "}
 						<span className={em}>generative</span> art while contributing to{" "}
-						<span className={em}>open source</span> on the side.{" "}
-						<BioTerm id="before">Before that</BioTerm>, payments, stealth
-						fintech, and newsroom.
+						<span className={em}>open source</span> on the side.
 					</p>
 				</BioProse>
 

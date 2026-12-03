@@ -7,7 +7,6 @@ export type BioLogo = {
 };
 
 export const BIO_TERMS: Record<string, BioLogo[]> = {
-	ai: [{ name: "artificial intelligence" }],
 	university: [
 		{ name: "Medipol, MSc", href: "https://www.medipol.edu.tr/", mono: true },
 		{ name: "Medipol, BSc", href: "https://www.medipol.edu.tr/", mono: true },
@@ -51,14 +50,5 @@ export const BIO_TERMS: Record<string, BioLogo[]> = {
 			href: "https://refikanadolstudio.com/",
 			iconSrc: "/icons/refikanadol.gif",
 		},
-	],
-	before: [
-		{
-			name: "Ahlatcı Holding",
-			href: "https://www.ahlatci.com.tr/",
-			mono: true,
-		},
-		{ name: "Anadolu Ajansı", href: "https://aa.com.tr/", mono: true },
-		{ name: "Etrapay", href: "https://www.etrapay.com/", mono: true },
 	],
 };
