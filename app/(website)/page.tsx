@@ -72,10 +72,7 @@ export default async function HomePage() {
 			<WebsiteJsonLd />
 			<div className="mx-auto max-w-column px-6 pt-16 sm:pt-28">
 				<BioProse>
-					<ProfileLockup
-						name="ege (e/acc)"
-						tagline="AI engineer at Refik Anadol Studio"
-					/>
+					<ProfileLockup name="ege (e/acc)" tagline="AI, research" />
 				</BioProse>
 
 				<BioProse className="mt-7 space-y-4 font-ui text-[16px] leading-[1.65]">
