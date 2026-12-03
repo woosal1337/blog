@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
 	title: "Shelf",
-	description: "Books on Ege Vusal Chelebi's shelf.",
+	description: "Books on ege (e/acc)'s shelf.",
 	socialDescription: "Books on my shelf.",
 	path: "/wall",
 });

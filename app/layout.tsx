@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	applicationName: SITE_NAME,
 	title: {
-		default: "Ege Vusal Chelebi — AI Engineer, Developer, and Researcher",
-		template: "%s · Ege Vusal Chelebi",
+		default: "ege (e/acc) — AI Engineer, Developer, and Researcher",
+		template: "%s · ege (e/acc)",
 	},
 	description: SITE_DESCRIPTION,
 	alternates: {
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 				url: SITE_IMAGE,
 				width: 1200,
 				height: 630,
-				alt: "Ege Vusal Chelebi — AI engineer, developer, and researcher",
+				alt: "ege (e/acc) — AI engineer, developer, and researcher",
 			},
 		],
 	},
