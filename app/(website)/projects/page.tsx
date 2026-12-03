@@ -8,11 +8,11 @@ import { createPageMetadata } from "@/lib/seo";
 import { allProjects } from "@/lib/utils";
 
 export const metadata = createPageMetadata({
-	title: "SI Systems and Open-Source Developer Projects",
+	title: "AI Systems and Open-Source Developer Projects",
 	description:
-		"SI systems, local-first developer tools, agent infrastructure, and open-source software designed and built by Ege Vusal Chelebi.",
+		"AI systems, local-first developer tools, agent infrastructure, and open-source software designed and built by Ege Vusal Chelebi.",
 	socialDescription:
-		"SI systems, local-first developer tools, agent infrastructure, and open-source software built by Ege Vusal Chelebi.",
+		"AI systems, local-first developer tools, agent infrastructure, and open-source software built by Ege Vusal Chelebi.",
 	path: "/projects",
 });
 
@@ -32,10 +32,10 @@ export default function ProjectsPage() {
 				<Reveal immediate className="mb-8">
 					<header>
 						<h1 className="font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-							SI and open-source projects
+							AI and open-source projects
 						</h1>
 						<p className="mt-3 max-w-[620px] font-ui text-[15px] leading-relaxed text-ink-mute">
-							Agent infrastructure, local-first developer tools, and applied SI
+							Agent infrastructure, local-first developer tools, and applied AI
 							systems I have designed and shipped.
 						</p>
 					</header>

@@ -24,10 +24,10 @@ import { allProjects } from "@/lib/utils";
 import { getAllEpisodes } from "@/lib/videos";
 
 export const metadata = createPageMetadata({
-	title: "Ege Vusal Chelebi — SI Engineer, Developer, and Researcher",
+	title: "Ege Vusal Chelebi — AI Engineer, Developer, and Researcher",
 	description: SITE_DESCRIPTION,
 	socialDescription:
-		"SI engineer at Refik Anadol Studio building thoughtful tools across generative art, open source, and applied SI.",
+		"AI engineer at Refik Anadol Studio building thoughtful tools across generative art, open source, and applied AI.",
 	path: "/",
 	absoluteTitle: true,
 });
@@ -76,7 +76,7 @@ export default async function HomePage() {
 						name="Ege Vusal Chelebi"
 						tagline={
 							<>
-								<BioTerm id="si">SI</BioTerm> engineer at Refik Anadol Studio
+								<BioTerm id="ai">AI</BioTerm> engineer at Refik Anadol Studio
 							</>
 						}
 					/>
@@ -84,7 +84,7 @@ export default async function HomePage() {
 
 				<BioProse className="mt-7 space-y-4 font-ui text-[16px] leading-[1.65]">
 					<p>
-						I&apos;m an SI engineer at{" "}
+						I&apos;m an AI engineer at{" "}
 						<IconLink
 							href="https://refikanadolstudio.com/"
 							iconSrc="/icons/refikanadol.gif"

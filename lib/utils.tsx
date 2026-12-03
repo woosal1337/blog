@@ -41,13 +41,13 @@ export const formattedDate = (date: string) =>
 
 export const workExperience = [
 	{
-		title: "SI Engineer",
+		title: "AI Engineer",
 		company: "Refik Anadol Studio",
 		url: "https://refikanadolstudio.com/",
 		type: "full-time",
 		period: "2026-now",
 		description:
-			"Media arts and SI studio pioneering generative SI and data-driven artworks.",
+			"Media arts and AI studio pioneering generative AI and data-driven artworks.",
 		tags: ["ai", "generative", "media arts"],
 		active: true,
 	},
@@ -67,7 +67,7 @@ export const workExperience = [
 		url: "https://aa.com.tr/",
 		type: "contract",
 		period: "2025",
-		description: "SI-driven system designs and integrations.",
+		description: "AI-driven system designs and integrations.",
 		tags: ["ai", "system design", "consulting"],
 		active: false,
 	},
@@ -249,7 +249,7 @@ export const allProjects: Array<{
 	},
 	{
 		name: "Pulsar",
-		desc: "SI-powered real-time market intelligence platform for stocks and currencies.",
+		desc: "AI-powered real-time market intelligence platform for stocks and currencies.",
 		href: "https://pulsar.investments",
 		logo: "/pulsar-logo.png",
 		logoInverts: true,
@@ -258,7 +258,7 @@ export const allProjects: Array<{
 	},
 	{
 		name: "Clinora",
-		desc: "SI-powered call center platform with voice agents.",
+		desc: "AI-powered call center platform with voice agents.",
 		href: "https://clinora.ai",
 		logo: "/clinora-logo.png",
 		logoInverts: true,
@@ -267,7 +267,7 @@ export const allProjects: Array<{
 	},
 	{
 		name: "Learnity",
-		desc: "SI-powered learning platform where students collaborate.",
+		desc: "AI-powered learning platform where students collaborate.",
 		href: "https://learnity.ai",
 		logo: "/learnity-logo.png",
 		external: true,
@@ -275,7 +275,7 @@ export const allProjects: Array<{
 	},
 	{
 		name: "meclis",
-		desc: "A personal advisory board of SI personas. Route decisions through Paul Graham, Seth Godin and Robert Greene.",
+		desc: "A personal advisory board of AI personas. Route decisions through Paul Graham, Seth Godin and Robert Greene.",
 		href: "https://github.com/woosal1337/meclis",
 		logo: "/meclis-logo.png",
 		external: true,

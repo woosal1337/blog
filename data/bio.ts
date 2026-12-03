@@ -7,7 +7,7 @@ export type BioLogo = {
 };
 
 export const BIO_TERMS: Record<string, BioLogo[]> = {
-	si: [{ name: "superintelligence" }],
+	ai: [{ name: "artificial intelligence" }],
 	university: [
 		{ name: "Medipol, MSc", href: "https://www.medipol.edu.tr/", mono: true },
 		{ name: "Medipol, BSc", href: "https://www.medipol.edu.tr/", mono: true },
