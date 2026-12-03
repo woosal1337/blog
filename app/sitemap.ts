@@ -4,6 +4,8 @@ import { absoluteUrl } from "@/lib/seo";
 import { getAllEpisodes, kitFileHref, listKitFiles } from "@/lib/videos";
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const staticRoutes = [
 		"",

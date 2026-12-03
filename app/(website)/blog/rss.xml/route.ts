@@ -1,6 +1,8 @@
 import { getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/seo";
 
+export const dynamic = "force-static";
+
 const FEED_TITLE = "ege (e/acc) · AI Engineering Blog";
 const FEED_DESCRIPTION =
 	"Essays on AI agents, context engineering, local-first software, developer tools, memory systems, and applied research.";
