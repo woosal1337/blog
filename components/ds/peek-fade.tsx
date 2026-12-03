@@ -14,7 +14,7 @@ export function PeekFade({
 	return (
 		<div
 			aria-hidden="true"
-			{...({ inert: "" } as unknown as React.HTMLAttributes<HTMLDivElement>)}
+			inert
 			className={cn(
 				"pointer-events-none relative h-24 select-none overflow-hidden",
 				className,
