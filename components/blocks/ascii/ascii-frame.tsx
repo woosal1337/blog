@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 import type * as React from "react";
 
 type AsciiFrameProps = React.HTMLAttributes<HTMLDivElement> & {
-	hostRef: React.RefObject<HTMLDivElement>;
-	canvasRef: React.RefObject<HTMLCanvasElement>;
+	hostRef: React.RefObject<HTMLDivElement | null>;
+	canvasRef: React.RefObject<HTMLCanvasElement | null>;
 	label?: string;
 };
 
