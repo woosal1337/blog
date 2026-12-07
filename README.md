@@ -17,7 +17,7 @@ A dark, editorial personal site — writing, projects, and a reading shelf — b
 - MDX blog with a left-rail table of contents, callouts, and per-post chrome.
 - Post banners generated from the title — a deterministic contour mark (`lib/contour.ts`), no manual cover images.
 - Liquid-glass circular controls and frosted-glass tags.
-- A single contour identity mark drives the logo and favicons.
+- A single contour identity mark drives the logo and the post icons. The favicons show the marker avatar.
 
 ## Stack
 
