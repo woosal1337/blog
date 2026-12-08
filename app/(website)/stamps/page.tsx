@@ -8,8 +8,7 @@ import {
 	StampRing,
 	StampVisa,
 } from "@/components/blocks/stamps";
-import { BackButton } from "@/components/ds/back-button";
-import { Section, Shell } from "@/components/ds/shell";
+import { ListHeader } from "@/components/ds/list-header";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -70,28 +69,23 @@ const SWATCHES = [
 
 export default function StampsPage() {
 	return (
-		<Section>
-			<Shell width="column">
-				<BackButton className="mb-8" />
-				<div className="grid gap-4 sm:grid-cols-2">
-					{SWATCHES.map((s) => (
-						<div
-							key={s.name}
-							className="flex flex-col items-center rounded-[12px] border border-line px-4 pb-4 pt-8"
-						>
+		<>
+			<ListHeader title="Stamps" />
+			<div className="tiles">
+				{SWATCHES.map((s) => (
+					<div key={s.name} className="pb-2l">
+						<div className="flex aspect-[2/3] items-center justify-center overflow-hidden bg-paper-2">
 							<div
 								style={{ transform: `rotate(${s.rot}deg)` }}
 								className={s.tone}
 							>
 								{s.el}
 							</div>
-							<p className="mt-6 self-start font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute">
-								{s.name}
-							</p>
 						</div>
-					))}
-				</div>
-			</Shell>
-		</Section>
+						<p className="caps px-pad pt-1l">{s.name}</p>
+					</div>
+				))}
+			</div>
+		</>
 	);
 }

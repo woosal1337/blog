@@ -1,11 +1,6 @@
-import { type LabChip, LabChipRow } from "@/components/blocks/lab-chip-row";
-import { OrbitField } from "@/components/blocks/lab-orbit";
-import { BackButton } from "@/components/ds/back-button";
-import { Reveal } from "@/components/ds/reveal";
-import { Section, Shell } from "@/components/ds/shell";
+import { SmartLink, TierLink } from "@/components/ds/smart-link";
+import { TextPage } from "@/components/ds/text-page";
 import { createPageMetadata } from "@/lib/seo";
-import { Computer } from "lucide-react";
-import Image from "next/image";
 
 export const metadata = createPageMetadata({
 	title: "Lab",
@@ -25,167 +20,8 @@ type LabItem = {
 	bleed?: boolean;
 	code?: string;
 	pc?: boolean;
-	chips?: LabChip[];
+	chips?: Array<{ name: string; href: string }>;
 };
-
-function faviconFor(href: string): string | undefined {
-	try {
-		const host = new URL(href).hostname.replace(/^www\./, "");
-		return `https://www.google.com/s2/favicons?domain=${host}&sz=64`;
-	} catch {
-		return undefined;
-	}
-}
-
-function TilePlaceholder() {
-	return (
-		<svg
-			viewBox="0 0 64 64"
-			className="size-full text-ink-mute"
-			aria-hidden="true"
-		>
-			{[9, 16, 23].map((r, k) => (
-				<circle
-					key={r}
-					cx="32"
-					cy="32"
-					r={r}
-					fill="none"
-					stroke="currentColor"
-					strokeWidth="1"
-					opacity={0.85 - k * 0.25}
-				/>
-			))}
-		</svg>
-	);
-}
-
-function TileFrame() {
-	return (
-		<div
-			className="pointer-events-none absolute inset-0 rounded-[10px] border border-white/10"
-			aria-hidden="true"
-		/>
-	);
-}
-
-function Tile({ name, href, iconHref, image, bleed, code, pc }: LabItem) {
-	const favicon = faviconFor(iconHref ?? href ?? "");
-	return (
-		<div className="relative grid size-12 shrink-0 place-items-center">
-			{pc ? (
-				<div className="relative grid size-10 place-items-center rounded-[10px] bg-white/[0.03]">
-					<Computer
-						className="size-4 text-ink-mute"
-						strokeWidth={1.5}
-						aria-hidden="true"
-					/>
-					<TileFrame />
-				</div>
-			) : code ? (
-				<div className="relative grid size-10 place-items-center rounded-[10px] bg-white/[0.03]">
-					<span className="font-mono text-[11px] leading-none tracking-tight text-ink-mute">
-						{code}
-					</span>
-					<TileFrame />
-				</div>
-			) : image ? (
-				<div className="relative size-10 overflow-hidden rounded-[10px]">
-					<Image
-						src={image}
-						alt={name}
-						fill
-						sizes="40px"
-						className="object-cover"
-					/>
-					<TileFrame />
-				</div>
-			) : favicon && bleed ? (
-				<div className="relative size-10 overflow-hidden rounded-[10px]">
-					{/* eslint-disable-next-line @next/next/no-img-element */}
-					<img
-						src={favicon}
-						alt=""
-						width={40}
-						height={40}
-						loading="lazy"
-						className="size-full object-cover"
-					/>
-					<TileFrame />
-				</div>
-			) : favicon ? (
-				<div className="relative grid size-10 place-items-center rounded-[10px] bg-white">
-					{/* eslint-disable-next-line @next/next/no-img-element */}
-					<img
-						src={favicon}
-						alt=""
-						width={24}
-						height={24}
-						loading="lazy"
-						className="size-6"
-					/>
-					<TileFrame />
-				</div>
-			) : (
-				<div className="relative grid size-10 place-items-center rounded-[10px] bg-white/[0.03] p-2">
-					<TilePlaceholder />
-					<TileFrame />
-				</div>
-			)}
-		</div>
-	);
-}
-
-function LabRow(item: LabItem) {
-	const { name, desc, href, chips } = item;
-	const classes =
-		"-mx-3 flex items-center justify-between gap-6 rounded-[10px] px-3 py-3 transition-colors duration-200 ease-house";
-	if (chips && chips.length > 0) {
-		return (
-			<LabChipRow name={name} desc={desc} chips={chips} className={classes}>
-				<Tile {...item} />
-			</LabChipRow>
-		);
-	}
-	const inner = (
-		<>
-			<div className="min-w-0 flex-1">
-				<p className="font-ui text-[15px] font-medium text-ink">{name}</p>
-				{desc && (
-					<p className="mt-1 font-ui text-[14px] leading-snug text-ink-mute">
-						{desc}
-					</p>
-				)}
-			</div>
-			<Tile {...item} />
-		</>
-	);
-	if (!href) return <div className={classes}>{inner}</div>;
-	return (
-		<a
-			href={href}
-			target="_blank"
-			rel="noopener noreferrer"
-			className={`${classes} hover:bg-white/[0.02]`}
-		>
-			{inner}
-		</a>
-	);
-}
-
-function LabGroup({
-	children,
-	first = false,
-}: {
-	children: React.ReactNode;
-	first?: boolean;
-}) {
-	return (
-		<div className={first ? undefined : "mt-10 border-t border-line pt-10"}>
-			<div className="flex flex-col">{children}</div>
-		</div>
-	);
-}
 
 const AGENTS: LabItem[] = [
 	{
@@ -315,51 +151,66 @@ const KNOWLEDGE: LabItem[] = [
 	},
 ];
 
+const GROUPS = [
+	{ id: "agents", label: "Agents", items: AGENTS },
+	{ id: "skills", label: "Skills", items: SKILLS },
+	{ id: "homelab", label: "Homelab", items: HOMELAB },
+	{ id: "knowledge", label: "Knowledge", items: KNOWLEDGE },
+];
+
+function LabRow({ name, desc, href, code, chips }: LabItem) {
+	return (
+		<li>
+			<p>
+				{href ? <TierLink href={href}>{name}</TierLink> : name}
+				{code && <span className="text-ink-mute"> {code}</span>}
+			</p>
+			{desc && <p className="text-ink-soft">{desc}</p>}
+			{chips && chips.length > 0 && (
+				<p className="text-ink-soft">
+					{chips.map((chip, index) => (
+						<span key={chip.href}>
+							{index > 0 && ", "}
+							<SmartLink href={chip.href} className="link">
+								{chip.name}
+							</SmartLink>
+						</span>
+					))}
+				</p>
+			)}
+		</li>
+	);
+}
+
 export default function LabPage() {
 	return (
-		<Section>
-			<Shell width="column">
-				<BackButton className="mb-8" />
-				<Reveal immediate>
-					<header className="mb-10">
-						<h1 className="font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-							The lab
-						</h1>
-						<p className="mt-3 font-ui text-[15px] leading-relaxed text-ink-mute">
-							The agents, skills, and knowledge tools I use every day.
-						</p>
-						<div className="group relative mt-6 h-[190px] overflow-hidden rounded-[14px] border border-line bg-[#060606]">
-							<OrbitField />
-						</div>
-					</header>
-				</Reveal>
-
-				<div className="mt-12">
-					<LabGroup first>
-						{AGENTS.map((row) => (
-							<LabRow key={row.name} {...row} />
+		<TextPage
+			side={
+				<ul className="flex flex-col gap-[10px]">
+					{GROUPS.map((group) => (
+						<li key={group.id}>
+							<TierLink href={`#${group.id}`}>{group.label}</TierLink>
+						</li>
+					))}
+				</ul>
+			}
+		>
+			<h1 className="caps">The lab</h1>
+			<p className="max-w-[73ch] text-ink-soft">
+				The agents, skills, and knowledge tools I use every day.
+			</p>
+			{GROUPS.map((group) => (
+				<section key={group.id} className="max-w-[73ch]">
+					<h2 id={group.id} className="caps pb-1l pt-3l">
+						{group.label}
+					</h2>
+					<ul className="flex flex-col gap-1l pl-indent">
+						{group.items.map((item) => (
+							<LabRow key={item.name} {...item} />
 						))}
-					</LabGroup>
-
-					<LabGroup>
-						{SKILLS.map((row) => (
-							<LabRow key={row.name} {...row} />
-						))}
-					</LabGroup>
-
-					<LabGroup>
-						{HOMELAB.map((row) => (
-							<LabRow key={row.name} {...row} />
-						))}
-					</LabGroup>
-
-					<LabGroup>
-						{KNOWLEDGE.map((row) => (
-							<LabRow key={row.name} {...row} />
-						))}
-					</LabGroup>
-				</div>
-			</Shell>
-		</Section>
+					</ul>
+				</section>
+			))}
+		</TextPage>
 	);
 }

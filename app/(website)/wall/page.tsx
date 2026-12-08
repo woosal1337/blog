@@ -1,7 +1,6 @@
 import { BooksShelf } from "@/components/blocks/books-shelf";
-import { BackButton } from "@/components/ds/back-button";
-import { Reveal } from "@/components/ds/reveal";
-import { Section, Shell } from "@/components/ds/shell";
+import { TileRow } from "@/components/ds/tile-row";
+import { fame } from "@/data/fame";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -13,16 +12,19 @@ export const metadata = createPageMetadata({
 
 export default function WallPage() {
 	return (
-		<Section>
-			<Shell width="column">
-				<BackButton className="mb-8" />
-				<Reveal immediate>
-					<h1 className="font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-						Shelf
-					</h1>
-				</Reveal>
-				<BooksShelf className="mt-10" />
-			</Shell>
-		</Section>
+		<>
+			<BooksShelf title="Shelf" />
+			<TileRow
+				title="Wall of fame"
+				items={fame.map((person) => ({
+					href: `/wall/${person.slug}`,
+					label: person.name,
+					image: person.portrait,
+					alt: person.portraitAlt,
+					position: person.portraitPosition,
+					imageClassName: "grayscale",
+				}))}
+			/>
+		</>
 	);
 }

@@ -1,4 +1,4 @@
-const EM = "font-serif text-[1.06em] italic text-ink-soft";
+const EM = "italic";
 
 const LINES: Array<[string, string, string]> = [
 	["Lost in the ", "contours", "."],
@@ -25,7 +25,7 @@ export function NotFoundLine() {
 		<>
 			<p
 				id="nf-line"
-				className="mt-4 font-ui text-[16px] text-ink-mute"
+				className="text-ink-soft"
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: static site-owned strings
 				dangerouslySetInnerHTML={{ __html: lineHtml(LINES[0]) }}
 			/>
