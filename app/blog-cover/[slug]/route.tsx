@@ -17,7 +17,7 @@ export async function GET(
 	const post = await getPostMeta(slug);
 	const title = post?.title ?? slug;
 
-	const svg = await generateContour(title, "#f5f5f5");
+	const svg = await generateContour(title, "#000000");
 	const dataUri = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
 	return new ImageResponse(
@@ -28,13 +28,11 @@ export async function GET(
 				display: "flex",
 				alignItems: "center",
 				justifyContent: "center",
-				backgroundColor: "#0a0a0a",
-				backgroundImage:
-					"radial-gradient(circle at 50% 46%, rgba(255,255,255,0.05), rgba(255,255,255,0) 60%)",
+				backgroundColor: "#ffffff",
 			}}
 		>
 			{/* eslint-disable-next-line @next/next/no-img-element */}
-			<img src={dataUri} width={440} height={440} alt="" />
+			<img src={dataUri} width={380} height={380} alt="" />
 		</div>,
 		{
 			width: 1200,

@@ -18,7 +18,7 @@ export async function GET(
 		return Response.redirect(new URL("/favicon.png?v=9", request.url), 307);
 	}
 
-	const svg = await generateContour(post.title, "#f5f5f5", {
+	const svg = await generateContour(post.title, "#000000", {
 		nonScalingStroke: true,
 		strokeWidth: 0.3,
 	});

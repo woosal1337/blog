@@ -1,6 +1,4 @@
-import { EntryRow } from "@/components/ds/entry-row";
-import { PostGlyph } from "@/components/ds/post-glyph";
-import { SectionLabel } from "@/components/ds/section-label";
+import { TierLink } from "@/components/ds/smart-link";
 import { getAllPosts } from "@/lib/blog";
 
 function overlap(left: string[] = [], right: string[] = []): number {
@@ -29,25 +27,20 @@ export async function RelatedPosts({ currentSlug }: { currentSlug: string }) {
 	if (related.length === 0) return null;
 
 	return (
-		<aside
-			className="not-prose mt-16 border-t border-line pt-10"
-			aria-labelledby="related-writing"
-		>
-			<SectionLabel>
-				<span id="related-writing">Related writing</span>
-			</SectionLabel>
-			<div className="mt-4 flex flex-col">
+		<aside className="not-prose mt-3l" aria-labelledby="related-writing">
+			<h2 id="related-writing" className="caps border-t border-ink pt-1l">
+				Related writing
+			</h2>
+			<ul className="flex flex-col gap-1l pl-indent pt-1l">
 				{related.map((post) => (
-					<EntryRow
-						key={post.slug}
-						href={`/blog/${post.slug}`}
-						title={post.title}
-						meta={post.seoDescription ?? post.summary}
-						bareIcon
-						icon={<PostGlyph slug={post.slug} />}
-					/>
+					<li key={post.slug}>
+						<TierLink href={`/blog/${post.slug}`}>{post.title}</TierLink>
+						<span className="block text-ink-soft">
+							{post.seoDescription ?? post.summary}
+						</span>
+					</li>
 				))}
-			</div>
+			</ul>
 		</aside>
 	);
 }

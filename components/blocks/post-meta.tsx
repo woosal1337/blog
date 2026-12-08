@@ -1,10 +1,7 @@
-"use client";
-
-import { Tag } from "@/components/ds/tag";
+import { Diamond } from "@/components/ds/glyphs";
+import { getAllPostsWithHidden, getHeadings } from "@/lib/blog";
 import { formatPostDate, formatTag } from "@/lib/blog-utils";
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
 interface PostMetaProps {
 	meta: {
@@ -19,74 +16,67 @@ interface PostMetaProps {
 	};
 }
 
-const WORDS_PER_MINUTE = 220;
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-export function PostMeta({ meta }: PostMetaProps) {
-	const [readingMinutes, setReadingMinutes] = useState<number | undefined>(
-		meta.readingMinutes,
+/**
+ * The head of a post: the title, one line of facts, the summary, then the
+ * sections as lettered links. The cover is in the left column of the layout.
+ */
+export async function PostMeta({ meta }: PostMetaProps) {
+	const post = (await getAllPostsWithHidden()).find(
+		(item) => item.title === meta.title,
 	);
-
-	useEffect(() => {
-		if (meta.readingMinutes) return;
-		const article = document.querySelector("article");
-		if (!article) return;
-		const text = article.textContent ?? "";
-		const words = text.trim().split(/\s+/).filter(Boolean).length;
-		setReadingMinutes(Math.max(1, Math.round(words / WORDS_PER_MINUTE)));
-	}, [meta.readingMinutes]);
+	const minutes = meta.readingMinutes ?? post?.readingMinutes;
+	const sections = post
+		? getHeadings(post.slug)
+				.filter((heading) => heading.level === 2)
+				.slice(0, LETTERS.length)
+		: [];
 
 	return (
-		<header className="not-prose mb-10">
-			<p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-ui text-[13px] text-ink-mute">
+		<header className="not-prose !max-w-none pb-1l">
+			<h1 className="caps">{meta.title}</h1>
+			<p className="text-ink-soft">
 				<time dateTime={meta.date}>{formatPostDate(meta.date)}</time>
 				{meta.updated && meta.updated !== meta.date ? (
 					<>
-						<span className="text-line">·</span>
-						<span>
-							Updated{" "}
-							<time dateTime={meta.updated}>
-								{formatPostDate(meta.updated)}
-							</time>
-						</span>
+						{" · Updated "}
+						<time dateTime={meta.updated}>{formatPostDate(meta.updated)}</time>
 					</>
 				) : null}
-				{readingMinutes ? (
-					<>
-						<span className="text-line">·</span>
-						<span>{readingMinutes} min read</span>
-					</>
-				) : null}
-				<span className="text-line">·</span>
-				<Link
-					href="/about"
-					rel="author"
-					className="text-ink-mute transition-colors duration-200 ease-house hover:text-ink"
-				>
+				{minutes ? ` · ${minutes} min read` : null}
+				{" · "}
+				<Link href="/about" rel="author" className="link">
 					ege (e/acc)
 				</Link>
 			</p>
-			<h1 className="mt-4 font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-				{meta.title}
-			</h1>
-			{meta.tags && meta.tags.length > 0 && (
-				<div className="mt-5 flex flex-wrap gap-2">
-					{meta.tags.map((tag) => (
-						<Tag key={tag}>{formatTag(tag)}</Tag>
+			<p className="mt-1l max-w-[60ch] pl-indent">{meta.summary}</p>
+			{sections.length > 0 && (
+				<ul className="mt-1l pl-indent">
+					{sections.map((section, index) => (
+						<li key={section.id}>
+							<a
+								href={`#${section.id}`}
+								className="flex min-h-[27px] items-center md:min-h-6"
+							>
+								<Diamond />
+								<span className="line-clamp-1">
+									{LETTERS[index]}·{section.text} »
+								</span>
+							</a>
+						</li>
 					))}
-				</div>
+				</ul>
 			)}
-			{meta.cover ? (
-				<div className="relative mt-8 aspect-[1200/628] overflow-hidden rounded-[14px] border border-line bg-paper-2">
-					<Image
-						src={meta.cover}
-						alt={meta.coverAlt ?? meta.title}
-						fill
-						priority
-						sizes="(max-width: 1024px) 100vw, 680px"
-						className="object-cover"
-					/>
-				</div>
-			) : null}
+			{meta.tags && meta.tags.length > 0 && (
+				<Link
+					href="/blog"
+					className="mt-1l flex items-center justify-between gap-2u border-y border-ink py-1l"
+				>
+					<span>{meta.tags.map((tag) => formatTag(tag)).join(", ")}</span>
+					<span aria-hidden="true">»</span>
+				</Link>
+			)}
 		</header>
 	);
 }

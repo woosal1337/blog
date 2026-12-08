@@ -16,30 +16,17 @@ export function Quote({
 	source,
 	className,
 }: QuoteProps) {
-	const body = quote ?? children;
 	return (
-		<figure
-			className={cn(
-				"not-prose my-8 rounded-[16px] border border-line bg-white/[0.02] px-7 py-8 sm:px-10 sm:py-10",
-				className,
-			)}
-		>
-			<blockquote className="font-serif text-[22px] leading-[1.5] text-ink sm:text-[24px] [&_p]:m-0 [&_p]:inline [&_p]:font-serif [&_p]:text-ink [&_p]:[font-size:inherit] [&_p]:[line-height:inherit]">
-				<span aria-hidden="true" className="text-[1.05em] text-ink-soft">
-					“
-				</span>
-				{body}
-				<span aria-hidden="true" className="text-[1.05em] text-ink-soft">
-					”
-				</span>
+		<figure className={cn("pl-indent", className)}>
+			<blockquote className="italic [&_p]:m-0 [&_p]:inline">
+				“{quote ?? children}”
 			</blockquote>
 			{(author || source) && (
-				<figcaption className="mt-6 font-serif text-[16px] text-ink-soft">
-					<span aria-hidden="true">— </span>
-					{author}
+				<figcaption className="mt-hl text-ink-soft">
+					— {author}
 					{source ? (
 						<>
-							, <em className="italic">{source}</em>
+							, <em>{source}</em>
 						</>
 					) : null}
 				</figcaption>

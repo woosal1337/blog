@@ -1,58 +1,43 @@
 "use client";
 
-import Link from "next/link";
+import { Tile } from "@/components/ds/tile";
 import { usePathname } from "next/navigation";
 
 export type PostNavItem = {
 	slug: string;
 	title: string;
+	line: string;
 };
 
+const ROW = 4;
+
+/** The row below a post: the posts nearest to it in time. */
 export function PostFooterNav({ posts }: { posts: PostNavItem[] }) {
-	const pathname = usePathname();
-	const slug = pathname?.split("/").filter(Boolean).pop();
+	const slug = usePathname().split("/").filter(Boolean).pop();
 	const index = posts.findIndex((post) => post.slug === slug);
+	if (index < 0) return null;
 
-	const newer = index > 0 ? posts[index - 1] : null;
-	const older =
-		index >= 0 && index < posts.length - 1 ? posts[index + 1] : null;
-
-	if (!newer && !older) return null;
+	const start = Math.max(0, Math.min(index - 2, posts.length - ROW - 1));
+	const near = posts
+		.slice(start, start + ROW + 1)
+		.filter((post) => post.slug !== slug)
+		.slice(0, ROW);
+	if (near.length === 0) return null;
 
 	return (
-		<div className="mx-auto max-w-column px-6">
-			<div className="mb-16 mt-4 grid grid-cols-1 gap-6 border-t border-line pt-8 sm:grid-cols-2">
-				{older ? (
-					<Link
-						href={`/blog/${older.slug}`}
-						className="group flex flex-col gap-1"
-					>
-						<span className="font-ui text-[12px] text-ink-mute">
-							<span aria-hidden="true">←</span> Previous
-						</span>
-						<span className="font-ui text-[14px] text-ink-soft transition-colors duration-200 ease-house group-hover:text-ink">
-							{older.title}
-						</span>
-					</Link>
-				) : (
-					<span className="hidden sm:block" />
-				)}
-				{newer ? (
-					<Link
-						href={`/blog/${newer.slug}`}
-						className="group flex flex-col items-end gap-1 text-right"
-					>
-						<span className="font-ui text-[12px] text-ink-mute">
-							Next <span aria-hidden="true">→</span>
-						</span>
-						<span className="font-ui text-[14px] text-ink-soft transition-colors duration-200 ease-house group-hover:text-ink">
-							{newer.title}
-						</span>
-					</Link>
-				) : (
-					<span className="hidden sm:block" />
-				)}
+		<section className="after-detail">
+			<h2 className="caps px-pad py-1l">More writing</h2>
+			<div className="tiles">
+				{near.map((post) => (
+					<Tile
+						key={post.slug}
+						href={`/blog/${post.slug}`}
+						name={post.title}
+						line={post.line}
+						image={`/blog-cover/${post.slug}`}
+					/>
+				))}
 			</div>
-		</div>
+		</section>
 	);
 }

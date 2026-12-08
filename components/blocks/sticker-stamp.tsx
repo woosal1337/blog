@@ -197,7 +197,7 @@ export function StickerStamp({
 		<div className="relative">
 			<div
 				ref={boxRef}
-				className="opacity-80 transition-opacity duration-400 ease-house"
+				className="opacity-80 transition-opacity duration-300 ease-out"
 				style={{
 					transform: `rotate(${tilt}deg)`,
 					opacity: live ? 0 : undefined,
@@ -208,7 +208,7 @@ export function StickerStamp({
 			<div
 				ref={hostRef}
 				aria-hidden="true"
-				className="absolute transition-opacity duration-400 ease-house"
+				className="absolute transition-opacity duration-300 ease-out"
 				style={{
 					inset: -CURL_PAD,
 					opacity: live ? 1 : 0,

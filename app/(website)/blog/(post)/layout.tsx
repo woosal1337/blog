@@ -1,15 +1,17 @@
+import { PostCover } from "@/components/blocks/post-cover";
 import { PostFooterNav } from "@/components/blocks/post-footer-nav";
 import { PostStamp } from "@/components/blocks/post-stamp";
-import { PostToc } from "@/components/blocks/post-toc";
-import { PostTopBar } from "@/components/blocks/post-top-bar";
-import { ReadingProgress } from "@/components/blocks/reading-progress";
-import { getAllPosts, getAllPostsWithHidden } from "@/lib/blog";
+import { formatPostDate, getAllPosts, getAllPostsWithHidden } from "@/lib/blog";
 
 export default async function PostLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
 	const posts = await getAllPosts();
-	const items = posts.map((post) => ({ slug: post.slug, title: post.title }));
+	const items = posts.map((post) => ({
+		slug: post.slug,
+		title: post.title,
+		line: formatPostDate(post.date),
+	}));
 	const stampEntries = (await getAllPostsWithHidden()).map((post) => ({
 		slug: post.slug,
 		date: post.date,
@@ -17,22 +19,16 @@ export default async function PostLayout({
 
 	return (
 		<>
-			<ReadingProgress />
-			<div className="overflow-x-clip">
-				<div className="relative mx-auto max-w-column px-6 py-14 sm:py-20">
-					<aside className="absolute right-full top-0 hidden h-full w-[260px] pr-10 xl:block">
-						<div className="sticky top-24">
-							<PostToc />
-						</div>
-					</aside>
-					<PostTopBar />
-					<article className="w-full min-w-0">
-						{children}
-						<div className="mt-20 flex justify-center">
-							<PostStamp entries={stampEntries} />
-						</div>
-					</article>
+			<div className="detail detail--bleed">
+				<div className="detail-media">
+					<PostCover />
 				</div>
+				<article className="detail-text prose min-w-0">
+					{children}
+					<div className="!mt-4l flex justify-center">
+						<PostStamp entries={stampEntries} />
+					</div>
+				</article>
 			</div>
 			<PostFooterNav posts={items} />
 		</>

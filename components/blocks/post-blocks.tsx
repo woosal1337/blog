@@ -1,23 +1,19 @@
+import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
 type CalloutKind = "note" | "tip" | "warn" | "danger" | "lvl-up";
 
-const CALLOUT_PRESETS: Record<CalloutKind, { label: string }> = {
-	note: { label: "Note" },
-	tip: { label: "Tip" },
-	warn: { label: "Warning" },
-	danger: { label: "Danger" },
-	"lvl-up": { label: "Level up" },
-};
-
-const PANEL =
-	"my-7 rounded-[14px] border border-line bg-transparent p-5 sm:p-6";
-
-const LABEL =
-	"flex items-center gap-2 font-ui text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-soft";
+const CALLOUT_PRESETS: Record<CalloutKind, { label: string; alert?: boolean }> =
+	{
+		note: { label: "Note" },
+		tip: { label: "Tip" },
+		warn: { label: "Warning", alert: true },
+		danger: { label: "Danger", alert: true },
+		"lvl-up": { label: "Level up" },
+	};
 
 const BODY =
-	"mt-2.5 font-ui text-[15px] leading-[1.6] text-ink [&_a]:underline [&_a]:decoration-line [&_a]:underline-offset-[3px] [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_p]:my-2 [&_p]:text-[15px] [&_p]:text-ink";
+	"pl-indent text-ink-soft [&>:first-child]:mt-hl [&>:last-child]:mb-0";
 
 interface CalloutProps {
 	kind?: CalloutKind;
@@ -25,20 +21,17 @@ interface CalloutProps {
 	children: ReactNode;
 }
 
+/** A labeled note: the label on one line, then the text with an indent. */
 export function Callout({ kind = "note", title, children }: CalloutProps) {
 	const preset = CALLOUT_PRESETS[kind];
 	return (
-		<div className={PANEL}>
-			<p className={LABEL}>
-				{preset.label}
-				{title ? (
-					<span className="font-normal normal-case tracking-normal text-ink-mute">
-						{title}
-					</span>
-				) : null}
+		<aside>
+			<p className={cn("!mb-0", preset.alert && "text-highlight")}>
+				<span className="caps">{preset.label}</span>
+				{title ? ` · ${title}` : null}
 			</p>
 			<div className={BODY}>{children}</div>
-		</div>
+		</aside>
 	);
 }
 
@@ -63,31 +56,20 @@ interface DetailsProps {
 	children: ReactNode;
 }
 
+/** A row that opens: a rule above and below, the mark at the right. */
 export function Details({ summary, children }: DetailsProps) {
 	return (
-		<details className={`group ${PANEL}`}>
-			<summary
-				className={`cursor-pointer list-none transition-colors duration-200 ease-house hover:text-ink [&::-webkit-details-marker]:hidden ${LABEL}`}
-			>
-				<svg
-					width="12"
-					height="12"
-					viewBox="0 0 12 12"
-					fill="none"
-					aria-hidden="true"
-					className="shrink-0 text-ink-mute transition-transform duration-200 ease-house group-open:rotate-90"
-				>
-					<path
-						d="m4.5 3 3 3-3 3"
-						stroke="currentColor"
-						strokeWidth="1.5"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-					/>
-				</svg>
+		<details className="group border-y border-ink">
+			<summary className="flex cursor-pointer list-none items-center justify-between gap-2u py-1l [&::-webkit-details-marker]:hidden">
 				{summary}
+				<span
+					aria-hidden="true"
+					className="transition-transform duration-200 group-open:rotate-90"
+				>
+					»
+				</span>
 			</summary>
-			<div className={BODY}>{children}</div>
+			<div className={cn(BODY, "pb-1l")}>{children}</div>
 		</details>
 	);
 }
