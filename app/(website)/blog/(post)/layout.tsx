@@ -18,19 +18,21 @@ export default async function PostLayout({
 	return (
 		<>
 			<ReadingProgress />
-			<div className="relative mx-auto max-w-column px-6 py-14 sm:py-20">
-				<aside className="absolute right-full top-0 hidden h-full w-[260px] pr-10 xl:block">
-					<div className="sticky top-24">
-						<PostToc />
-					</div>
-				</aside>
-				<PostTopBar />
-				<article className="w-full min-w-0">
-					{children}
-					<div className="mt-20 flex justify-center">
-						<PostStamp entries={stampEntries} />
-					</div>
-				</article>
+			<div className="overflow-x-clip">
+				<div className="relative mx-auto max-w-column px-6 py-14 sm:py-20">
+					<aside className="absolute right-full top-0 hidden h-full w-[260px] pr-10 xl:block">
+						<div className="sticky top-24">
+							<PostToc />
+						</div>
+					</aside>
+					<PostTopBar />
+					<article className="w-full min-w-0">
+						{children}
+						<div className="mt-20 flex justify-center">
+							<PostStamp entries={stampEntries} />
+						</div>
+					</article>
+				</div>
 			</div>
 			<PostFooterNav posts={items} />
 		</>
