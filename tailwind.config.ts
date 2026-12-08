@@ -1,100 +1,66 @@
 import type { Config } from "tailwindcss";
 import animations from "tailwindcss-animate";
 
+// Courier New is a system font on macOS, iOS and Windows. Courier Prime is the
+// web font for a device that does not have it.
+const mono = ['"Courier New"', "var(--font-mono)", "Courier", "monospace"];
+
+// One text style for the whole site: the size and the line height change at
+// 768px only (see --fs and --lh in globals.css).
+const base: [string, { lineHeight: string }] = [
+	"var(--fs)",
+	{ lineHeight: "var(--lh)" },
+];
+
 const config = {
 	darkMode: ["class"],
 	content: [
-		"./pages/**/*.{ts,tsx}",
 		"./components/**/*.{ts,tsx}",
 		"./app/**/*.{ts,tsx,mdx}",
-		"./src/**/*.{ts,tsx}",
 		"./mdx-components.tsx",
 	],
 	prefix: "",
 	theme: {
-		container: {
-			center: true,
-			padding: "22px",
-			screens: {
-				"2xl": "1120px",
-			},
-		},
 		extend: {
 			fontFamily: {
-				sans: [
-					"var(--font-geist-mono)",
-					"JetBrains Mono",
-					"ui-monospace",
-					"SFMono-Regular",
-					"Menlo",
-					"Consolas",
-					"monospace",
-				],
-				ui: [
-					"var(--font-geist-sans)",
-					"ui-sans-serif",
-					"system-ui",
-					"-apple-system",
-					"Segoe UI",
-					"sans-serif",
-				],
-				serif: ["Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
-				mono: [
-					"var(--font-geist-mono)",
-					"JetBrains Mono",
-					"ui-monospace",
-					"SFMono-Regular",
-					"Menlo",
-					"Consolas",
-					"monospace",
-				],
+				sans: mono,
+				ui: mono,
+				mono,
+				serif: ["var(--font-serif)", "Georgia", '"Times New Roman"', "serif"],
 			},
-
 			fontSize: {
-				meta: [
-					"12px",
-					{ lineHeight: "1.33337", letterSpacing: "0.14em", fontWeight: "400" },
-				],
-				caption: ["12px", { lineHeight: "1.4", letterSpacing: "0.01em" }],
-				label: [
-					"12px",
-					{ lineHeight: "1.33337", letterSpacing: "0.14em", fontWeight: "500" },
-				],
-				footnote: ["13.5px", { lineHeight: "1.55", letterSpacing: "0" }],
-				body: ["15px", { lineHeight: "1.7", letterSpacing: "0" }],
-				subhead: ["18px", { lineHeight: "1.5", letterSpacing: "-0.01em" }],
-				eyebrow: [
-					"clamp(18px, 2vw, 22px)",
-					{
-						lineHeight: "1.3",
-						letterSpacing: "-0.01em",
-						fontWeight: "500",
-					},
-				],
-				title: [
-					"clamp(22px, 3vw, 28px)",
-					{
-						lineHeight: "1.2",
-						letterSpacing: "-0.015em",
-						fontWeight: "600",
-					},
-				],
-				headline: [
-					"clamp(30px, 5vw, 40px)",
-					{
-						lineHeight: "1.08",
-						letterSpacing: "-0.02em",
-						fontWeight: "600",
-					},
-				],
-				display: [
-					"clamp(34px, 6vw, 52px)",
-					{
-						lineHeight: "1.04",
-						letterSpacing: "-0.025em",
-						fontWeight: "600",
-					},
-				],
+				base,
+				meta: base,
+				caption: base,
+				label: base,
+				footnote: base,
+				body: base,
+				subhead: base,
+				eyebrow: base,
+				title: base,
+				headline: base,
+				display: base,
+			},
+			// The typewriter grid: `u` is one character wide, `l` is one line high.
+			spacing: {
+				"1u": "var(--u)",
+				"2u": "calc(var(--u) * 2)",
+				"3u": "calc(var(--u) * 3)",
+				"4u": "calc(var(--u) * 4)",
+				"5u": "calc(var(--u) * 5)",
+				"6u": "calc(var(--u) * 6)",
+				"8u": "calc(var(--u) * 8)",
+				hl: "calc(var(--lh) / 2)",
+				"1l": "var(--lh)",
+				"2l": "calc(var(--lh) * 2)",
+				"3l": "calc(var(--lh) * 3)",
+				"4l": "calc(var(--lh) * 4)",
+				"5l": "calc(var(--lh) * 5)",
+				"6l": "calc(var(--lh) * 6)",
+				indent: "var(--indent)",
+				pad: "var(--pad)",
+				wide: "var(--pad-wide)",
+				header: "var(--header-h)",
 			},
 			colors: {
 				border: "rgb(var(--border) / <alpha-value>)",
@@ -130,14 +96,6 @@ const config = {
 					DEFAULT: "rgb(var(--card) / <alpha-value>)",
 					foreground: "rgb(var(--card-foreground) / <alpha-value>)",
 				},
-				link: "rgb(var(--link) / <alpha-value>)",
-				action: {
-					DEFAULT: "rgb(var(--action) / <alpha-value>)",
-					hover: "rgb(var(--action-hover) / <alpha-value>)",
-					active: "rgb(var(--action-active) / <alpha-value>)",
-				},
-				tertiary: "rgb(var(--tertiary) / <alpha-value>)",
-				raised: "rgb(var(--raised) / <alpha-value>)",
 				paper: "rgb(var(--paper) / <alpha-value>)",
 				"paper-2": "rgb(var(--paper-2) / <alpha-value>)",
 				"paper-3": "rgb(var(--paper-3) / <alpha-value>)",
@@ -146,6 +104,8 @@ const config = {
 				"ink-mute": "rgb(var(--ink-mute) / <alpha-value>)",
 				line: "rgb(var(--line) / <alpha-value>)",
 				"line-strong": "rgb(var(--line-strong) / <alpha-value>)",
+				highlight: "rgb(var(--highlight) / <alpha-value>)",
+				success: "rgb(var(--success) / <alpha-value>)",
 			},
 			borderRadius: {
 				none: "0px",
@@ -157,51 +117,12 @@ const config = {
 				"2xl": "0px",
 				"3xl": "0px",
 				full: "0px",
-				pill: "0px",
-			},
-			boxShadow: {
-				story: "none",
-				"story-hover": "none",
-			},
-			maxWidth: {
-				shell: "1120px",
-				article: "720px",
-				wide: "1280px",
-				frame: "1120px",
-				column: "680px",
 			},
 			transitionTimingFunction: {
-				house: "cubic-bezier(0.16, 1, 0.3, 1)",
-				curtain: "cubic-bezier(0.4, 0, 0.6, 1)",
+				out: "cubic-bezier(0, 0, 0.58, 1)",
 			},
 			transitionDuration: {
 				"240": "240ms",
-				"400": "400ms",
-				"800": "800ms",
-			},
-			keyframes: {
-				"accordion-down": {
-					from: { height: "0" },
-					to: { height: "var(--radix-accordion-content-height)" },
-				},
-				"accordion-up": {
-					from: { height: "var(--radix-accordion-content-height)" },
-					to: { height: "0" },
-				},
-				barBounce: {
-					"0%, 100%": { height: "3px" },
-					"50%": { height: "12px" },
-				},
-				caretBlink: {
-					"0%, 49%": { opacity: "1" },
-					"50%, 100%": { opacity: "0" },
-				},
-			},
-			animation: {
-				"accordion-down": "accordion-down 0.2s ease-out",
-				"accordion-up": "accordion-up 0.2s ease-out",
-				"bar-bounce": "barBounce 0.6s ease-in-out infinite",
-				caret: "caretBlink 1.1s steps(1) infinite",
 			},
 		},
 	},

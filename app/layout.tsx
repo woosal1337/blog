@@ -1,5 +1,3 @@
-import { LowerTitle } from "@/components/ds/lower-title";
-import { SoundProvider } from "@/components/providers/sound-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { OA_COLLECTOR_URL, OA_TRACKING_KEY } from "@/lib/analytics";
@@ -10,10 +8,27 @@ import {
 	SITE_NAME,
 	SITE_URL,
 } from "@/lib/seo";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
+import { Courier_Prime, Libre_Caslon_Display } from "next/font/google";
 import "./globals.css";
+
+// The web font for a device that does not have Courier New. No preload: a
+// device that has Courier New does not download it.
+const mono = Courier_Prime({
+	subsets: ["latin", "latin-ext"],
+	weight: ["400", "700"],
+	style: ["normal", "italic"],
+	variable: "--font-mono",
+	display: "swap",
+	preload: false,
+});
+
+const serif = Libre_Caslon_Display({
+	subsets: ["latin"],
+	weight: "400",
+	variable: "--font-serif",
+	display: "swap",
+});
 
 export const viewport: Viewport = {
 	width: "device-width",
@@ -88,7 +103,7 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={`dark ${GeistSans.variable} ${GeistMono.variable}`}
+			className={`${mono.variable} ${serif.variable}`}
 			suppressHydrationWarning
 		>
 			<head>
@@ -100,23 +115,16 @@ export default function RootLayout({
 				/>
 			</head>
 			<body>
-				<LowerTitle />
-				<div
-					aria-hidden="true"
-					className="pointer-events-none fixed inset-0 z-[100] opacity-[0.06]"
-					style={{ backgroundImage: "url(/grain.png)" }}
-				/>
 				<ThemeProvider
 					attribute="class"
-					defaultTheme="dark"
-					forcedTheme="dark"
+					defaultTheme="light"
+					forcedTheme="light"
 					enableSystem={false}
 					storageKey="chele.bi.theme"
 					disableTransitionOnChange
 				>
 					<TooltipProvider>{children}</TooltipProvider>
 				</ThemeProvider>
-				<SoundProvider />
 			</body>
 		</html>
 	);
