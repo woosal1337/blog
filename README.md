@@ -9,14 +9,14 @@
 
 Personal blog and portfolio of [Ege Vusal Chelebi](https://www.chele.bi) ([@woosal1337](https://x.com/woosal1337)).
 
-A dark, editorial personal site — writing, projects, and a reading shelf — built with Next.js 14 (App Router), MDX, Tailwind CSS, and Biome, deployed to Cloudflare Workers as a static export.
+A light, typewriter-set personal site — writing, projects, and a reading shelf — built with Next.js 14 (App Router), MDX, Tailwind CSS, and Biome, deployed to Cloudflare Workers as a static export.
 
 ## Highlights
 
-- Editorial dark theme: Geist Sans for reading, Geist Mono for code, hairline borders, one motion curve.
-- MDX blog with a left-rail table of contents, callouts, and per-post chrome.
+- One text style: Courier New, with Courier Prime as the web font. Space sits on a grid of characters and lines.
+- MDX blog: each post shows its cover in the left half, and its sections as lettered links.
 - Post banners generated from the title — a deterministic contour mark (`lib/contour.ts`), no manual cover images.
-- Liquid-glass circular controls and frosted-glass tags.
+- A menu sheet with search, and a detail page for each post, episode and person.
 - A single contour identity mark drives the logo and the post icons. The favicons show the marker avatar.
 
 ## Stack

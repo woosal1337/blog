@@ -20,7 +20,7 @@ Package manager is **Bun**. Runtime requires Node >= 20.
 - **`app/layout.tsx`** — Root layout wraps everything in ThemeProvider and TooltipProvider, plus the site analytics from `lib/analytics.ts`.
 - **`app/(website)/`** — Main route group: home (`page.tsx`), blog, projects, videos, about. The website layout sets site-wide metadata.
 - **`app/(website)/videos/`** — YouTube episodes. Each episode is `(episode)/<slug>/page.mdx` with an exported `meta` (video id, chapters, sources, kit), discovered by `lib/videos.ts` the way `lib/blog.ts` discovers posts. `[slug]/kit/[...file]` renders the episode's kit — the files under the repo-root `videos/<dir>/` folder that the YouTube description links to — as pages at build time via `next-mdx-remote`. Keep `videos/` as the single source of truth; the published description URL points at it.
-- **`components/`** — organized into `ds/` (design-system primitives), `blocks/` (domain-specific: post chrome, polaroids, contribution graph), `ui/` (shadcn/ui primitives), `hooks/`, and `providers/` (theme provider wrapping `next-themes`).
+- **`components/`** — organized into `ds/` (design-system primitives), `blocks/` (domain-specific: post head, episode blocks, book shelf, stamps), `ui/` (shadcn/ui primitives), `hooks/`, and `providers/` (theme provider wrapping `next-themes`).
 - **`data/`** — static data files (`books.ts`).
 - **`lib/utils.tsx`** — `cn()` class merge helper, navigation items, career timeline, changelog entries, and project definitions. This is the central data file for site content.
 - **`mdx-components.tsx`** — custom MDX overrides (responsive images via `next/image`, external link icons).
@@ -28,8 +28,11 @@ Package manager is **Bun**. Runtime requires Node >= 20.
 ## Key Conventions
 
 - Path alias: `@/*` maps to project root.
-- Dark-only editorial design system. Body and UI use Geist Sans; code uses Geist Mono. Surfaces are near-black with 1px hairline borders.
-- CSS variables hold RGB triplets consumed as `rgb(var(--x) / <alpha>)` in Tailwind. Light and dark are both first-class, `class` strategy via `next-themes`, default `system`.
+- Light-only typewriter design system. All text has one style: Courier New, with Courier Prime as the web font for a device that does not have Courier New. The size is 13px/16px from 768px, and 14px/18px on a phone. Uppercase and indents make the hierarchy.
+- Space sits on a grid. Horizontal space is a multiple of one character (`--u`, Tailwind `1u` to `8u`). Vertical space is a multiple of one line (`--lh`, Tailwind `1l` to `6l`). `--pad` and `--pad-wide` are the two page paddings.
+- The name in the header and the footer comes from one constant, `WORDMARK` in `components/ds/wordmark.tsx`. It uses the serif face Libre Caslon Display.
+- Three page types: the list page (`FilterGrid`, `Tile`), the detail page (`.detail` in `globals.css`: media in the left half, text in the right half), and the text page (`TextPage`: side column, center column).
+- CSS variables hold RGB triplets consumed as `rgb(var(--x) / <alpha>)` in Tailwind. The theme is forced to `light` in `app/layout.tsx`. No radius, no shadow, no gradient.
 - Reusable primitives live in `components/ds/` (direct file imports, no barrel). Compose these before inventing new components.
 - UI components follow shadcn/ui patterns with Radix UI primitives. Config in `components.json`.
 - Biome is used instead of ESLint/Prettier. Notable disabled rules: `noNonNullAssertion`, `noForEach`, `noArrayIndexKey`, `noSvgWithoutTitle`, `useButtonType`.
@@ -38,10 +41,10 @@ Package manager is **Bun**. Runtime requires Node >= 20.
 
 ## Animation Approach
 
-Motion uses one easing curve `cubic-bezier(0.16, 1, 0.3, 1)`, scroll reveals play once (`components/ds/reveal.tsx`), and filtering is instant.
+Motion is small. A link changes its color on hover, and its glyph blinks (`0.6s step-end`). A sheet moves in with `0.24s cubic-bezier(0, 0, 0.58, 1)`. An image fades in. A page change has no transition, and filtering is instant.
 
-- **CSS only** for nearly everything: hovers, the nav scrim, the gallery (scroll-snap), reveals.
-- **framer-motion** survives only in kept legacy components: polaroids, number ticker, contribution graph, github stars.
+- **CSS only** for hovers, the glyph blink, the image fade and the tile rows (scroll-snap). The sheets use Radix Dialog with `tailwindcss-animate`.
+- **framer-motion** survives only in kept legacy components that no page uses: polaroids, number ticker, contribution graph, github stars.
 - GSAP and animejs were removed from the project.
 
 ## SEO

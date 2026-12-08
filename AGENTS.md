@@ -22,7 +22,7 @@ Package manager is Bun. Runtime requires Node `>=20`.
 - `app/layout.tsx`, root layout. Wraps the app in providers and loads the site analytics from `lib/analytics.ts`.
 - `app/(website)/`, main website route group, including the homepage, blog, projects, and about routes.
 - `components/ds/`, local design-system primitives. Prefer these before creating new UI components.
-- `components/blocks/`, domain-specific blocks such as post chrome, polaroids, and contribution graph.
+- `components/blocks/`, domain-specific blocks such as the post head, the episode blocks, the book shelf and the stamps.
 - `components/ui/`, shadcn/ui-style primitives backed by Radix where applicable.
 - `components/providers/`, app providers, including theme support via `next-themes`.
 - `data/`, static data files.
@@ -44,22 +44,22 @@ Package manager is Bun. Runtime requires Node `>=20`.
 
 ## Design
 
-The site is a dark-only editorial system:
+The site is a light-only typewriter system:
 
-- Body and UI use Geist Sans; code uses Geist Mono.
-- The reading column is a fixed editorial width; surfaces are dark with hairline borders.
-- Preserve the established spacing, type, color, and motion rules.
-- Avoid generic marketing layouts and decorative UI that does not serve the content.
+- All text has one style: Courier New, with Courier Prime as the web font for a device that does not have Courier New.
+- Uppercase and indents make the hierarchy. Do not add a second text size or a second weight for a heading.
+- Space is a multiple of one character (`1u`) or one line (`1l`). Images have no radius, no border and no shadow.
+- The name in the header comes from `WORDMARK` in `components/ds/wordmark.tsx`.
+- Use the three page types before you make a new layout: the list page, the detail page and the text page.
 
 ## Animation
 
 Prefer CSS for animation and interaction:
 
-- Hover states, nav scrims, galleries, and reveal effects should generally stay CSS-only.
-- Use the established easing curve `cubic-bezier(0.16, 1, 0.3, 1)`.
-- Use existing durations: `100ms`, `240ms`, `300-400ms`, and `800ms`.
-- Scroll reveals should play once via `components/ds/reveal.tsx`.
-- `framer-motion` remains only for selected legacy components such as polaroids, number ticker, contribution graph, and GitHub stars.
+- A link changes its color on hover, and its glyph blinks.
+- A sheet moves in with `0.24s cubic-bezier(0, 0, 0.58, 1)`.
+- A page change has no transition. Filtering is instant.
+- `framer-motion` remains only for legacy components that no page uses: polaroids, number ticker, contribution graph, and GitHub stars.
 - Do not reintroduce GSAP or animejs.
 
 ## SEO
