@@ -1,11 +1,11 @@
-import { BackButton } from "@/components/ds/back-button";
-import { Section, Shell } from "@/components/ds/shell";
-import { outboundProps } from "@/lib/analytics";
+import { TierLink } from "@/components/ds/smart-link";
+import { SideLinks, TextPage } from "@/components/ds/text-page";
 import { rehypePrettyCodeOptions } from "@/lib/mdx-options.mjs";
 import { absoluteUrl } from "@/lib/seo";
 import {
 	formatBytes,
 	getAllEpisodes,
+	kitFileHref,
 	kitFileLanguage,
 	kitFileSlug,
 	listKitFiles,
@@ -149,57 +149,57 @@ export default async function KitFilePage({ params }: KitPageProps) {
 		},
 	});
 
+	const files = listKitFiles(kit.dir);
+	const repoFile = `${kit.repoUrl}/${file}`;
+
 	return (
-		<Section>
-			<Shell width="column">
-				<BackButton
-					href={`/videos/${episode.slug}`}
-					label="Back to the episode"
-					className="mb-8"
+		<TextPage
+			tabs={[
+				{
+					href: `/videos/${episode.slug}`,
+					label: `Episode ${String(episode.episode).padStart(2, "0")}`,
+				},
+				{
+					href: kitFileHref(episode.slug, file),
+					label: "The kit",
+					active: true,
+				},
+			]}
+			side={
+				<SideLinks
+					links={files.map((item) => ({
+						href: kitFileHref(episode.slug, item.path),
+						label: item.path,
+						active: item.path === file,
+					}))}
 				/>
-				<header className="mb-10">
-					<p className="font-ui text-[13px] text-ink-mute">
-						<Link
-							href={`/videos/${episode.slug}`}
-							className="transition-colors duration-200 ease-house hover:text-ink"
-						>
-							{episode.title}
-						</Link>
-						<span className="mx-2 text-line">/</span>
-						<span>kit</span>
-					</p>
-					<h1 className="mt-3 font-mono text-[clamp(20px,3vw,26px)] font-semibold leading-[1.2] tracking-tight text-ink">
-						{file}
-					</h1>
-					<p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-ui text-[13px] text-ink-mute">
-						<span>{formatBytes(Buffer.byteLength(source, "utf8"))}</span>
-						<span className="text-line">·</span>
-						<a
-							href={`${kit.repoUrl}/${file}`}
-							{...outboundProps(`${kit.repoUrl}/${file}`)}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="transition-colors duration-200 ease-house hover:text-ink"
-						>
-							Raw on GitHub ↗
-						</a>
-					</p>
-					{kit.blurbs?.[file] ? (
-						<p className="mt-4 font-ui text-[15px] leading-relaxed text-ink-soft">
-							{kit.blurbs[file]}
-						</p>
-					) : null}
-				</header>
-				<div className="w-full min-w-0">{content}</div>
-				<p className="mt-16 font-ui text-[13px] text-ink-mute">
-					<Link
-						href={`/videos/${episode.slug}`}
-						className="transition-colors duration-200 ease-house hover:text-ink"
-					>
-						← Back to the episode
+			}
+			aside={
+				<ul className="flex flex-col gap-[10px]">
+					<li>
+						<TierLink href={`/videos/${episode.slug}`}>
+							Back to the episode
+						</TierLink>
+					</li>
+					<li>
+						<TierLink href={repoFile}>Raw on GitHub</TierLink>
+					</li>
+				</ul>
+			}
+		>
+			<header className="pb-1l">
+				<h1 className="break-all">{file}</h1>
+				<p className="text-ink-soft">
+					{formatBytes(Buffer.byteLength(source, "utf8"))} ·{" "}
+					<Link href={`/videos/${episode.slug}`} className="link">
+						{episode.title}
 					</Link>
 				</p>
-			</Shell>
-		</Section>
+				{kit.blurbs?.[file] ? (
+					<p className="mt-1l max-w-[73ch] pl-indent">{kit.blurbs[file]}</p>
+				) : null}
+			</header>
+			<div className="prose w-full min-w-0 [&>*]:max-w-[73ch]">{content}</div>
+		</TextPage>
 	);
 }

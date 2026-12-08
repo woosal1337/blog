@@ -1,12 +1,24 @@
-import { BackButton } from "@/components/ds/back-button";
+import { EpisodeMedia } from "@/components/blocks/episode-media";
+import { getAllEpisodesWithHidden } from "@/lib/videos";
 
-export default function EpisodeLayout({
+export default async function EpisodeLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
+	const episodes = (await getAllEpisodesWithHidden()).map((episode) => ({
+		slug: episode.slug,
+		youtubeId: episode.youtubeId,
+		title: episode.title,
+		thumbnail: episode.thumbnail,
+		thumbnailAlt: episode.thumbnailAlt,
+		runtime: episode.runtime,
+	}));
+
 	return (
-		<div className="relative mx-auto max-w-column px-6 py-14 sm:py-20">
-			<BackButton className="mb-8" />
-			<article className="w-full min-w-0">{children}</article>
+		<div className="detail">
+			<div className="detail-media bg-ink md:flex md:items-center">
+				<EpisodeMedia episodes={episodes} />
+			</div>
+			<article className="detail-text prose min-w-0">{children}</article>
 		</div>
 	);
 }

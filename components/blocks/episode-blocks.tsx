@@ -1,7 +1,6 @@
-import { YouTubeFacade } from "@/components/blocks/youtube-facade";
-import { EntryRow } from "@/components/ds/entry-row";
+import { Diamond } from "@/components/ds/glyphs";
 import { IconLink } from "@/components/ds/icon-link";
-import { Tag } from "@/components/ds/tag";
+import { InfoList, InfoRow } from "@/components/ds/info-list";
 import { formatPostDate, formatTag } from "@/lib/blog-utils";
 import {
 	type EpisodeKit,
@@ -10,105 +9,68 @@ import {
 	formatBytes,
 	kitFileHref,
 	listKitFiles,
+	watchUrl,
 } from "@/lib/videos";
 import Link from "next/link";
 
-const heading =
-	"mb-3 mt-14 scroll-mt-24 font-ui text-[19px] font-semibold tracking-tight text-ink";
+const heading = "caps mt-3l border-t border-ink pb-1l pt-1l";
 
-function CodeGlyph() {
-	return (
-		<svg
-			width="16"
-			height="16"
-			viewBox="0 0 16 16"
-			fill="none"
-			aria-hidden="true"
-		>
-			<title>Code file</title>
-			<path
-				d="m6 5.5-2.5 2.5L6 10.5M10 5.5 12.5 8 10 10.5"
-				stroke="currentColor"
-				strokeWidth="1"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-			/>
-		</svg>
-	);
-}
-
-function LinkGlyph() {
-	return (
-		<svg
-			width="16"
-			height="16"
-			viewBox="0 0 16 16"
-			fill="none"
-			aria-hidden="true"
-		>
-			<title>External reference</title>
-			<path
-				d="M6.5 9.5 9.5 6.5M7 4.5l.9-.9a2.55 2.55 0 0 1 3.6 3.6l-.9.9M9 11.5l-.9.9a2.55 2.55 0 0 1-3.6-3.6l.9-.9"
-				stroke="currentColor"
-				strokeWidth="1"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-			/>
-		</svg>
-	);
-}
-
+/**
+ * The head of an episode: the title, one line of facts, the parts as
+ * lettered links, then the main button. The player is in the left column.
+ */
 export function EpisodeHeader({
 	meta,
 }: { meta: VideoEpisodeFrontmatter & { slug?: string } }) {
+	const parts = [
+		meta.chapters?.length ? { id: "chapters", label: "Chapters" } : null,
+		meta.kit ? { id: "kit", label: "The kit" } : null,
+		meta.sources?.length ? { id: "sources", label: "Sources" } : null,
+	].filter((part) => part !== null);
+
 	return (
-		<header className="not-prose mb-10">
-			<p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-ui text-[13px] text-ink-mute">
+		<header className="not-prose !max-w-none pb-1l">
+			<h1 className="caps">{meta.title}</h1>
+			<p className="text-ink-soft">
 				<time dateTime={meta.date}>{formatPostDate(meta.date)}</time>
-				<span className="text-line">·</span>
-				<span>{meta.runtime}</span>
-				<span className="text-line">·</span>
-				<Link
-					href="/about"
-					rel="author"
-					className="text-ink-mute transition-colors duration-200 ease-house hover:text-ink"
-				>
+				{` · ${meta.runtime} · `}
+				<Link href="/about" rel="author" className="link">
 					ege (e/acc)
 				</Link>
 			</p>
-			<h1 className="mt-4 font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-				{meta.title}
-			</h1>
-			{meta.tags && meta.tags.length > 0 && (
-				<div className="mt-5 flex flex-wrap gap-2">
-					{meta.tags.map((tag) => (
-						<Tag key={tag}>{formatTag(tag)}</Tag>
+			{parts.length > 0 && (
+				<ul className="mt-1l pl-indent">
+					{parts.map((part, index) => (
+						<li key={part.id}>
+							<a
+								href={`#${part.id}`}
+								className="flex min-h-[27px] items-center md:min-h-6"
+							>
+								<Diamond />
+								{"ABC"[index]}·{part.label} »
+							</a>
+						</li>
 					))}
-				</div>
+				</ul>
 			)}
-			<div className="mt-8">
-				<YouTubeFacade
-					videoId={meta.youtubeId}
-					title={meta.title}
-					thumbnail={meta.thumbnail}
-					thumbnailAlt={meta.thumbnailAlt}
-					runtime={meta.runtime}
-				/>
-			</div>
+			{meta.tags && meta.tags.length > 0 && (
+				<p className="mt-1l border-y border-ink py-1l">
+					{meta.tags.map((tag) => formatTag(tag)).join(", ")}
+				</p>
+			)}
+			{meta.youtubeId && (
+				<a
+					href={watchUrl(meta.youtubeId)}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="btn-fill mt-2l max-w-[448px]"
+				>
+					Watch on YouTube
+				</a>
+			)}
 		</header>
 	);
 }
-
-const CODE_EXTS = new Set([
-	"py",
-	"sh",
-	"js",
-	"ts",
-	"json",
-	"toml",
-	"yml",
-	"yaml",
-]);
 
 export async function EpisodeKitList({
 	slug,
@@ -143,52 +105,41 @@ export async function EpisodeKitList({
 		)
 		.sort(([a], [b]) => rank(`${a}/`) - rank(`${b}/`));
 
+	const row = (file: (typeof files)[number]) => (
+		<InfoRow
+			key={file.path}
+			href={kitFileHref(slug, file.path)}
+			title={file.name}
+			meta={kit.blurbs?.[file.path] ?? formatBytes(file.bytes)}
+		/>
+	);
+
 	return (
-		<section className="not-prose">
+		<section className="not-prose !max-w-none">
 			<h2 id="kit" className={heading}>
 				The kit
 			</h2>
-			<p className="mb-5 font-ui text-[15px] leading-relaxed text-ink-mute">
+			<p className="max-w-[60ch] pb-1l text-ink-soft">
 				{kit.intro ??
 					"Everything the episode promises in the description, in two folders: the skill you install, and the test data behind the numbers. Read it here or clone the folder."}
 			</p>
-			<div className="flex flex-col">
-				{top.map((file) => (
-					<EntryRow
-						key={file.path}
-						href={kitFileHref(slug, file.path)}
-						title={file.name}
-						icon={CODE_EXTS.has(file.ext) ? <CodeGlyph /> : undefined}
-						meta={kit.blurbs?.[file.path] ?? formatBytes(file.bytes)}
-					/>
-				))}
-			</div>
+			<InfoList>{top.map(row)}</InfoList>
 
 			{orderedGroups.map(([dir, groupFiles]) => (
-				<div key={dir} className="mt-8">
-					<p className="font-mono text-[13px] text-ink-soft">{dir}/</p>
-					{kit.blurbs?.[`${dir}/`] ? (
-						<p className="mt-1 mb-2 font-ui text-[13px] leading-relaxed text-ink-mute">
+				<div key={dir} className="mt-2l">
+					<p>{dir}/</p>
+					{kit.blurbs?.[`${dir}/`] && (
+						<p className="max-w-[60ch] text-ink-soft">
 							{kit.blurbs[`${dir}/`]}
 						</p>
-					) : (
-						<div className="mb-2" />
 					)}
-					<div className="flex flex-col border-l border-line pl-3">
-						{groupFiles.map((file) => (
-							<EntryRow
-								key={file.path}
-								href={kitFileHref(slug, file.path)}
-								title={file.name}
-								icon={CODE_EXTS.has(file.ext) ? <CodeGlyph /> : undefined}
-								meta={kit.blurbs?.[file.path] ?? formatBytes(file.bytes)}
-							/>
-						))}
+					<div className="mt-1l">
+						<InfoList>{groupFiles.map(row)}</InfoList>
 					</div>
 				</div>
 			))}
 
-			<p className="mt-8 font-ui text-[15px]">
+			<p className="mt-2l">
 				<IconLink href={kit.repoUrl}>The Kit</IconLink>
 			</p>
 		</section>
@@ -199,22 +150,20 @@ export function EpisodeSources({ sources }: { sources?: EpisodeSource[] }) {
 	if (!sources?.length) return null;
 
 	return (
-		<section className="not-prose">
+		<section className="not-prose !max-w-none">
 			<h2 id="sources" className={heading}>
 				Sources
 			</h2>
-			<div className="flex flex-col">
+			<InfoList>
 				{sources.map((source) => (
-					<EntryRow
+					<InfoRow
 						key={source.href}
 						href={source.href}
-						external
-						icon={<LinkGlyph />}
 						title={source.title}
 						meta={source.detail}
 					/>
 				))}
-			</div>
+			</InfoList>
 		</section>
 	);
 }

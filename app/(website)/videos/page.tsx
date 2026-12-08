@@ -1,9 +1,9 @@
-import { ShapeStudy } from "@/components/blocks/shape-study";
-import { BackButton } from "@/components/ds/back-button";
-import { EpisodeCard } from "@/components/ds/episode-card";
-import { Reveal } from "@/components/ds/reveal";
-import { Section, Shell } from "@/components/ds/shell";
+import { Feature } from "@/components/ds/feature";
+import { ListHeader } from "@/components/ds/list-header";
+import { SmartLink } from "@/components/ds/smart-link";
+import { Tile } from "@/components/ds/tile";
 import { VideoIndexJsonLd } from "@/components/seo/json-ld";
+import { formatPostDate } from "@/lib/blog-utils";
 import { createPageMetadata } from "@/lib/seo";
 import { getAllEpisodes } from "@/lib/videos";
 
@@ -16,14 +16,6 @@ export const metadata = createPageMetadata({
 	path: "/videos",
 });
 
-function cardDate(date: string): string {
-	return new Date(date).toLocaleDateString("en-US", {
-		month: "long",
-		day: "numeric",
-		year: "numeric",
-	});
-}
-
 export default async function VideosPage() {
 	const episodes = await getAllEpisodes();
 	const [latest, ...rest] = episodes;
@@ -31,67 +23,50 @@ export default async function VideosPage() {
 	return (
 		<>
 			<VideoIndexJsonLd episodes={episodes} />
-			<Section>
-				<Shell width="column">
-					<BackButton className="mb-8" />
-					<Reveal immediate className="mb-8">
-						<header>
-							<h1 className="font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-								Videos
-							</h1>
-							<p className="mt-3 max-w-[620px] font-ui text-[15px] leading-relaxed text-ink-mute">
-								Claim tests and deep dives on AI engineering and agents. Every
-								episode ships with what it was built on, so you can check the
-								work.
-							</p>
-						</header>
-					</Reveal>
-
-					<Reveal immediate className="mb-6">
-						<ShapeStudy study="orbit" className="h-[190px] sm:h-[230px]" />
-					</Reveal>
-
-					{episodes.length === 0 ? (
-						<p className="font-ui text-[15px] text-ink-mute">
-							No episodes yet.
-						</p>
-					) : (
-						<>
-							<Reveal immediate>
-								<EpisodeCard
-									featured
-									publishedAt={latest.date}
-									href={`/videos/${latest.slug}`}
-									title={latest.title}
-									summary={latest.summary}
-									date={cardDate(latest.date)}
-									thumbnail={latest.thumbnail}
-									thumbnailAlt={latest.thumbnailAlt}
-									runtime={latest.runtime}
+			<ListHeader
+				title="Videos"
+				intro="Claim tests and deep dives on AI engineering and agents. Every episode ships with what it was built on, so you can check the work."
+			/>
+			{!latest ? (
+				<p className="px-wide pb-10 text-ink-soft">No episodes yet.</p>
+			) : (
+				<>
+					<Feature
+						media={
+							<SmartLink
+								href={`/videos/${latest.slug}`}
+								className="media aspect-[16/9]"
+							>
+								<img
+									src={latest.thumbnail}
+									alt={latest.thumbnailAlt ?? latest.title}
 								/>
-							</Reveal>
-							{rest.length > 0 && (
-								<div className="mt-4 grid gap-4 md:grid-cols-2">
-									{rest.map((episode, index) => (
-										<Reveal key={episode.slug} delay={index % 2 === 0 ? 1 : 2}>
-											<EpisodeCard
-												publishedAt={episode.date}
-												href={`/videos/${episode.slug}`}
-												title={episode.title}
-												summary={episode.summary}
-												date={cardDate(episode.date)}
-												thumbnail={episode.thumbnail}
-												thumbnailAlt={episode.thumbnailAlt}
-												runtime={episode.runtime}
-											/>
-										</Reveal>
-									))}
-								</div>
-							)}
-						</>
-					)}
-				</Shell>
-			</Section>
+							</SmartLink>
+						}
+						title={latest.title}
+						links={[{ href: `/videos/${latest.slug}`, label: "Watch" }]}
+					>
+						<p>{latest.summary}</p>
+						<p className="mt-1l text-ink-soft">
+							{formatPostDate(latest.date)} · {latest.runtime}
+						</p>
+					</Feature>
+					<div className="grid md:grid-cols-2">
+						{rest.map((episode) => (
+							<Tile
+								key={episode.slug}
+								href={`/videos/${episode.slug}`}
+								name={episode.title}
+								line={`${formatPostDate(episode.date)} · ${episode.runtime}`}
+								note={episode.summary}
+								image={episode.thumbnail}
+								alt={episode.thumbnailAlt ?? episode.title}
+								ratio="16 / 9"
+							/>
+						))}
+					</div>
+				</>
+			)}
 		</>
 	);
 }

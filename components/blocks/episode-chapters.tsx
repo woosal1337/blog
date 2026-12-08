@@ -12,54 +12,41 @@ export function EpisodeChapters({
 	if (!chapters?.length) return null;
 
 	return (
-		<section className="not-prose">
-			<h2
-				id="chapters"
-				className="mb-3 mt-14 scroll-mt-24 font-ui text-[19px] font-semibold tracking-tight text-ink"
-			>
+		<section className="not-prose !max-w-none">
+			<h2 id="chapters" className="caps mt-3l border-t border-ink pb-1l pt-1l">
 				Chapters
 			</h2>
-			<ol className="flex flex-col">
+			<ol className="pl-indent">
 				{chapters.map((chapter) => {
 					const label = (
-						<span className="flex items-baseline gap-3">
-							<span className="w-[46px] shrink-0 font-mono text-[13px] tabular-nums text-ink-mute">
+						<>
+							<span className="w-8u flex-none tabular-nums text-ink-soft">
 								{chapter.time}
 							</span>
-							<span className="min-w-0 font-ui text-[15px] text-ink">
-								{chapter.title}
-							</span>
-						</span>
+							<span className="min-w-0">{chapter.title}</span>
+						</>
 					);
-
-					if (!youtubeId) {
-						return (
-							<li
-								key={chapter.time}
-								className="-mx-2 rounded-[10px] px-2 py-[7px]"
-							>
-								{label}
-							</li>
-						);
-					}
+					const row = "flex min-h-[27px] items-center md:min-h-6";
 
 					return (
 						<li key={chapter.time}>
-							<a
-								href={chapterUrl(youtubeId, chapterSeconds(chapter.time))}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="group -mx-2 block rounded-[10px] px-2 py-[7px] transition-colors duration-200 ease-house hover:bg-white/[0.02]"
-								{...eventProps(OA_EVENTS.chapterOpen, {
-									video: youtubeId,
-									chapter: chapter.title,
-									time: chapter.time,
-								})}
-							>
-								<span className="inline-block transition-transform duration-200 ease-house group-hover:translate-x-0.5">
+							{youtubeId ? (
+								<a
+									href={chapterUrl(youtubeId, chapterSeconds(chapter.time))}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={row}
+									{...eventProps(OA_EVENTS.chapterOpen, {
+										video: youtubeId,
+										chapter: chapter.title,
+										time: chapter.time,
+									})}
+								>
 									{label}
-								</span>
-							</a>
+								</a>
+							) : (
+								<span className={row}>{label}</span>
+							)}
 						</li>
 					);
 				})}

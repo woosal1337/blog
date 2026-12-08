@@ -1,6 +1,5 @@
 "use client";
 
-import { GlassButtonSurface } from "@/components/ds/glass-button";
 import { OA_EVENTS, eventProps } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { formatTimecode } from "@/lib/video-utils";
@@ -13,8 +12,8 @@ const WARM_ORIGINS = [PLAYER_ORIGIN, "https://www.google.com"];
 function PlayGlyph() {
 	return (
 		<svg
-			width="20"
-			height="20"
+			width="16"
+			height="16"
 			viewBox="0 0 20 20"
 			fill="none"
 			aria-hidden="true"
@@ -67,7 +66,7 @@ export function YouTubeFacade({
 	}, []);
 
 	const frame = cn(
-		"relative aspect-video w-full overflow-hidden rounded-[14px] border border-line bg-[#060606]",
+		"relative aspect-video w-full overflow-hidden bg-ink",
 		className,
 	);
 
@@ -98,7 +97,7 @@ export function YouTubeFacade({
 				className="object-cover"
 			/>
 			{runtime ? (
-				<span className="absolute bottom-3 right-3 rounded-[6px] bg-black/70 px-1.5 py-0.5 font-ui text-[12px] tabular-nums text-white backdrop-blur-[2px]">
+				<span className="absolute bottom-1l right-pad bg-ink px-1u tabular-nums text-paper-2">
 					{runtime}
 				</span>
 			) : null}
@@ -109,7 +108,7 @@ export function YouTubeFacade({
 		return (
 			<div className={frame}>
 				{poster}
-				<span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 font-ui text-[13px] text-white/80">
+				<span className="absolute bottom-1l left-pad bg-ink px-1u text-paper-2">
 					Player goes live with the video.
 				</span>
 			</div>
@@ -123,24 +122,18 @@ export function YouTubeFacade({
 			onPointerEnter={warmPlayerOrigins}
 			onFocus={warmPlayerOrigins}
 			aria-label={`Play “${title}”`}
-			data-sound="card"
 			{...eventProps(OA_EVENTS.videoPlay, { video: videoId, title })}
-			className={cn(
-				frame,
-				"group cursor-pointer transition-colors duration-200 ease-house hover:border-line-strong",
-			)}
+			className={cn(frame, "group cursor-pointer")}
 		>
 			{poster}
-			<span className="absolute inset-0 grid place-items-center bg-black/10 transition-colors duration-200 ease-house group-hover:bg-black/25">
-				<GlassButtonSurface
-					size={64}
-					className="liquid-press-sync translate-x-[1px]"
-				>
+			<span className="absolute inset-0 grid place-items-center">
+				<span className="caps flex h-12 items-center gap-1u bg-paper-2 px-3u text-ink">
 					<PlayGlyph />
-				</GlassButtonSurface>
+					Play
+				</span>
 			</span>
 			{start ? (
-				<span className="absolute bottom-3 left-3 rounded-[6px] bg-black/70 px-1.5 py-0.5 font-ui text-[12px] tabular-nums text-white backdrop-blur-[2px]">
+				<span className="absolute bottom-1l left-pad bg-ink px-1u tabular-nums text-paper-2">
 					Starts at {formatTimecode(start)}
 				</span>
 			) : null}
