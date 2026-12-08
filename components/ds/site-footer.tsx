@@ -1,135 +1,105 @@
-import { AnimatedContourLogo } from "@/components/ds/animated-contour-logo";
-import { NAV_ITEMS } from "@/components/ds/nav-items";
-import { Shell } from "@/components/ds/shell";
-import { outboundProps } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
-import Link from "next/link";
+import { OA_EVENTS, eventProps } from "@/lib/analytics";
+import { Arrow } from "./glyphs";
+import { ELSEWHERE } from "./site-header";
+import { SmartLink, TierLink } from "./smart-link";
+import { WORDMARK, Wordmark } from "./wordmark";
 
-const PAGES = [{ href: "/", label: "Home" }, ...NAV_ITEMS] as const;
+const INDEX = [
+	{ href: "/blog", label: "Blog" },
+	{ href: "/projects", label: "Projects" },
+	{ href: "/videos", label: "Videos" },
+	{ href: "/wall", label: "Shelf" },
+	{ href: "/lab", label: "Lab" },
+	{ href: "/about", label: "About" },
+];
 
-const ELSEWHERE = [
-	{ href: "https://x.com/woosal1337", label: "X", external: true },
-	{ href: "https://github.com/woosal1337", label: "GitHub", external: true },
-	{
-		href: "https://linkedin.com/in/woosal",
-		label: "LinkedIn",
-		external: true,
-	},
-	{
-		href: "https://www.instagram.com/woosal1337/",
-		label: "Instagram",
-		external: true,
-	},
-	{ href: "mailto:ege@chele.bi", label: "Email", external: true },
-	{ href: "/blog/rss.xml", label: "RSS", external: true },
-] as const;
-
-export type BreadcrumbItem = {
-	label: string;
-	href?: string;
-};
-
-export function BreadcrumbBand({
-	items,
-	className,
-}: { items: BreadcrumbItem[]; className?: string }) {
-	return (
-		<div className={cn("border-b border-line bg-paper", className)}>
-			<Shell className="flex flex-wrap items-center gap-2 py-3 font-mono text-caption text-ink-soft">
-				{items.map((item, index) => (
-					<span key={item.label} className="flex items-center gap-2">
-						{index > 0 && (
-							<span aria-hidden="true" className="text-ink-mute">
-								/
-							</span>
-						)}
-						{item.href ? (
-							<Link
-								href={item.href}
-								className="transition-colors duration-200 ease-house hover:text-foreground"
-							>
-								{item.label}
-							</Link>
-						) : (
-							<span className="max-w-[40ch] truncate text-foreground">
-								{item.label}
-							</span>
-						)}
-					</span>
-				))}
-			</Shell>
-		</div>
-	);
-}
-
-const quietLink =
-	"font-ui text-ink-mute transition-colors duration-200 ease-house hover:text-ink";
-
-function FooterColumn({
-	align = "left",
+function Column({
+	title,
 	children,
-}: {
-	align?: "left" | "right";
-	children: React.ReactNode;
-}) {
+}: { title: string; children: React.ReactNode }) {
 	return (
-		<div className={cn("self-start", align === "right" && "text-right")}>
-			<ul className="space-y-2 font-ui text-[13.5px]">{children}</ul>
+		<div>
+			<h2 className="px-pad pb-1l">{title}</h2>
+			<ul className="flex flex-col gap-1l px-4u pb-2l md:gap-2 md:px-5u md:pb-1l">
+				{children}
+			</ul>
 		</div>
 	);
 }
 
 export function SiteFooter() {
 	return (
-		<footer className="mt-auto">
-			<div className="mx-auto max-w-column px-6 pb-14 pt-10">
-				<div className="grid grid-cols-3 items-center border-t border-line pt-10">
-					<FooterColumn>
-						{PAGES.map((item) => (
-							<li key={item.href}>
-								<Link href={item.href} className={quietLink}>
-									{item.label}
-								</Link>
-							</li>
-						))}
-					</FooterColumn>
+		<footer className="pb-1l">
+			<div className="flex flex-col items-center gap-1 py-12">
+				<Wordmark />
+				<span className="tracking-[0.4em] [margin-right:-0.4em]">CHELE.BI</span>
+			</div>
 
-					<Link
-						href="/blog/contour"
-						aria-label="The story of this mark"
-						className="flex justify-center transition-opacity duration-200 ease-house hover:opacity-80"
+			<div className="grid md:grid-cols-4">
+				<Column title="Contact">
+					<li>
+						<TierLink href="mailto:ege@chele.bi">
+							Email <span className="link ml-1u">ege[at]chele.bi</span>
+						</TierLink>
+					</li>
+					<li>
+						<TierLink href="/about">About</TierLink>
+					</li>
+					<li>
+						<TierLink href="/blog/rss.xml">RSS feed</TierLink>
+					</li>
+				</Column>
+				<Column title="Index">
+					{INDEX.map((item) => (
+						<li key={item.href}>
+							<TierLink href={item.href}>{item.label}</TierLink>
+						</li>
+					))}
+				</Column>
+				<Column title="Social">
+					{ELSEWHERE.map((item) => (
+						<li key={item.href}>
+							<TierLink href={item.href}>{item.label}</TierLink>
+						</li>
+					))}
+				</Column>
+				<div className="order-first px-pad pb-2l md:order-none">
+					<h2 className="pb-2">Subscribe to the feed</h2>
+					<a
+						href="/blog/rss.xml"
+						className="flex items-center justify-between gap-2u border-b border-ink py-2"
+						{...eventProps(OA_EVENTS.rss)}
 					>
-						<AnimatedContourLogo className="size-40" trigger="visible" />
-					</Link>
-
-					<FooterColumn align="right">
-						{ELSEWHERE.map((item) =>
-							item.external ? (
-								<li key={item.label}>
-									<a
-										href={item.href}
-										target={item.href.startsWith("http") ? "_blank" : undefined}
-										rel={
-											item.href.startsWith("http")
-												? "noopener noreferrer"
-												: undefined
-										}
-										className={quietLink}
-										{...outboundProps(item.href)}
-									>
-										{item.label}
-									</a>
-								</li>
-							) : (
-								<li key={item.label}>
-									<Link href={item.href} className={quietLink}>
-										{item.label}
-									</Link>
-								</li>
-							),
-						)}
-					</FooterColumn>
+						<span className="min-w-0 truncate">chele.bi/blog/rss.xml</span>
+						<span className="flex h-6 w-6 flex-none items-center justify-center border border-ink">
+							<Arrow className="arrow !w-3" viewBox="8 0 12 10" />
+						</span>
+					</a>
 				</div>
+			</div>
+
+			<div className="mt-12 flex flex-col justify-between gap-2 px-pad md:flex-row">
+				<p>
+					©{new Date().getFullYear()} {WORDMARK}.
+					<br className="hidden md:block" />
+					<span className="mt-2 block">
+						<SmartLink href="/blog/rss.xml" className="link">
+							Feed
+						</SmartLink>
+						,{" "}
+						<SmartLink href="/sitemap.xml" className="link">
+							Sitemap
+						</SmartLink>
+						.
+					</span>
+				</p>
+				<p>
+					AI engineer at{" "}
+					<SmartLink href="https://refikanadolstudio.com/" className="link">
+						Refik Anadol Studio
+					</SmartLink>
+					.
+				</p>
 			</div>
 		</footer>
 	);
