@@ -35,6 +35,13 @@ export function AnimatedContourLogo({
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: the markup comes from the repository's static contour SVG
 				dangerouslySetInnerHTML={{ __html: contourMarkup }}
 			/>
+			{/* eslint-disable-next-line @next/next/no-img-element */}
+			<img
+				src="/contour-logo/contour-logo-chrome.png"
+				alt=""
+				className="contour-logo-motion__chrome"
+				loading="lazy"
+			/>
 		</ContourLogoMotion>
 	);
 }

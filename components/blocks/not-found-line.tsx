@@ -26,6 +26,8 @@ export function NotFoundLine() {
 			<p
 				id="nf-line"
 				className="mt-4 font-ui text-[16px] text-ink-mute"
+				// The inline script below swaps the line before hydration, on purpose.
+				suppressHydrationWarning
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: static site-owned strings
 				dangerouslySetInnerHTML={{ __html: lineHtml(LINES[0]) }}
 			/>

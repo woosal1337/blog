@@ -308,6 +308,45 @@
 		}
 	}
 
+	.contour-logo-motion {
+		position: relative;
+	}
+	.contour-logo-motion__chrome {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		opacity: 0;
+		pointer-events: none;
+	}
+	@keyframes contour-chrome-in {
+		to {
+			opacity: 1;
+		}
+	}
+	@keyframes contour-lines-out {
+		to {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.contour-logo-motion[data-drawing="true"] .contour-logo-motion__chrome {
+			animation: contour-chrome-in 900ms var(--ease-house) 2600ms both;
+		}
+		.contour-logo-motion[data-drawing="true"] .contour-logo-motion__art {
+			animation: contour-lines-out 900ms var(--ease-house) 2600ms both;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.contour-logo-motion__chrome {
+			opacity: 1;
+		}
+		.contour-logo-motion__art {
+			opacity: 0;
+		}
+	}
+
 	@keyframes reveal-rise {
 		from {
 			opacity: 0;
