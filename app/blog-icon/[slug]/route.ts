@@ -15,7 +15,7 @@ export async function GET(
 	const { slug } = await params;
 	const post = await getPostMeta(slug);
 	if (!post) {
-		return Response.redirect(new URL("/favicon.png?v=9", request.url), 307);
+		return Response.redirect(new URL("/favicon.png?v=10", request.url), 307);
 	}
 
 	const svg = await generateContour(post.title, "#f5f5f5", {

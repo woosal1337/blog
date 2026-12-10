@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.chele.bi";
 export const SITE_NAME = "ege (e/acc)";
 export const SITE_HANDLE = "@woosal1337";
-export const SITE_IMAGE = "/og-card.jpg?v=4";
+export const SITE_IMAGE = "/og-card.jpg?v=5";
 export const SITE_DESCRIPTION =
 	"ege (e/acc) is an AI engineer at Refik Anadol Studio, building thoughtful tools where code meets large-scale generative art — with writing on agent-native development, open source, and applied AI.";
 
