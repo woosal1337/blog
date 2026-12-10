@@ -1,0 +1,39 @@
+# Chrome contour
+
+These files make the chrome versions of the contour marks. The light map `env.jpg` is the light of the profile picture, in grey.
+
+## A new post
+
+Run this command after you add a post or change its title:
+
+```sh
+bun tools/chrome-contour/render.ts the-post-slug
+```
+
+- Without a slug, the command renders each post that has no up-to-date PNG.
+- `--force` renders again when a PNG is up to date.
+- The output is `public/chrome-contour/<slug>.<hash>.png`: 480 px, transparent ground, about 110 KB after oxipng.
+
+The hash comes from the contour lines of the title. A changed title thus needs a new render.
+
+## Requirements
+
+- Blender 5.2 or later. The default path is `/Applications/Blender 5.2.app/Contents/MacOS/Blender`. Set `BLENDER` for a different path.
+- `oxipng` on the `PATH` (`brew install oxipng`).
+
+## The build check
+
+`app/blog-og/[slug]/route.tsx` and `app/blog-cover/[slug]/route.tsx` read the PNG through `lib/chrome-contour.ts`. If the PNG of a post is missing or has an old hash, `bun run build` stops with the command that makes it.
+
+## The other chrome files
+
+`render.py` also made these files. Each command starts with `Blender -b --factory-startup -P tools/chrome-contour/render.py --`.
+
+| File | Arguments | After the render |
+| --- | --- | --- |
+| `public/contour-logo/contour-logo-chrome.png` (footer, 404) | `OUT.png 480 128 tools/chrome-contour/env.jpg public/contour-logo/contour-logo-white.svg` | oxipng |
+| `public/contour-logo/contour-logo-chrome-large.webp` (404 background) | `OUT.png 2048 128 tools/chrome-contour/env.jpg public/contour-logo/contour-logo-white.svg` | `cwebp -q 78 -alpha_q 90` |
+| `public/avatar.png` (JSON-LD) | `OUT.png 1024 256 tools/chrome-contour/env.jpg public/contour-logo/contour-logo-white.svg` | put on `#101010`, oxipng |
+| `public/icons/refikanadol.png` | `OUT.png 512 128 tools/chrome-contour/env.jpg` (no SVG: the chrome square) | crop to the square, resize to 64 px with premultiplied alpha, oxipng |
+
+The flat SVG marks stay in use for small sizes and for all other places.

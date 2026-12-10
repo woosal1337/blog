@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { formatPostDate, getAllSlugs, getPostMeta } from "@/lib/blog";
+import { chromeContourSrc } from "@/lib/chrome-contour";
 import { generateContour } from "@/lib/contour";
 import { ImageResponse } from "next/og";
 
@@ -23,7 +24,7 @@ export async function GET(
 	const date = post?.date ? formatPostDate(post.date) : "";
 
 	const svg = await generateContour(title, "#f5f5f5");
-	const dataUri = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+	const dataUri = chromeContourSrc(slug, svg);
 
 	const shownTitle = (
 		title.length > 110 ? `${title.slice(0, 109)}…` : title
