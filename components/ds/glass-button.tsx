@@ -1,5 +1,6 @@
 "use client";
 
+import { useSilverMetal } from "@/components/ds/silver-metal";
 import { cn } from "@/lib/utils";
 import { MetalFx, useMetalBend } from "metal-fx";
 import { useTheme } from "next-themes";
@@ -25,6 +26,7 @@ export function GlassButtonSurface({
 	const { resolvedTheme } = useTheme();
 	const [mounted, setMounted] = useState(false);
 	useEffect(() => setMounted(true), []);
+	useSilverMetal(resolvedTheme === "light" ? "light" : "dark");
 
 	const icon = (
 		<span className={ICON} style={{ width: size, height: size }}>
@@ -48,7 +50,7 @@ export function GlassButtonSurface({
 	return (
 		<MetalFx
 			ref={root}
-			preset="chromatic"
+			preset="silver"
 			variant="circle"
 			theme={resolvedTheme === "light" ? "light" : "dark"}
 			innerShadow

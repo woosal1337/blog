@@ -529,6 +529,11 @@
 		overflow: visible;
 	}
 
+	/* The metal-fx shader has a blue-white highlight. The silver of the profile picture is neutral grey. */
+	:is(.metal-fx-canvas, .metal-fx-glow-canvas, .metal-fx-rim-canvas) {
+		filter: grayscale(1);
+	}
+
 	.glass-chip {
 		position: relative;
 		background: radial-gradient(

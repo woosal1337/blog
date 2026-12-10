@@ -1,5 +1,6 @@
 "use client";
 
+import { useSilverMetal } from "@/components/ds/silver-metal";
 import { cn, isNew } from "@/lib/utils";
 import { MetalBadge } from "metal-fx";
 import { useTheme } from "next-themes";
@@ -16,6 +17,7 @@ export function MetalNewBadge({
 	const { resolvedTheme } = useTheme();
 	const [mounted, setMounted] = useState(false);
 	useEffect(() => setMounted(true), []);
+	useSilverMetal(resolvedTheme === "light" ? "light" : "dark");
 
 	if (mounted && !isNew(date)) return null;
 
