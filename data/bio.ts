@@ -48,7 +48,7 @@ export const BIO_TERMS: Record<string, BioLogo[]> = {
 		{
 			name: "Refik Anadol Studio",
 			href: "https://refikanadolstudio.com/",
-			iconSrc: "/icons/refikanadol.gif",
+			iconSrc: "/icons/refikanadol.png",
 		},
 	],
 };

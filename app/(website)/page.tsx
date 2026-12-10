@@ -80,7 +80,7 @@ export default async function HomePage() {
 						I&apos;m an AI engineer at{" "}
 						<IconLink
 							href="https://refikanadolstudio.com/"
-							iconSrc="/icons/refikanadol.gif"
+							iconSrc="/icons/refikanadol.png"
 						>
 							Refik Anadol Studio
 						</IconLink>

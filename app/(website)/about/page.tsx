@@ -203,7 +203,7 @@ export default function AboutPage() {
 								href={job.url}
 								iconSrc={
 									job.company === "Refik Anadol Studio"
-										? "/icons/refikanadol.gif"
+										? "/icons/refikanadol.png"
 										: undefined
 								}
 								title={`${job.title} · ${job.company}`}
