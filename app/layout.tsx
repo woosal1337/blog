@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 		telephone: false,
 	},
 	icons: {
-		icon: [{ url: "/favicon.png?v=10", sizes: "96x96", type: "image/png" }],
+		icon: [{ url: "/favicon.png?v=11", sizes: "96x96", type: "image/png" }],
 		apple: [
 			{ url: "/apple-touch-icon.png?v=9", sizes: "180x180", type: "image/png" },
 		],
