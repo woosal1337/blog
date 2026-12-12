@@ -8,6 +8,7 @@ import {
 	SITE_HANDLE,
 	SITE_IMAGE,
 	SITE_NAME,
+	SITE_SOCIAL_TITLE,
 	SITE_URL,
 } from "@/lib/seo";
 import { GeistMono } from "geist/font/mono";
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
 				url: SITE_IMAGE,
 				width: 1200,
 				height: 630,
-				alt: "ege (e/acc) — AI engineer, developer, and researcher",
+				alt: SITE_SOCIAL_TITLE,
 			},
 		],
 	},

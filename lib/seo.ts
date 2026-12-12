@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.chele.bi";
 export const SITE_NAME = "ege (e/acc)";
+export const SITE_SOCIAL_TITLE = "ege (e/acc) - ai, research, art";
 export const SITE_HANDLE = "@woosal1337";
 export const SITE_IMAGE = "/og-card.jpg?v=5";
 export const SITE_DESCRIPTION =
@@ -25,6 +26,7 @@ export function absoluteUrl(pathname: string): string {
 
 type PageMetadataOptions = {
 	title: string;
+	socialTitle?: string;
 	description: string;
 	socialDescription?: string;
 	path: string;
@@ -33,6 +35,7 @@ type PageMetadataOptions = {
 
 export function createPageMetadata({
 	title,
+	socialTitle = title,
 	description,
 	socialDescription = description,
 	path,
@@ -49,7 +52,7 @@ export function createPageMetadata({
 			types: { "application/rss+xml": absoluteUrl("/blog/rss.xml") },
 		},
 		openGraph: {
-			title,
+			title: socialTitle,
 			description: socialDescription,
 			url: canonical,
 			type: "website",
@@ -58,13 +61,13 @@ export function createPageMetadata({
 					url: image,
 					width: 1200,
 					height: 630,
-					alt: "ege (e/acc) — AI engineer, developer, and researcher",
+					alt: SITE_SOCIAL_TITLE,
 				},
 			],
 		},
 		twitter: {
 			card: "summary_large_image",
-			title,
+			title: socialTitle,
 			description: socialDescription,
 			site: SITE_HANDLE,
 			creator: SITE_HANDLE,

@@ -19,12 +19,17 @@ import {
 } from "@/data/social";
 import { formatTag, getAllPosts } from "@/lib/blog";
 import { getGithubFeed } from "@/lib/github";
-import { SITE_DESCRIPTION, createPageMetadata } from "@/lib/seo";
+import {
+	SITE_DESCRIPTION,
+	SITE_SOCIAL_TITLE,
+	createPageMetadata,
+} from "@/lib/seo";
 import { allProjects } from "@/lib/utils";
 import { getAllEpisodes } from "@/lib/videos";
 
 export const metadata = createPageMetadata({
 	title: "ege (e/acc) — AI Engineer, Developer, and Researcher",
+	socialTitle: SITE_SOCIAL_TITLE,
 	description: SITE_DESCRIPTION,
 	socialDescription:
 		"AI engineer at Refik Anadol Studio building thoughtful tools across generative art, open source, and applied AI.",
