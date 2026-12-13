@@ -1,7 +1,10 @@
 "use client";
 
 import { generateContour } from "@/lib/contour";
+import environment from "@/tools/chrome-contour/env.jpg";
 import { useEffect, useRef, useState } from "react";
+
+type Frame = { image: ImageData; complete: boolean };
 
 const BACKGROUND_COLOR = "#101010";
 
@@ -22,7 +25,7 @@ function triggerDownload(url: string, filename: string) {
 	document.body.appendChild(anchor);
 	anchor.click();
 	document.body.removeChild(anchor);
-	URL.revokeObjectURL(url);
+	setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function downloadSvg(svg: string, filename: string) {
@@ -30,106 +33,164 @@ function downloadSvg(svg: string, filename: string) {
 	triggerDownload(URL.createObjectURL(blob), filename);
 }
 
-function downloadPng(svg: string, filename: string, background: string | null) {
-	const size = 1024;
-	const svgBlob = new Blob([svg], { type: "image/svg+xml" });
-	const svgUrl = URL.createObjectURL(svgBlob);
+// Use the same light map as the Blender renders.
+async function readLightMap() {
 	const image = new Image();
-
-	image.onload = () => {
-		const canvas = document.createElement("canvas");
-		canvas.width = size;
-		canvas.height = size;
-		const context = canvas.getContext("2d");
-		URL.revokeObjectURL(svgUrl);
-		if (!context) return;
-		if (background) {
-			context.fillStyle = background;
-			context.fillRect(0, 0, size, size);
-		}
-		context.drawImage(image, 0, 0, size, size);
-		canvas.toBlob((blob) => {
-			if (!blob) return;
-			triggerDownload(URL.createObjectURL(blob), filename);
-		}, "image/png");
-	};
-
-	image.src = svgUrl;
+	image.src = environment.src;
+	await image.decode();
+	const canvas = document.createElement("canvas");
+	canvas.width = 160;
+	canvas.height = 80;
+	const ctx = canvas.getContext("2d");
+	if (!ctx) throw new Error("The browser cannot read the light map.");
+	ctx.imageSmoothingQuality = "high";
+	ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+	return ctx.getImageData(0, 0, canvas.width, canvas.height);
 }
 
 export function ContourPlayground() {
 	const [name, setName] = useState("");
-	const [seed, setSeed] = useState("");
-	const [svg, setSvg] = useState("");
-	const [previewUrl, setPreviewUrl] = useState("");
+	const seed = name.trim().toLowerCase();
+	const [mark, setMark] = useState<{
+		seed: string;
+		svg: string;
+		complete: boolean;
+	} | null>(null);
 	const [transparentPng, setTransparentPng] = useState(false);
-	const latest = useRef(0);
+	const [error, setError] = useState("");
+	const [retry, setRetry] = useState(0);
+	const canvas = useRef<HTMLCanvasElement>(null);
+	const lightMap = useRef<ImageData | null>(null);
 
 	useEffect(() => {
-		return () => {
-			if (previewUrl) URL.revokeObjectURL(previewUrl);
-		};
-	}, [previewUrl]);
-
-	useEffect(() => {
-		const trimmed = name.trim().toLowerCase();
-		const run = ++latest.current;
-		if (!trimmed) {
-			setSvg("");
-			setSeed("");
-			setPreviewUrl("");
+		if (!seed) {
+			setMark(null);
+			setError("");
 			return;
 		}
-		const timer = setTimeout(async () => {
-			const markup = await generateContour(trimmed);
-			if (latest.current !== run) return;
-			setSvg(markup);
-			setPreviewUrl(
-				URL.createObjectURL(new Blob([markup], { type: "image/svg+xml" })),
-			);
-			setSeed(trimmed);
-		}, 250);
-		return () => clearTimeout(timer);
-	}, [name]);
+		let active = true;
+		let worker: Worker | undefined;
+		setError("");
+		const fail = () => {
+			if (active) setError("This browser could not draw the chrome finish.");
+			worker?.terminate();
+		};
+		const timer = setTimeout(
+			async () => {
+				try {
+					const [svg, light] = await Promise.all([
+						generateContour(seed),
+						lightMap.current ?? readLightMap(),
+					]);
+					if (!active) return;
+					lightMap.current = light;
+					worker = new Worker(
+						new URL("../../lib/contour.worker.ts", import.meta.url),
+					);
+					worker.onerror = fail;
+					worker.onmessage = ({ data }: MessageEvent<Frame | null>) => {
+						if (!active) return;
+						if (data?.complete) worker?.terminate();
+						const preview = canvas.current;
+						const ctx = preview?.getContext("2d");
+						if (!data || !preview || !ctx) return fail();
+						preview.width = data.image.width;
+						preview.height = data.image.height;
+						ctx.putImageData(data.image, 0, 0);
+						setMark({ seed, svg, complete: data.complete });
+					};
+					worker.postMessage({ seed, light });
+				} catch {
+					fail();
+				}
+			},
+			retry ? 0 : 100,
+		);
+		return () => {
+			active = false;
+			clearTimeout(timer);
+			worker?.terminate();
+		};
+	}, [seed, retry]);
 
 	const filenameBase = `${slugify(seed)}-contour`;
+	const ready = mark?.seed === seed;
+	function downloadPng() {
+		const preview = canvas.current;
+		if (!ready || !mark.complete || !preview) return;
+		const output = document.createElement("canvas");
+		output.width = preview.width;
+		output.height = preview.height;
+		const ctx = output.getContext("2d");
+		if (!ctx) return setError("The browser could not save the PNG.");
+		if (!transparentPng) {
+			ctx.fillStyle = BACKGROUND_COLOR;
+			ctx.fillRect(0, 0, output.width, output.height);
+		}
+		ctx.drawImage(preview, 0, 0);
+		output.toBlob((blob) => {
+			if (!blob) return setError("The browser could not save the PNG.");
+			triggerDownload(URL.createObjectURL(blob), `${filenameBase}.png`);
+		}, "image/png");
+	}
 
 	return (
 		<div className="not-prose my-10 rounded-[12px] border border-line bg-paper-2 p-6 sm:p-8">
 			<input
 				value={name}
-				onChange={(event) => setName(event.target.value)}
+				onChange={(event) => {
+					setRetry(0);
+					setName(event.target.value);
+				}}
 				placeholder="type a name, any name"
 				aria-label="name or string to generate a mark from"
 				autoComplete="off"
 				spellCheck={false}
-				className="h-11 w-full rounded-[10px] border border-line bg-paper px-3.5 font-ui text-[14px] text-ink outline-none transition-colors duration-200 ease-house placeholder:text-ink-mute focus:border-line-strong"
+				className="h-11 w-full rounded-[10px] border border-line bg-paper px-3.5 font-ui text-[16px] sm:text-[14px] text-ink outline-none transition-colors duration-200 ease-house placeholder:text-ink-mute focus:border-line-strong"
 			/>
 
 			<div className="mx-auto mt-6 aspect-square w-full max-w-[300px]">
-				<div className="grid h-full w-full place-items-center rounded-[12px] border border-line bg-paper p-6">
-					{previewUrl ? (
-						// eslint-disable-next-line @next/next/no-img-element
-						<img
-							src={previewUrl}
-							alt={`Contour mark for ${seed}`}
-							className="h-full w-full object-contain"
-						/>
-					) : (
-						<span className="font-ui text-[13px] text-ink-mute">
-							your mark appears here
-						</span>
-					)}
+				<div className="relative grid h-full w-full grid-cols-1 place-items-center rounded-[12px] border border-line bg-paper p-6">
+					<canvas
+						ref={canvas}
+						role="img"
+						aria-label={`Liquid chrome mark for ${mark?.seed ?? seed}`}
+						hidden={!mark}
+						className={`aspect-square w-full transition-opacity duration-200 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-30"}`}
+					/>
+					<div
+						aria-live="polite"
+						className="absolute inset-x-3 text-center font-ui text-[13px] text-ink-mute"
+					>
+						{error ? (
+							<>
+								{error}{" "}
+								<button
+									type="button"
+									className="underline"
+									onClick={() => {
+										setMark(null);
+										setRetry((n) => n + 1);
+									}}
+								>
+									Try again
+								</button>
+							</>
+						) : !seed ? (
+							"your mark appears here"
+						) : !ready ? (
+							"drawing your mark"
+						) : null}
+					</div>
 				</div>
 			</div>
 
-			{seed && (
-				<p className="mt-3 text-center font-ui text-[12.5px] text-ink-mute">
-					mark for “{seed}”
+			{mark && (
+				<p className="mt-3 break-words text-center font-ui text-[12.5px] text-ink-mute">
+					mark for “{mark.seed}”
 				</p>
 			)}
-
-			{svg && (
+			{mark && (
 				<div className="mx-auto mt-5 flex max-w-[300px] flex-col gap-3">
 					<label className="flex cursor-pointer select-none items-center gap-2 font-ui text-[13px] text-ink-soft">
 						<input
@@ -143,21 +204,17 @@ export function ContourPlayground() {
 					<div className="grid grid-cols-2 gap-2">
 						<button
 							type="button"
-							onClick={() => downloadSvg(svg, `${filenameBase}.svg`)}
-							className="liquid-press h-10 rounded-[10px] border border-line font-ui text-[13px] text-ink-soft transition-colors duration-200 ease-house hover:border-line-strong hover:text-ink"
+							disabled={!ready}
+							onClick={() => downloadSvg(mark.svg, `${filenameBase}.svg`)}
+							className="liquid-press h-10 disabled:opacity-40 rounded-[10px] border border-line font-ui text-[13px] text-ink-soft transition-colors duration-200 ease-house hover:border-line-strong hover:text-ink"
 						>
 							Download SVG
 						</button>
 						<button
 							type="button"
-							onClick={() =>
-								downloadPng(
-									svg,
-									`${filenameBase}.png`,
-									transparentPng ? null : BACKGROUND_COLOR,
-								)
-							}
-							className="liquid-press h-10 rounded-[10px] border border-line font-ui text-[13px] text-ink-soft transition-colors duration-200 ease-house hover:border-line-strong hover:text-ink"
+							disabled={!ready || !mark.complete}
+							onClick={downloadPng}
+							className="liquid-press h-10 disabled:opacity-40 rounded-[10px] border border-line font-ui text-[13px] text-ink-soft transition-colors duration-200 ease-house hover:border-line-strong hover:text-ink"
 						>
 							Download PNG
 						</button>

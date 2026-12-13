@@ -10,8 +10,8 @@ const PI_DIGITS =
 	"5024459455346908302642522308253344685035261931188171010003137838752886587533208381420617177669147303" +
 	"5982534904287554687311595628638823537875937519577818577805321712268066130019278766111959092164201989";
 
-const SIZE = 256;
-const CENTER = SIZE / 2;
+export const CONTOUR_SIZE = 256;
+const CENTER = CONTOUR_SIZE / 2;
 const LOOPS = 8;
 const VARIANT = "2";
 
@@ -73,17 +73,9 @@ type ContourOptions = {
 	strokeWidth?: number;
 };
 
-export async function generateContour(
-	seed: string,
-	color = "#f5f5f5",
-	options: ContourOptions = {},
-): Promise<string> {
+export async function contourGeometry(seed: string, samples = 200) {
 	const shapeNext = await makePiStream(`${seed}:variant:${VARIANT}`);
 	const generatedStroke = pick(shapeNext, 1.4, 2.2);
-	const stroke = options.strokeWidth ?? generatedStroke;
-	const vectorEffect = options.nonScalingStroke
-		? ' vector-effect="non-scaling-stroke"'
-		: "";
 	const harmonics = Array.from({ length: 4 }, () => ({
 		freq: pickInt(shapeNext, 2, 6),
 		amp: pick(shapeNext, 4, 12),
@@ -93,14 +85,14 @@ export async function generateContour(
 	const offsetY = pick(shapeNext, -1.5, 1.5);
 	const base0 = 18;
 	const step = (100 - base0) / LOOPS;
-	const paths: string[] = [];
+	const rings: Point[][] = [];
 
 	for (let c = 0; c < LOOPS; c += 1) {
 		const base = base0 + c * step;
 		const cx = CENTER + offsetX * c;
 		const cy = CENTER + offsetY * c;
 		const grow = 0.4 + (0.6 * c) / LOOPS;
-		const samples = 200;
+
 		const points: Point[] = [];
 
 		for (let i = 0; i <= samples; i += 1) {
@@ -111,12 +103,26 @@ export async function generateContour(
 			points.push({ x: cx + Math.cos(theta) * r, y: cy + Math.sin(theta) * r });
 		}
 
-		paths.push(
-			`<path d="${polyline(points)}" fill="none" stroke="${color}" stroke-width="${stroke.toFixed(2)}"${vectorEffect} stroke-linecap="round" stroke-linejoin="round"/>`,
-		);
+		rings.push(points);
 	}
+	return { rings, generatedStroke };
+}
 
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}" width="${SIZE}" height="${SIZE}" role="img" aria-label="Contour mark for ${escapeXml(
+export async function generateContour(
+	seed: string,
+	color = "#f5f5f5",
+	options: ContourOptions = {},
+): Promise<string> {
+	const { rings, generatedStroke } = await contourGeometry(seed);
+	const stroke = options.strokeWidth ?? generatedStroke;
+	const vectorEffect = options.nonScalingStroke
+		? ' vector-effect="non-scaling-stroke"'
+		: "";
+	const paths = rings.map(
+		(points) =>
+			`<path d="${polyline(points)}" fill="none" stroke="${color}" stroke-width="${stroke.toFixed(2)}"${vectorEffect} stroke-linecap="round" stroke-linejoin="round"/>`,
+	);
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CONTOUR_SIZE} ${CONTOUR_SIZE}" width="${CONTOUR_SIZE}" height="${CONTOUR_SIZE}" role="img" aria-label="Contour mark for ${escapeXml(
 		seed,
 	)}"><g>${paths.join("")}</g></svg>`;
 }
