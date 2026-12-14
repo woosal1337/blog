@@ -20,7 +20,7 @@ function Result({ run, previous }: { run: Run; previous?: Run }) {
 				</span>
 			</div>
 			<p className="text-[14px] text-ink-soft">
-				Each exact match earns one point. These practice cases cannot predict
+				Each exact match earns one point. These synthetic cases cannot predict
 				how a model will perform on real requests.
 			</p>
 			{previous && (
@@ -141,18 +141,6 @@ export function Lab({ initial }: { initial: Trials }) {
 			<form className={card} onSubmit={submit}>
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					<SectionLabel>Ticket routing</SectionLabel>
-					<button
-						type="button"
-						disabled={pending}
-						className={secondary}
-						onClick={() => {
-							setName("Hand-written sample");
-							setText(JSON.stringify(initial.sample, null, 2));
-							setMessage("");
-						}}
-					>
-						Load sample
-					</button>
 				</div>
 				<label className="mt-6 block text-[14px] text-ink-soft">
 					Run name

@@ -22,7 +22,7 @@ export function Resource<T>({
 	if (failed)
 		return (
 			<div role="alert" className="py-14 text-ink-soft">
-				The notebook could not load.{" "}
+				The archive could not load.{" "}
 				<button
 					className="underline underline-offset-4"
 					type="button"

@@ -1,9 +1,9 @@
-import { Notebook } from "@/components/eval/notebook";
+import { Archive } from "@/components/eval/archive";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 export const metadata: Metadata = {
 	title: "Eval",
-	description: "A private notebook for AI evaluation.",
+	description: "Model research, benchmarks and evaluation results.",
 	robots: { index: false, follow: false },
 	referrer: "no-referrer",
 };
@@ -19,7 +19,7 @@ export default function EvalSection() {
 				</div>
 			}
 		>
-			<Notebook />
+			<Archive />
 		</Suspense>
 	);
 }

@@ -5,8 +5,8 @@ export function EvalLink({ className }: { className?: string }) {
 	return (
 		<a
 			href="/eval"
-			title="Private notebook"
-			aria-label="Eval, private notebook"
+			title="Private research archive"
+			aria-label="Eval, private research archive"
 			className={cn(
 				"inline-flex items-center gap-1.5 font-ui text-ink-soft transition-colors duration-200 ease-house hover:text-ink",
 				className,

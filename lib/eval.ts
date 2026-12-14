@@ -2,17 +2,9 @@ export type Entry = {
 	slug: string;
 	title: string;
 	date: string;
-	type: "Research" | "Note" | "Experiment";
+	type: "Model research" | "Benchmark" | "Eval" | "Result";
 	summary: string;
-	prompt: string;
-	completed: string | null;
-	hasNote: boolean;
-};
-export type Note = {
-	text: string;
-	revision: number;
-	updated: string | null;
-	completed: string | null;
+	source: string;
 };
 export type Run = {
 	id: string;
@@ -31,7 +23,7 @@ export type Run = {
 };
 export type Trials = {
 	prompt: string;
-	sample: Record<string, string>;
+
 	runs: Run[];
 };
 
@@ -45,7 +37,7 @@ export function matches(entries: Entry[], query: string, filter: string) {
 	const words = query.trim().toLowerCase().split(/\s+/);
 	return entries.filter((entry) => {
 		if (filter !== "All" && entry.type !== filter) return false;
-		const text = [entry.title, entry.summary, entry.type, entry.prompt]
+		const text = [entry.title, entry.summary, entry.type, entry.source]
 			.join(" ")
 			.toLowerCase();
 		return words.every((word) => text.includes(word));
@@ -53,7 +45,7 @@ export function matches(entries: Entry[], query: string, filter: string) {
 }
 export class AccessError extends Error {
 	constructor(readonly status: number) {
-		super("The notebook could not load.");
+		super("The archive could not load.");
 	}
 }
 export async function request<T>(
