@@ -32,13 +32,16 @@ export function BackButton({
 	href = "/",
 	label = "Back to home",
 	className,
+	reloadDocument = false,
 }: {
 	href?: string;
 	label?: string;
 	className?: string;
+	reloadDocument?: boolean;
 }) {
+	const Anchor = reloadDocument ? "a" : Link;
 	return (
-		<Link
+		<Anchor
 			href={href}
 			aria-label={label}
 			data-sound="back"
@@ -47,6 +50,6 @@ export function BackButton({
 			<GlassButtonSurface size={40}>
 				<BackIcon />
 			</GlassButtonSurface>
-		</Link>
+		</Anchor>
 	);
 }

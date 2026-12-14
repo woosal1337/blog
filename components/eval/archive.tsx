@@ -64,6 +64,7 @@ function Library({ entries }: { entries: Entry[] }) {
 						</Link>
 					</div>
 					<StoryCard
+						unoptimized
 						featured
 						title={featured.title}
 						date={formatPostDate(featured.date)}
@@ -162,6 +163,7 @@ function Library({ entries }: { entries: Entry[] }) {
 				<div className="grid gap-4 md:grid-cols-2">
 					{visible.map((item) => (
 						<StoryCard
+							unoptimized
 							key={item.slug}
 							href={reader(item.slug)}
 							title={item.title}
@@ -237,7 +239,7 @@ export function Archive() {
 				{!slug && (
 					<>
 						<div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-							<BackButton />
+							<BackButton reloadDocument />
 							<nav
 								aria-label="Eval"
 								className="flex items-center gap-6 text-[14px]"

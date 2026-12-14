@@ -16,6 +16,7 @@ export type StoryCardProps = {
 	publishedAt?: string;
 
 	featured?: boolean;
+	unoptimized?: boolean;
 	className?: string;
 };
 
@@ -28,6 +29,7 @@ export function StoryCard({
 	cover,
 	publishedAt,
 	featured = false,
+	unoptimized,
 	className,
 }: StoryCardProps) {
 	return (
@@ -48,6 +50,7 @@ export function StoryCard({
 				>
 					<Image
 						src={cover}
+						unoptimized={unoptimized}
 						alt={`Cover image for “${title}”`}
 						fill
 						priority={featured}

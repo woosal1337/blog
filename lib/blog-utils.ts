@@ -15,6 +15,7 @@ export function postIconSrc(slug: string): string {
 
 export function formatPostDate(date: string): string {
 	return new Date(date).toLocaleDateString("en-US", {
+		timeZone: /^\d{4}-\d{2}-\d{2}$/.test(date) ? "UTC" : undefined,
 		year: "numeric",
 		month: "short",
 		day: "numeric",
