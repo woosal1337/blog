@@ -1,3 +1,4 @@
+import { EvalLink } from "@/components/blocks/eval-link";
 import { AnimatedContourLogo } from "@/components/ds/animated-contour-logo";
 import { NAV_ITEMS } from "@/components/ds/nav-items";
 import { Shell } from "@/components/ds/shell";
@@ -87,9 +88,13 @@ export function SiteFooter() {
 					<FooterColumn>
 						{PAGES.map((item) => (
 							<li key={item.href}>
-								<Link href={item.href} className={quietLink}>
-									{item.label}
-								</Link>
+								{item.href === "/eval" ? (
+									<EvalLink className={quietLink} />
+								) : (
+									<Link href={item.href} className={quietLink}>
+										{item.label}
+									</Link>
+								)}
 							</li>
 						))}
 					</FooterColumn>

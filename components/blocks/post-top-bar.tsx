@@ -49,7 +49,10 @@ function CheckIcon() {
 	);
 }
 
-export function PostTopBar() {
+export function PostTopBar({
+	backHref = "/",
+	backLabel = "Back to home",
+}: { backHref?: string; backLabel?: string } = {}) {
 	const [copied, setCopied] = useState(false);
 
 	const copy = () => {
@@ -62,7 +65,7 @@ export function PostTopBar() {
 
 	return (
 		<div className="mb-10 flex items-center justify-between">
-			<BackButton />
+			<BackButton href={backHref} label={backLabel} />
 			<button
 				type="button"
 				onClick={copy}

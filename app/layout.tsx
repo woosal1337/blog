@@ -1,8 +1,8 @@
 import { LowerTitle } from "@/components/ds/lower-title";
+import { SiteAnalytics } from "@/components/providers/site-analytics";
 import { SoundProvider } from "@/components/providers/sound-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { OA_COLLECTOR_URL, OA_TRACKING_KEY } from "@/lib/analytics";
 import {
 	SITE_DESCRIPTION,
 	SITE_HANDLE,
@@ -93,12 +93,7 @@ export default function RootLayout({
 			suppressHydrationWarning
 		>
 			<head>
-				<script
-					async
-					src={`${OA_COLLECTOR_URL}/oa.js`}
-					data-key={OA_TRACKING_KEY}
-					data-collector={OA_COLLECTOR_URL}
-				/>
+				<SiteAnalytics />
 			</head>
 			<body>
 				<LowerTitle />

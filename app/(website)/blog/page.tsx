@@ -1,3 +1,4 @@
+import { EvalLink } from "@/components/blocks/eval-link";
 import { ShapeStudy } from "@/components/blocks/shape-study";
 import { BackButton } from "@/components/ds/back-button";
 import { EntryRow } from "@/components/ds/entry-row";
@@ -54,7 +55,10 @@ export default async function BlogIndexPage() {
 			{posts.length === 0 ? (
 				<Section>
 					<Shell width="column">
-						<BackButton className="mb-8" />
+						<div className="mb-8 flex items-center justify-between">
+							<BackButton />
+							<EvalLink className="text-[14px]" />
+						</div>
 						<h1 className="font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
 							Writing on AI systems and tools
 						</h1>
@@ -68,7 +72,10 @@ export default async function BlogIndexPage() {
 				<>
 					<Section tint>
 						<Shell width="column">
-							<BackButton className="mb-8" />
+							<div className="mb-8 flex items-center justify-between">
+								<BackButton />
+								<EvalLink className="text-[14px]" />
+							</div>
 							<Reveal immediate className="mb-8">
 								<header>
 									<h1 className="font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">

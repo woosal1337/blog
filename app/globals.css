@@ -582,3 +582,7 @@ html *::after,
 html *::placeholder {
 	text-transform: lowercase !important;
 }
+
+html [data-verbatim] {
+	text-transform: none !important;
+}

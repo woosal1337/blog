@@ -1,4 +1,5 @@
 import { BioProse } from "@/components/blocks/bio-prose";
+import { EvalLink } from "@/components/blocks/eval-link";
 import { FameShelf } from "@/components/blocks/fame-shelf";
 import { LabOrbit } from "@/components/blocks/lab-orbit";
 import { SocialIcons } from "@/components/blocks/social-icons";
@@ -101,6 +102,7 @@ export default async function HomePage() {
 						<span className="text-ink">@woosal1337</span>
 					</span>
 					<IconLink href="mailto:ege@chele.bi">ege[at]chele.bi</IconLink>
+					<EvalLink />
 				</div>
 
 				<div className="mt-24 grid gap-x-6 gap-y-14 sm:grid-cols-2">
