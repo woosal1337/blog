@@ -24,6 +24,16 @@ export function absoluteUrl(pathname: string): string {
 	return new URL(pathname, SITE_URL).toString();
 }
 
+export function postPreviewUrl(slug: string) {
+	return absoluteUrl(`/blog-og/${slug}?v=2`);
+}
+
+export function videoPreviewUrl(thumbnail: string) {
+	const url = new URL(thumbnail, SITE_URL);
+	url.searchParams.set("v", "2");
+	return url.toString();
+}
+
 type PageMetadataOptions = {
 	title: string;
 	socialTitle?: string;
@@ -84,7 +94,7 @@ export function createEpisodeMetadata(
 	const description = meta.seoDescription ?? meta.summary;
 	const socialDescription = meta.socialDescription ?? description;
 	const canonical = absoluteUrl(`/videos/${slug}`);
-	const image = absoluteUrl(meta.thumbnail);
+	const image = videoPreviewUrl(meta.thumbnail);
 
 	return {
 		title: { absolute: title },
@@ -141,7 +151,7 @@ export function createPostMetadata(
 	const description = meta.seoDescription ?? meta.summary;
 	const socialDescription = meta.socialDescription ?? description;
 	const canonical = absoluteUrl(`/blog/${slug}`);
-	const image = absoluteUrl(`/blog-og/${slug}`);
+	const image = postPreviewUrl(slug);
 
 	return {
 		title: { absolute: meta.title },

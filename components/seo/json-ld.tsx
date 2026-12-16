@@ -7,6 +7,8 @@ import {
 	SITE_URL,
 	WEBSITE_ID,
 	absoluteUrl,
+	postPreviewUrl,
+	videoPreviewUrl,
 } from "@/lib/seo";
 import type {
 	VideoEpisodeFrontmatter,
@@ -154,7 +156,7 @@ export function VideoObjectJsonLd({
 }) {
 	const url = absoluteUrl(`/videos/${slug}`);
 	const description = meta.seoDescription ?? meta.summary;
-	const thumbnail = absoluteUrl(meta.thumbnail);
+	const thumbnail = videoPreviewUrl(meta.thumbnail);
 
 	const clips = (meta.chapters ?? []).map((chapter, index, all) => {
 		const startOffset = chapterSeconds(chapter.time);
@@ -237,7 +239,7 @@ export function ArticleJsonLd({
 }) {
 	const url = absoluteUrl(`/blog/${slug}`);
 	const description = meta.seoDescription ?? meta.summary;
-	const image = absoluteUrl(`/blog-og/${slug}`);
+	const image = postPreviewUrl(slug);
 
 	return (
 		<JsonLd

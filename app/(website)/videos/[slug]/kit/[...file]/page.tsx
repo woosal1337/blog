@@ -2,7 +2,7 @@ import { BackButton } from "@/components/ds/back-button";
 import { Section, Shell } from "@/components/ds/shell";
 import { outboundProps } from "@/lib/analytics";
 import { rehypePrettyCodeOptions } from "@/lib/mdx-options.mjs";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, videoPreviewUrl } from "@/lib/seo";
 import {
 	formatBytes,
 	getAllEpisodes,
@@ -55,6 +55,7 @@ export async function generateMetadata({
 	if (!loaded) return {};
 
 	const { episode, file } = loaded;
+	const image = videoPreviewUrl(episode.thumbnail);
 	const name = file.split("/").pop() ?? file;
 	const title = `${name} — ${episode.title} kit`;
 	const description = episode.kit?.intro
@@ -69,6 +70,12 @@ export async function generateMetadata({
 				`/videos/${episode.slug}/kit/${kitFileSlug(file)}`,
 			),
 		},
+		twitter: {
+			card: "summary_large_image",
+			title,
+			description,
+			images: [image],
+		},
 		openGraph: {
 			title,
 			description,
@@ -76,7 +83,7 @@ export async function generateMetadata({
 			type: "article",
 			images: [
 				{
-					url: absoluteUrl(episode.thumbnail),
+					url: image,
 					width: 1280,
 					height: 720,
 					alt: episode.thumbnailAlt ?? episode.title,
