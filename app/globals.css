@@ -529,11 +529,6 @@
 		overflow: visible;
 	}
 
-	/* The metal-fx shader has a blue-white highlight. The silver of the profile picture is neutral grey. */
-	:is(.metal-fx-canvas, .metal-fx-glow-canvas, .metal-fx-rim-canvas) {
-		filter: grayscale(1);
-	}
-
 	.glass-chip {
 		position: relative;
 		background: radial-gradient(
@@ -572,6 +567,12 @@
 		mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
 		mask-composite: exclude;
 	}
+}
+
+/* The metal-fx shader has a blue-white highlight. The silver of the profile picture is neutral grey. */
+/* Outside the layers: metal-fx adds these classes at run time, so Tailwind drops the rule from a layer. */
+:is(.metal-fx-canvas, .metal-fx-glow-canvas, .metal-fx-rim-canvas) {
+	filter: grayscale(1);
 }
 
 /* shortcut: painted case only. logos, book covers, and youtube frames stay as drawn. */
