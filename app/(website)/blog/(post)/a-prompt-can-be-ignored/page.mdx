@@ -1,0 +1,192 @@
+import { createPostMetadata } from "@/lib/seo";
+
+export const meta = {
+	title: "A prompt can be ignored",
+	seoTitle: "Foundation: A Repository Template That AI Coding Agents Follow",
+	date: "2026-12-17",
+	summary:
+		"I use five coding agents across more than thirty repositories. Foundation lets me write a rule once and run the same checks in each project.",
+	seoDescription:
+		"How I use Foundation to plan a change with a coding agent, test it and review the pull request. Git hooks and CI run the same checks.",
+	socialDescription:
+		"Rules in a prompt did not hold across thirty repositories and five coding agents. Hooks did.",
+	tags: ["agents", "workflow", "architecture", "git", "quality"],
+	cover: "/blog-cover/a-prompt-can-be-ignored",
+	coverAlt:
+		"Contour artwork for a repository template that AI coding agents follow",
+};
+
+export const metadata = createPostMetadata(meta, "a-prompt-can-be-ignored");
+
+<PostMeta meta={meta} />
+<ArticleJsonLd meta={meta} slug="a-prompt-can-be-ignored" />
+
+I work in more than thirty repositories. Some are mine. Others belong to a studio and to clients. I use five coding agents. [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex), [Cursor](https://cursor.com), [Gemini](https://gemini.google.com), and [pi](https://pi.dev) write most of the code.
+
+One agent used to add a `Co-authored-by` line to every commit. I asked it to stop. It did. In the next repository, it put its name on every commit again.
+
+AI agents write all the code in our lab. I am fine with co-author credit when I choose to give it. When a tool puts its name back on every commit, that feels like guerrilla marketing.
+
+**A default overrode my choice.** How many times should I have to say it?
+
+I had the same problem with private task IDs in public pull requests. Agents added comments where I wanted clearer names and tests. Agents picked a new UI library or font for each web app without asking me.
+
+In [The agent native home](/blog/the-agent-native-home), I wrote about the memo that every agent reads on my machine. I wanted the rules for a project to travel with the code. So I built [Foundation](https://github.com/woosal1337/foundation), the repository template I use for new and existing projects.
+
+My [first decision record](https://github.com/woosal1337/foundation/blob/main/docs/decisions/0001-spec-driven-workflow.md) puts it this way.
+
+*A prompt can be ignored. A hook cannot.*
+
+A hook runs a command when I commit or push. I can skip a local hook, so GitHub runs the checks again.
+
+## One command in every repository
+
+I run the same command in every project that uses Foundation.
+
+```bash
+python3 tools/quality.py check
+```
+
+The [runner](https://github.com/woosal1337/foundation/blob/main/tools/quality.py) reads an ordered list of commands from `PROJECT.json`. A Python service and a Next.js app have different tests. I can switch between them without looking up how to run either suite.
+
+```python
+if action == "check":
+    for check in project["quality"]["checks"]:
+        print("Check: " + check["id"], flush=True)
+        result = run(check["argv"], check.get("env"))
+        if result:
+            return result
+    return 0
+```
+
+The runner rejects a list that omits a required check or repeats an ID. It stops at the first failure. If a tool is missing, the check fails.
+
+Take that co-author line. In my repositories I choose to leave agent credit out of the history. The `commit-msg` hook reads the proposed message and rejects the line before Git writes the commit. It also checks my Git identity and the branch name. The hook stops the commit if I turn off signing.
+
+What if I forget to install the hooks? The [commit check](https://github.com/woosal1337/foundation/blob/main/tools/check-commits.py) reads the history too. The same line fails the check on the pull request.
+
+## What happens before an agent says “done”
+
+In the first version of Foundation, an agent could say “done” and leave me to find the failing test.
+
+The [`Stop` hook in Claude Code](https://code.claude.com/docs/en/hooks) changed that. When Claude tries to finish, the hook compares a hash of the files with the one it saved last time. If the files changed, it runs the same command I use.
+
+On failure, Claude gets the last forty lines of output and a chance to fix the problem. If Claude stops again without a change, the hook stays quiet.
+
+*The agent hears about the red check before I do.*
+
+Claude also warns me about missing hooks and can stop a force push. Every agent goes through Git and GitHub.
+
+| When | What runs |
+|---|---|
+| Before a commit | The `pre-commit` hook runs the full list. |
+| Before a push | The `pre-push` hook runs the project tests and checks the history. |
+| On a pull request or a push to `main` | Continuous integration (CI) runs the list on a clean checkout. |
+| Before GitHub accepts a push to `main` | My ruleset requires signed commits and a linear history. The `checks` job must pass. |
+
+## How I use Foundation for a feature
+
+In version 2, I put the steps for a change in `AGENTS.md`. Each project describes its product and architecture at the top. All projects share the steps below that. Claude Code reads the same file through the `@AGENTS.md` line in `CLAUDE.md`.
+
+Say I want a search page to remember a filter after a reload. Fixing a typo on the filter button needs no proposal. Saving a choice changes the behavior of the page. I want to review that decision first.
+
+**Agree on the behavior.** The agent opens a task on my private board and drafts a proposal with [OpenSpec](https://github.com/Fission-AI/OpenSpec). Before the agent writes code, I want an answer to one question.
+
+*If I send you the link, should you see my filter too?*
+
+I decide the filter should stay in my browser. If we need a new control, the agent searches [Index](https://index.chele.bi) first. I keep a catalog of design resources there. The agent filters the results by our stack and lists its sources in the proposal.
+
+The agent waits for my approval. Changes to an API or stored data need the same review. So does a new dependency.
+
+**Test the decision.** The agent creates `feat-saved-filters` from `main` and writes the tests first. One test selects “Open” and reloads the page. The “Open” filter should stay active. A second test opens the same URL in a fresh browser. It should show all results.
+
+**Review the change.** The agent writes the code and runs the checks. It tries the feature in the product and asks a second agent to review the diff. The first agent fixes any problems.
+
+**Keep the decision.** Once I approve delivery, the agent archives the change on the same branch. I chose OpenSpec because it updates `openspec/specs/` at that point. The next agent can read what a reload should do without digging through old proposals.
+
+The agent pushes the branch and opens a pull request. After CI passes, the merge still needs my go-ahead. I use a clean working tree and run two commands.
+
+```bash
+git switch main
+python3 tools/quality.py merge feat-saved-filters
+```
+
+GitHub’s merge buttons make GitHub the committer. I want the history to keep my project email and signature. The [merge command](https://github.com/woosal1337/foundation/blob/main/docs/quality.md#merging) moves `main` to the reviewed commit without creating another one. It checks the history and pushes `main`. GitHub marks the pull request as merged.
+
+The agent records the results on my private task board with links to the commits and pull request. The task ID stays off GitHub.
+
+## Trust comes from main
+
+The hardest part was deciding which copy of a rule to trust.
+
+I keep comments out of source files. Some tools need directives like `// @ts-expect-error`, so `PROJECT.json` has a list of exceptions.
+
+Imagine an agent adds a comment. The [comment checker](https://github.com/woosal1337/foundation/blob/main/tools/check-source-comments.py) catches it. What stops the agent from adding that file to the list of exceptions in the same commit?
+
+[`tools/trusted.py`](https://github.com/woosal1337/foundation/blob/main/tools/trusted.py) reads the list from `origin/main`. This command shows the file the check sees.
+
+```bash
+git show origin/main:PROJECT.json
+```
+
+The new exception has no effect until it reaches `main`. I review that change on its own. The commit check gets the owner from the same place.
+
+Then I tried to push a new repository for the first time. The hook looked for `origin/main` and stopped the push. That push was supposed to create `main`.
+
+Now the helper asks the remote for its branches if Git has no local copy of the default branch. An empty remote lets the checks use the local settings. If the remote has branches, I have to fetch them first. If Git cannot reach it, the check still fails.
+
+I review every change to `PROJECT.json`, `tools/` and `.github/`. CI runs the workflow on the branch under review. A change to that workflow can make a check pass without doing the work. GitHub also sees the same account whether I push or an agent uses my credentials.
+
+[Gitleaks](https://github.com/gitleaks/gitleaks) checks the staged changes and the history for secrets. I added patterns for private addresses and local paths. A client name can look like any other word, so I still look for names in the diff.
+
+## How to adopt it
+
+Nineteen repositories started from Foundation. I moved fifteen more onto it later, including twelve services in one day. [ai-recap](https://github.com/woosal1337/ai-recap) shows version 2 in use. [ade](https://github.com/woosal1337/ade) and [my-tesla](https://github.com/woosal1337/my-tesla) use version 1.
+
+### A new project
+
+I [set up the tools](https://github.com/woosal1337/foundation#set-up-a-machine) once per machine. Before your first project, [make your own copy of Foundation](https://github.com/woosal1337/foundation#use-the-template-as-your-own). The guide covers the Git history and commit signing. It also shows where to set your email in `PROJECT.json` and `.gitleaks.toml`.
+
+I run one command from the root of a clean clone to start a web project.
+
+```bash
+python3 tools/new-project.py ../my-app --stack web
+```
+
+The [script](https://github.com/woosal1337/foundation/blob/main/tools/new-project.py) copies the template files and makes the first commit locally. It checks that commit and prints the next steps for GitHub and the hooks. The ruleset needs a paid GitHub plan on a private repository.
+
+I use `web` for Next.js. The other options are `backend` for FastAPI and `mobile` for Expo. Each choice sets the checks and the CI steps. On the first branch, the agent follows `docs/stack.md` to create the app. A new tool needs my approval.
+
+### An existing project
+
+I start from the root of the repository. These commands copy only files the project lacks.
+
+```bash
+git switch -c chore-adopt-foundation
+template=$(mktemp -d)
+gh repo clone woosal1337/foundation "$template" -- --depth 1
+rsync -a --ignore-existing --exclude .git --exclude README.md --exclude LICENSE --exclude docs/ "$template"/ ./
+```
+
+I [merge the settings by hand](https://github.com/woosal1337/foundation#adopt-the-workflow-in-an-existing-repository). I keep the project’s build commands and add the shared instructions to `AGENTS.md`. I set the owner in `PROJECT.json` and match the checks to CI.
+
+I set `quality.commits.since` to the last commit before the move. That lets me apply the new rules without rewriting years of history. Then I install the hooks and run the checks.
+
+```bash
+python3 tools/quality.py hooks-install
+python3 tools/quality.py check
+```
+
+I wait until I change a feature to write its first spec. The parts of the product we touch most get specs first.
+
+## Write the rule once
+
+The smallest move was a marketing site from 2024. It had no agent instructions and no CI. I moved it over in one commit that touched 47 files. The project now runs fifteen checks on every commit.
+
+A slow check costs me time on every commit. A bad rule can stop a project on its first push. I accept that cost. I no longer spend a review looking for the same co-author line. I can ask what happens when someone shares a filtered search.
+
+When a mistake repeats, I write the rule in `AGENTS.md`. If a tool can check it, I add the check in `tools/` and a test in `tools/tests/`. I record the reason in `docs/decisions/`. Then I can copy the fix into the other repositories.
+
+*Write the rule once. Let the hook repeat it.*
+
+<RelatedPosts currentSlug="a-prompt-can-be-ignored" />
