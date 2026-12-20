@@ -1,3 +1,4 @@
+import { ChromeCursor } from "@/components/ds/chrome-cursor";
 import { LowerTitle } from "@/components/ds/lower-title";
 import { SoundProvider } from "@/components/providers/sound-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -118,6 +119,7 @@ export default function RootLayout({
 					<TooltipProvider>{children}</TooltipProvider>
 				</ThemeProvider>
 				<SoundProvider />
+				<ChromeCursor />
 			</body>
 		</html>
 	);

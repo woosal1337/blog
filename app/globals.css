@@ -583,3 +583,54 @@ html *::after,
 html *::placeholder {
 	text-transform: lowercase !important;
 }
+
+[data-chrome-target]:hover {
+	cursor: none !important;
+}
+
+.chrome-cursor {
+	position: fixed;
+	inset: 0 auto auto 0;
+	z-index: 2147483647;
+	pointer-events: none;
+	user-select: none;
+	filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.75));
+}
+
+.chrome-cursor > span {
+	display: block;
+	width: 28px;
+	height: 28px;
+	overflow: hidden;
+	translate: -3px -2px;
+	transform-origin: 3px 2px;
+	transition: transform 160ms var(--ease-house);
+}
+
+.chrome-cursor[data-shape="hand"] > span {
+	translate: -11px -2px;
+	transform-origin: 11px 2px;
+}
+
+.chrome-cursor[data-pressed] > span {
+	transform: scale(0.93, 0.86);
+	transition-duration: 100ms;
+}
+
+/* Each row of the sprite has 64 frames. The fingertip and arrow tip stay fixed. */
+.chrome-cursor img {
+	display: block;
+	max-width: none;
+	height: 200%;
+	animation: chrome-reflection 3.2s steps(64) infinite;
+}
+
+.chrome-cursor[data-shape="hand"] img {
+	translate: 0 -50%;
+}
+
+@keyframes chrome-reflection {
+	to {
+		transform: translateX(-100%);
+	}
+}

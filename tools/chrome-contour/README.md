@@ -37,3 +37,9 @@ The hash comes from the contour lines of the title. A changed title thus needs a
 | `public/icons/refikanadol.png` | `OUT.png 512 128 tools/chrome-contour/env.jpg` (no SVG: the chrome square) | crop to the square, resize to 64 px with premultiplied alpha, oxipng |
 
 The flat SVG marks stay in use for small sizes and for all other places.
+
+## Liquid chrome cursor
+
+Run `bun tools/chrome-contour/render-cursor.ts` to rebuild `public/chrome-cursor.webp`. Run `bun tools/chrome-contour/check-cursor.ts` to check the file.
+
+Each row has 64 frames. The first row holds the arrow. The second holds the hand. Each frame measures 56 by 56 pixels. The browser draws it at half size. If you change a shape, check its tip against the offsets in `app/globals.css`.

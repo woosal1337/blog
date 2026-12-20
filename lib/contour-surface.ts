@@ -38,7 +38,7 @@ function polarRing(points: { x: number; y: number }[]) {
 }
 
 // The light map gives the brightness of the mirror at each angle.
-function reflect(light: LightMap, x: number, y: number, z: number) {
+export function reflect(light: LightMap, x: number, y: number, z: number) {
 	const k = (2 * z) / (x * x + y * y + z * z);
 	const u = 0.5 - Math.atan2(1 - k * z, k * x) / (2 * Math.PI);
 	const v = 0.5 + Math.asin(Math.min(1, Math.max(-1, k * y))) / Math.PI;
