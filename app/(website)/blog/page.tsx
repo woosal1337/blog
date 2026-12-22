@@ -1,4 +1,3 @@
-import { ShapeStudy } from "@/components/blocks/shape-study";
 import { BackButton } from "@/components/ds/back-button";
 import { EntryRow } from "@/components/ds/entry-row";
 import { Reveal } from "@/components/ds/reveal";
@@ -80,9 +79,6 @@ export default async function BlogIndexPage() {
 										research.
 									</p>
 								</header>
-							</Reveal>
-							<Reveal immediate className="mb-6">
-								<ShapeStudy study="mesh" className="h-[180px] sm:h-[220px]" />
 							</Reveal>
 							<Reveal immediate>
 								<StoryCard

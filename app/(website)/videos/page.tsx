@@ -1,4 +1,3 @@
-import { ShapeStudy } from "@/components/blocks/shape-study";
 import { BackButton } from "@/components/ds/back-button";
 import { EpisodeCard } from "@/components/ds/episode-card";
 import { Reveal } from "@/components/ds/reveal";
@@ -45,10 +44,6 @@ export default async function VideosPage() {
 								work.
 							</p>
 						</header>
-					</Reveal>
-
-					<Reveal immediate className="mb-6">
-						<ShapeStudy study="orbit" className="h-[190px] sm:h-[230px]" />
 					</Reveal>
 
 					{episodes.length === 0 ? (
