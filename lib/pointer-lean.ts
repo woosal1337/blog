@@ -1,5 +1,3 @@
-// How much a round picture leans toward the pointer, and in which direction.
-// The amount is 0 at the center, 1 at the edge, and 0 again at `reach` px outside the edge.
 export function pointerLean(
 	dx: number,
 	dy: number,

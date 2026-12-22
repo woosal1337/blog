@@ -1,55 +1,43 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
 /node_modules
 /.pnp
 .pnp.js
 .yarn/install-state.gz
 
-# testing
 /coverage
 
-# next.js
 /.next/
 /.next-dev/
+/.next-verify/
 /out/
 
-# production
 /build
 
-# python (kit scripts)
 __pycache__/
 *.py[cod]
 
-# misc
 .DS_Store
 *.pem
 
-# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
 .env*.local
 .env
 
-# vercel
 .vercel
 
-# typescript
 *.tsbuildinfo
 next-env.d.ts
 .vscode
 
-# ide
 .idea
 
-# local AI tooling config (never commit — leaks local paths)
 .air/
-# impeccable design-context (regenerate per design; keep out of public repo)
 .impeccable/
-# local sound-regeneration helper (needs the ElevenLabs key via vaulted)
 scripts/generate-sounds.sh
 
 .wrangler/
+
+.claude/settings.local.json
+.claude/worktrees/

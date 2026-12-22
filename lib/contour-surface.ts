@@ -7,7 +7,6 @@ const BAND_HEIGHT = 3.2;
 const DOME_HEIGHT = 7;
 type LightMap = Pick<ImageData, "width" | "height" | "data">;
 
-// Each ring has its own center. Measure all eight from the center of the image.
 function polarRing(points: { x: number; y: number }[]) {
 	const radii = new Float32Array(STEPS);
 	const slopes = new Float32Array(STEPS);
@@ -37,7 +36,6 @@ function polarRing(points: { x: number; y: number }[]) {
 	return { radii, slopes };
 }
 
-// The light map gives the brightness of the mirror at each angle.
 export function reflect(light: LightMap, x: number, y: number, z: number) {
 	const k = (2 * z) / (x * x + y * y + z * z);
 	const u = 0.5 - Math.atan2(1 - k * z, k * x) / (2 * Math.PI);
@@ -83,7 +81,6 @@ function sample(
 	if (b < 0) inner = 0;
 	const gap = outer - inner;
 	const t = (radius - inner) / gap;
-	// Each band has a round cross section. The center forms a single dome.
 	let width = gap;
 	let u = 2 * t - 1;
 	let depth = 2 * BAND_HEIGHT;
@@ -92,7 +89,6 @@ function sample(
 	let slope: number;
 	if (b < 0) {
 		depth = DOME_HEIGHT;
-		// Solve for the radius on the dome. The crown is round. The rim follows the inner ring.
 		const delta = outer - core;
 		u = t;
 		for (let n = 0; n < 4; n++) {
@@ -106,7 +102,6 @@ function sample(
 		slope = (slopeIn + (slopeOut - slopeIn) * t) / radius;
 	}
 	const normal = (depth * u) / radius;
-	// Use the slope of the ring to turn each reflection with the curve.
 	return reflect(
 		light,
 		(x + slope * y) * normal,
@@ -115,7 +110,6 @@ function sample(
 	);
 }
 
-// Use four points in each pixel to smooth the edges.
 const SAMPLE_X = [0.125, 0.625, 0.375, 0.875];
 const SAMPLE_Y = [0.375, 0.125, 0.875, 0.625];
 
@@ -124,7 +118,6 @@ export async function createChromeRenderer(seed: string, light: LightMap) {
 	const bands = rings.map(polarRing);
 	const core = Math.min(...bands[0].radii);
 
-	// Keep a small margin if a wide mark reaches the edge.
 	let extent = CENTER;
 	for (const { x, y } of rings[rings.length - 1]) {
 		extent = Math.max(

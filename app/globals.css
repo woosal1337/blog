@@ -569,13 +569,10 @@
 	}
 }
 
-/* The metal-fx shader has a blue-white highlight. The silver of the profile picture is neutral grey. */
-/* Outside the layers: metal-fx adds these classes at run time, so Tailwind drops the rule from a layer. */
 :is(.metal-fx-canvas, .metal-fx-glow-canvas, .metal-fx-rim-canvas) {
 	filter: grayscale(1);
 }
 
-/* shortcut: painted case only. logos, book covers, and youtube frames stay as drawn. */
 html,
 html *,
 html *::before,
@@ -617,7 +614,6 @@ html *::placeholder {
 	transition-duration: 100ms;
 }
 
-/* Each row of the sprite has 64 frames. The fingertip and arrow tip stay fixed. */
 .chrome-cursor img {
 	display: block;
 	max-width: none;

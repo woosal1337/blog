@@ -9,7 +9,6 @@ export function PostGlyph({
 	className?: string;
 }) {
 	return (
-		// eslint-disable-next-line @next/next/no-img-element
 		<img
 			src={postIconSrc(slug)}
 			alt=""

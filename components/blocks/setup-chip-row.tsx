@@ -62,7 +62,6 @@ function Mark({
 				>
 					<span className="grid size-11 place-items-center rounded-[10px] bg-white">
 						{src ? (
-							// eslint-disable-next-line @next/next/no-img-element
 							<img
 								src={src}
 								alt=""

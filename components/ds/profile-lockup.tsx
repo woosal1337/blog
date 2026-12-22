@@ -13,11 +13,8 @@ type ProfileLockupProps = {
 
 const PICTURE = { src: "/pfp.png", alt: "", width: 40, height: 40 };
 
-// The pointer has an effect up to this distance from the picture edge, in px. The glass buttons use the same value.
 const REACH = 36;
 
-// The feel of the picture. stretch and squeeze are parts of the size. shift is in px.
-// calm and excited are the size of the liquid wobble in px, at rest and with the pointer at the edge.
 const FEEL = { stretch: 0.1, squeeze: 0.06, shift: 2.5, calm: 5, excited: 8 };
 
 export function ProfileLockup({
@@ -36,7 +33,6 @@ export function ProfileLockup({
 
 		const react = (event?: PointerEvent) => {
 			const rect = box.getBoundingClientRect();
-			// Mouse only: a touch has no hover, so the picture would keep the lean of the last touch.
 			const lean =
 				event?.pointerType === "mouse"
 					? pointerLean(
@@ -47,7 +43,6 @@ export function ProfileLockup({
 						)
 					: null;
 			const { amount = 0, ux = 0, uy = 0 } = lean ?? {};
-			// Stretch along the line to the pointer, squeeze across it, and move toward the pointer.
 			const across = 1 - FEEL.squeeze * amount;
 			const extra = 1 + FEEL.stretch * amount - across;
 			const move = FEEL.shift * amount;
@@ -71,14 +66,12 @@ export function ProfileLockup({
 
 	return (
 		<div className={cn("flex items-center gap-3", className)}>
-			{/* The clip keeps the flat base of the lower sphere straight while the picture moves. */}
 			<span
 				ref={picture}
 				className="relative flex shrink-0 origin-bottom transition-[scale] duration-300 ease-house [clip-path:inset(-20px_-20px_0_-20px)] motion-safe:active:duration-100 motion-safe:active:[scale:1.04_0.88]"
 			>
 				<span className="flex transition-transform duration-300 ease-house motion-safe:[filter:url(#liquid-chrome)]">
 					<Image {...PICTURE} priority className="size-10" />
-					{/* A mirror copy below the base. The motion moves pixels up, and this copy fills the gap. */}
 					<Image
 						{...PICTURE}
 						priority
@@ -100,7 +93,6 @@ export function ProfileLockup({
 							numOctaves="2"
 							seed="7"
 						/>
-						{/* The hue turn moves the noise between its color channels, so the surface flows in a loop with no jump. */}
 						<feColorMatrix type="hueRotate" values="0">
 							<animate
 								attributeName="values"

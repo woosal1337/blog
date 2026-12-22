@@ -60,7 +60,6 @@ export function PostPeek({
 			>
 				<span className="glass-chip block overflow-hidden whitespace-normal rounded-[16px] p-4 text-left">
 					{iconSrc ? (
-						// eslint-disable-next-line @next/next/no-img-element
 						<img
 							src={iconSrc}
 							alt=""

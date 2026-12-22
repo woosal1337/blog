@@ -28,7 +28,6 @@ async function surface(path: string) {
 		`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${width}" viewBox="0 0 ${size} ${size}"><path d="${path}"/></svg>`,
 	);
 	const mask = await sharp(image).extractChannel("alpha").raw().toBuffer();
-	// Solve the Poisson equation inside each outline. Keep the edge at zero height.
 	const z = new Float32Array(mask.length);
 	for (let step = 0; step < 1600; step++) {
 		for (let i = width; i < mask.length - width; i++) {
@@ -49,7 +48,6 @@ for (const [row, path] of shapes.entries()) {
 			if (!mask[i]) continue;
 			const x = (i % width) / resolution;
 			const y = Math.floor(i / width) / resolution;
-			// Two waves tilt the surface normals. The reflections move while the tip stays fixed.
 			const a = 0.28 * x - 0.17 * y + t;
 			const b = 0.1 * x + 0.34 * y - t;
 			const nx =
@@ -59,7 +57,6 @@ for (const [row, path] of shapes.entries()) {
 				0.12 * Math.sin(a) +
 				0.16 * Math.cos(b);
 			const lightness = reflect(light, nx, ny, 1);
-			// Keep a bright rim around the dark parts of the metal.
 			const rim =
 				mask[i - rimWidth] < 128 ||
 				mask[i + rimWidth] < 128 ||

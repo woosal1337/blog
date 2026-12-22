@@ -33,7 +33,6 @@ function downloadSvg(svg: string, filename: string) {
 	triggerDownload(URL.createObjectURL(blob), filename);
 }
 
-// Use the same light map as the Blender renders.
 async function readLightMap() {
 	const image = new Image();
 	image.src = environment.src;

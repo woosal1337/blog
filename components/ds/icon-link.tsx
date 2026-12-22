@@ -136,7 +136,6 @@ export function InstagramIcon({ className }: { className?: string }) {
 
 function Favicon({ host }: { host: string }) {
 	return (
-		// eslint-disable-next-line @next/next/no-img-element
 		<img
 			src={`https://www.google.com/s2/favicons?domain=${host}&sz=64`}
 			alt=""
@@ -152,7 +151,6 @@ function Favicon({ host }: { host: string }) {
 
 function BlogIcon({ src }: { src: string }) {
 	return (
-		// eslint-disable-next-line @next/next/no-img-element
 		<img
 			src={src}
 			alt=""
@@ -201,7 +199,6 @@ export function IconLink({
 	iconSrc,
 }: IconLinkProps) {
 	const icon = iconSrc ? (
-		// eslint-disable-next-line @next/next/no-img-element
 		<img
 			src={iconSrc}
 			alt=""

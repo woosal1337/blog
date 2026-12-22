@@ -34,7 +34,6 @@ export async function GET(
 					"radial-gradient(circle at 50% 46%, rgba(255,255,255,0.05), rgba(255,255,255,0) 60%)",
 			}}
 		>
-			{/* eslint-disable-next-line @next/next/no-img-element */}
 			<img src={dataUri} width={440} height={440} alt="" />
 		</div>,
 		{

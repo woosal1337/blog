@@ -298,7 +298,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 			</em>
 		),
 		img: (props) => (
-			// eslint-disable-next-line jsx-a11y/alt-text
 			<Image
 				sizes="(max-width: 768px) 100vw, 692px"
 				width={1200}

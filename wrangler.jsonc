@@ -4,7 +4,6 @@
 	"workers_dev": true,
 	"preview_urls": false,
 	"observability": { "enabled": false },
-	// Static export only: `STATIC_EXPORT=1 bun run build` writes out/.
 	"assets": {
 		"directory": "out",
 		"html_handling": "auto-trailing-slash",

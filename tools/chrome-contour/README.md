@@ -59,8 +59,35 @@ The brand guide in the lab tab uses these extra arguments after the SVG: `FINISH
 - `YAW,PITCH` turns the object, in degrees. The guide uses `28,-22`.
 - With `FRAMES`, the object swings from side to side in one loop. Each frame is one PNG.
 
+## How render.py works
+
+The arguments are `OUT.png [SIZE_PX] [SAMPLES] [ENV.png] [MARK.svg]`. The script was tested with Blender 5.2.
+
+- **With `ENV.png`**, a lat-long light map, the object reflects the same light as the spheres of the profile picture. The light map lights only the reflections. The camera sees the ground, which is transparent. The map already holds the tones of the picture, so the base color is white.
+- **Without `ENV.png`**, the softboxes in `LIGHTS` give a darker look.
+- **Without `MARK.svg`**, the object is an inflated square: `z = DEPTH * sqrt((1 - x^2) * (1 - y^2))`. Its outline is an exact square, and it fills about 71% of the frame.
+- **With `MARK.svg`**, the object is that mark: a round chrome band between each two lines, and a pillow in the inner line. The mark needs nested closed lines, with one path for each line and the same point order. Each band sits one step higher than the band around it, and each line shows as a dark groove. The camera is orthographic, and the 256-unit box of the SVG fills the frame, so the render sits exactly on the flat mark.
+
+| Constant | Meaning |
+| --- | --- |
+| `DEPTH` | Thickness of the front half. 1 is round as a sphere on the center lines. |
+| `N` | Grid steps for each side of the square |
+| `HALF_FRAME` | Half of the frame width at the object, in scene units, for a 135 mm lens at 10.5 |
+| `MARK_J`, `MARK_M` | Mesh steps along each line and across each band |
+| `MARK_HARMONICS` | The low harmonics that stay in a line, so the 2-decimal steps of the SVG do not shake the reflections |
+| `MARK_BAND` | Height of a band, in SVG units. The lines are about 9.4 apart. |
+| `MARK_PILLOW` | Height of the pillow in the inner line |
+| `MARK_STEP` | How much higher each band sits than the band around it. The steps have no sides, so light goes below the bands and they stay bright. |
+| `LIGHTS` | One softbox in each row: azimuth, elevation, width, height, strength, soft edge, and gradient |
+
+In `LIGHTS`, azimuth 0 is the camera, a positive value is to the right, and 180 is behind the object. The width and the height are angles seen from the object. The soft edge goes from 0 to 0.5. The strength falls to 35% against the direction of the gradient. The five rows are, in order: the large box at the upper left, the box on the right, the box above, the dim glow from the floor, and the box behind the object that draws a thin line of light on the outline.
+
+The mesh uses even angle steps, so the grid stays fine where the surface turns away. Each strip of a mark has its own points, so the grooves stay sharp. Blender uses the GPU when there is one, and the CPU also works.
+
 ## Liquid chrome cursor
 
 Run `bun tools/chrome-contour/render-cursor.ts` to rebuild `public/chrome-cursor.webp`. Run `bun tools/chrome-contour/check-cursor.ts` to check the file.
 
 Each row has 64 frames. The first row holds the arrow. The second holds the hand. Each frame measures 56 by 56 pixels. The browser draws it at half size. If you change a shape, check its tip against the offsets in `app/globals.css`.
+
+`render-cursor.ts` solves the Poisson equation inside each outline and keeps the edge at zero height. Two waves tilt the surface normals, so the reflections move while the tip stays in place. A bright rim surrounds the dark parts of the metal.

@@ -51,7 +51,6 @@ export function ChromeCursor() {
 				hide();
 				return;
 			}
-			// Keep the system cursor until the first frame is available.
 			if (!image.complete || !image.naturalWidth) return;
 			if (target !== next) {
 				target?.removeAttribute("data-chrome-target");
@@ -64,7 +63,6 @@ export function ChromeCursor() {
 			}
 			if (pointer.hidden) return;
 
-			// Only the reflections and the press animate. The tip follows the mouse directly.
 			pointer.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
 			pointer.toggleAttribute("data-pressed", (event.buttons & 1) !== 0);
 			image.style.animationPlayState = "running";
@@ -105,7 +103,6 @@ export function ChromeCursor() {
 	return (
 		<div ref={layer} aria-hidden="true" className="chrome-cursor" hidden>
 			<span>
-				{/* eslint-disable-next-line @next/next/no-img-element */}
 				<img alt="" draggable={false} src="/chrome-cursor.webp" />
 			</span>
 		</div>

@@ -72,7 +72,6 @@ function Mark({
 						{logo.glyph ? (
 							<span className="text-[24px] leading-none">{logo.glyph}</span>
 						) : src ? (
-							// eslint-disable-next-line @next/next/no-img-element
 							<img
 								src={src}
 								alt=""
