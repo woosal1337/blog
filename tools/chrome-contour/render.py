@@ -1,5 +1,5 @@
 """Chrome object with a transparent ground, lit by the light map of the profile picture. Run with Blender (tested with 5.2):
-  Blender -b --factory-startup -P render.py -- OUT.png [SIZE_PX] [SAMPLES] [ENV.png] [MARK.svg]
+  Blender -b --factory-startup -P render.py -- OUT.png [SIZE_PX] [SAMPLES] [ENV.png] [MARK.svg] [FINISH] [YAW,PITCH] [FRAMES]
 tools/chrome-contour/render.ts runs it for the posts. See README.md in this folder.
 With ENV.png (a lat-long light map) the object reflects the same light as the spheres of the profile picture.
 Without it, the softboxes in LIGHTS give a darker look.
@@ -8,6 +8,8 @@ With MARK.svg (a mark of nested closed lines, each line one path with the same p
 a round chrome band between each two lines, and a pillow in the inner line. Each band sits one step higher than the band around it.
 Each line of the mark shows as a dark groove.
 The camera is then orthographic and the 256-unit box of the SVG fills the frame, so the render sits exactly on the flat mark.
+FINISH is a name from FINISHES, or "wire" for the mesh as lines. YAW,PITCH turns the object, in degrees.
+With FRAMES the object swings from -YAW to YAW and back in one loop, and OUT gets a frame number before its extension.
 The output is an 8-bit RGBA PNG: the ground is transparent, so the object sits on any page colour without a box."""
 import sys, math, re
 import bpy
@@ -17,8 +19,11 @@ args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = args[0] if args else "//square.png"
 SIZE = int(args[1]) if len(args) > 1 else 2048
 SAMPLES = int(args[2]) if len(args) > 2 else 96
-ENV = args[3] if len(args) > 3 else None
+ENV = (args[3] if len(args) > 3 else None) or None
 MARK = args[4] if len(args) > 4 else None
+FINISH = args[5] if len(args) > 5 else "chrome"
+YAW, PITCH = (float(v) for v in args[6].split(",")) if len(args) > 6 else (0.0, 0.0)
+FRAMES = int(args[7]) if len(args) > 7 else 0
 
 DEPTH = 0.85     # thickness of the front half (1 = round as a sphere on the centre lines)
 N = 384          # grid steps for each side
@@ -30,6 +35,19 @@ MARK_J, MARK_M = 1440, 24 # mesh steps along each line and across each band
 MARK_HARMONICS = 40
 MARK_BAND = 3.2           # height of a band, in SVG units (the lines are about 9.4 apart)
 MARK_PILLOW = 7.0         # height of the pillow in the inner line
+if FINISH == "wire":      # a mesh that is open enough to read as lines
+    MARK_J, MARK_M = 120, 5
+WIRE = 0.0045             # line width of the wire finish, in scene units
+# base color (linear), metallic, roughness, exposure of the picture in stops
+FINISHES = {
+    "clay": ((0.62, 0.62, 0.62), 0.0, 1.0, 0.3),
+    "porcelain": ((0.95, 0.95, 0.95), 0.0, 0.16, 1.15),
+    "graphite": ((0.17, 0.17, 0.175), 1.0, 0.2, 0.9),
+    "obsidian": ((0.006, 0.006, 0.006), 0.0, 0.02, 1.0),
+    "cobalt": ((0.03, 0.12, 0.92), 1.0, 0.1, 0.2),
+    "copper": ((0.93, 0.4, 0.2), 1.0, 0.12, 0.0),
+    "acid": ((0.62, 0.9, 0.05), 1.0, 0.12, 0.0),
+}
 MARK_STEP = 4.0           # each band sits this much higher than the band around it. The steps have no sides: light goes below the bands, and they stay bright.
 # softboxes: direction of the centre as azimuth, elevation (azimuth 0 = camera, + = right, 180 = behind the object),
 #            width and height as angles seen from the object, strength, soft edge (0 to 0.5),
@@ -55,8 +73,34 @@ def build_square():
     for poly in me.polygons:
         poly.use_smooth = True
     ob = bpy.data.objects.new("square", me); bpy.context.collection.objects.link(ob)
-    me.materials.append(chrome_material())
+    finish(ob)
     return ob
+
+
+def flat_material(name, node, **inputs):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    shader = nt.nodes.new(node)
+    for key, value in inputs.items():
+        shader.inputs[key].default_value = value
+    nt.links.new(shader.outputs[0], nt.nodes.new("ShaderNodeOutputMaterial").inputs["Surface"])
+    return m
+
+
+def finish(ob):
+    """Put the finish on the object. The wire finish hides the lines behind the surface with a holdout."""
+    if FINISH == "wire":
+        ob.data.materials.append(flat_material("hidden", "ShaderNodeHoldout"))
+        ob.data.materials.append(flat_material("line", "ShaderNodeEmission", Color=(0.9, 0.9, 0.9, 1)))
+        mod = ob.modifiers.new("wire", "WIREFRAME")
+        mod.thickness = WIRE; mod.use_replace = False; mod.material_offset = 1; mod.use_even_offset = False
+        return
+    ob.data.materials.append(chrome_material())
+    if FINISH != "chrome":
+        color, metallic, roughness, _ = FINISHES[FINISH]
+        bsdf = ob.data.materials[0].node_tree.nodes["Principled BSDF"]
+        bsdf.inputs["Base Color"].default_value = (*color, 1)
+        bsdf.inputs["Metallic"].default_value = metallic
+        bsdf.inputs["Roughness"].default_value = roughness
 
 
 def chrome_material():
@@ -126,19 +170,19 @@ def build_mark(svg):
         strip((1 - w) * R[i] + w * R[i + 1], np.repeat((lift + MARK_BAND * np.cos(a))[:, None], MARK_J, 1))
     assert lift == 0, "the outline of the mark must sit on the ground plane"
     lift = MARK_STEP * (len(R) - 1)
-    a = np.linspace(0, np.pi / 2, MARK_M + 1)[1:]                    # the pillow in the inner line
+    a = np.linspace(0, np.pi / 2, MARK_M + 1)[1 if FINISH != "wire" else MARK_M // 2:]   # the pillow in the inner line. The wire stays open in the centre: its lines meet there.
     s = np.sin(a)[:, None]
     rr = np.hypot(*(R[0] - c).T)
     g = (1 - s ** 2) * rr.min() / rr + s ** 2                        # round height lines near the centre, the line of the mark at the edge: no pinch
     idx = strip(c + (s * g)[..., None] * (R[0] - c), np.repeat((lift + MARK_PILLOW * np.cos(a))[:, None], MARK_J, 1))
     verts.append(np.array([[(c[0] - 128) * k, -(lift + MARK_PILLOW) * k, (128 - c[1]) * k]]))
-    fan = [(count, int(q), int(r)) for q, r in zip(idx[0], np.roll(idx[0], -1))]
+    fan = [(count, int(q), int(r)) for q, r in zip(idx[0], np.roll(idx[0], -1))] if FINISH != "wire" else []
     me = bpy.data.meshes.new("mark")
     me.from_pydata(np.concatenate(verts).tolist(), [], np.concatenate(faces).tolist() + fan)
     for poly in me.polygons:
         poly.use_smooth = True
     ob = bpy.data.objects.new("mark", me); bpy.context.collection.objects.link(ob)
-    me.materials.append(chrome_material())
+    finish(ob)
     return ob
 
 
@@ -171,7 +215,8 @@ sc = bpy.context.scene
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
 aim = bpy.data.objects.new("aim", None); bpy.context.collection.objects.link(aim)
-build_mark(MARK) if MARK else build_square()
+ob = build_mark(MARK) if MARK else build_square()
+ob.rotation_euler = (math.radians(PITCH), 0, math.radians(YAW))
 if not ENV:
     for i, L in enumerate(LIGHTS):
         softbox(i, *L)
@@ -182,13 +227,14 @@ if MARK:
 sc.camera = cam
 world = bpy.data.worlds.new("black"); world.use_nodes = True
 world.node_tree.nodes["Background"].inputs["Color"].default_value = (0, 0, 0, 1); sc.world = world
-if ENV:   # the light map lights only the reflections. The camera sees the ground, which is transparent.
+if ENV and FINISH != "wire":   # the light map lights only the reflections. The camera sees the ground, which is transparent.
     nt = world.node_tree; bg = nt.nodes["Background"]
     tex = nt.nodes.new("ShaderNodeTexEnvironment"); tex.image = bpy.data.images.load(ENV)
     lp = nt.nodes.new("ShaderNodeLightPath"); mix = nt.nodes.new("ShaderNodeMixRGB"); mix.inputs[2].default_value = (0, 0, 0, 1)
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0]); nt.links.new(tex.outputs["Color"], mix.inputs[1]); nt.links.new(mix.outputs[0], bg.inputs["Color"])
-    chrome = bpy.data.materials["chrome"].node_tree.nodes["Principled BSDF"]
-    chrome.inputs["Base Color"].default_value = (1, 1, 1, 1); chrome.inputs["Roughness"].default_value = 0.0   # the map already holds the tones of the picture
+    if FINISH == "chrome":
+        chrome = bpy.data.materials["chrome"].node_tree.nodes["Principled BSDF"]
+        chrome.inputs["Base Color"].default_value = (1, 1, 1, 1); chrome.inputs["Roughness"].default_value = 0.0   # the map already holds the tones of the picture
 sc.render.engine = "CYCLES"; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = False
 sc.cycles.max_bounces = 6; sc.cycles.glossy_bounces = 6
 try:   # GPU when there is one. The CPU also works.
@@ -199,9 +245,16 @@ try:   # GPU when there is one. The CPU also works.
 except Exception as ex:
     print("GPU not used:", ex)
 sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "None"
+sc.view_settings.exposure = FINISHES[FINISH][3] if FINISH in FINISHES else 0.0
+sc.render.use_persistent_data = True
 sc.render.resolution_x = sc.render.resolution_y = SIZE; sc.render.resolution_percentage = 100
 sc.render.film_transparent = True
 sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "8"
-sc.render.filepath = OUT
-bpy.ops.render.render(write_still=True)
-print("saved", OUT)
+stem, ext = OUT.rsplit(".", 1)
+for f in range(FRAMES or 1):
+    if FRAMES:
+        t = 2 * math.pi * f / FRAMES
+        ob.rotation_euler = (math.radians(PITCH) * math.cos(t), 0, math.radians(YAW) * math.sin(t))
+    sc.render.filepath = f"{stem}.{f:04d}.{ext}" if FRAMES else OUT
+    bpy.ops.render.render(write_still=True)
+    print("saved", sc.render.filepath)
