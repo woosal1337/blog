@@ -2,6 +2,7 @@ import { fame } from "@/data/fame";
 import { getAllPosts } from "@/lib/blog";
 import { absoluteUrl } from "@/lib/seo";
 import { getAllEpisodes, kitFileHref, listKitFiles } from "@/lib/videos";
+import { getAllWorks } from "@/lib/works";
 import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
@@ -11,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		"",
 		"/blog",
 		"/projects",
+		"/works",
 		"/videos",
 		"/wall",
 		"/about",
@@ -31,6 +33,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		lastModified: episode.date.split("T")[0],
 	}));
 
+	const workRoutes = (await getAllWorks()).map((work) => ({
+		url: absoluteUrl(`/works/${work.slug}`),
+		lastModified: work.date,
+	}));
+
 	const fameRoutes = fame.map((person) => ({
 		url: absoluteUrl(`/wall/${person.slug}`),
 	}));
@@ -48,6 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		...staticRoutes,
 		...postRoutes,
 		...episodeRoutes,
+		...workRoutes,
 		...fameRoutes,
 		...kitRoutes,
 	];

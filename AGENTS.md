@@ -21,6 +21,7 @@ Package manager is Bun. Runtime requires Node `>=20`.
 
 - `app/layout.tsx`, root layout. Wraps the app in providers and loads the site analytics from `lib/analytics.ts`.
 - `app/(website)/`, main website route group, including the homepage, blog, projects, and about routes.
+- `app/(website)/works/`, art, images, designs, brand guides and research. The media is in Cloudflare R2. Read `tools/works/README.md` before you add a work.
 - `components/ds/`, local design-system primitives. Prefer these before creating new UI components.
 - `components/blocks/`, domain-specific blocks such as post chrome, polaroids, and contribution graph.
 - `components/ui/`, shadcn/ui-style primitives backed by Radix where applicable.
