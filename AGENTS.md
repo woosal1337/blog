@@ -36,8 +36,8 @@ The package manager is Bun. The runtime needs Node 20 or later, and the checks n
 - `components/ui/` holds the shadcn/ui primitives on Radix. `components.json` configures them.
 - `components/providers/` holds the providers, with the theme from `next-themes`.
 - `data/` holds the static data files.
-- `lib/utils.tsx` holds the `cn()` helper and the central site content: the navigation, the career timeline, the changelog, and the projects.
-- `mdx-components.tsx` holds the MDX component overrides.
+- `lib/utils.tsx` holds the `cn()` helper and the central site content: the career timeline, the education, the awards, and the projects. `components/ds/nav-items.ts` holds the navigation.
+- `mdx-components.tsx` holds the MDX component overrides, such as responsive images and the icon of an external link.
 - `app/robots.ts` and `app/sitemap.ts` make the SEO files. The root layout and each route hold the OpenGraph and Twitter metadata. `lib/share-card.tsx` makes the share cards for the routes `app/page-og`, `app/blog-og`, and `app/lab-og`.
 
 ## Conventions
@@ -53,7 +53,7 @@ The package manager is Bun. The runtime needs Node 20 or later, and the checks n
 
 ## Design
 
-- The site is dark only. The root layout forces the `dark` class.
+- The site is dark only. The root layout forces the `dark` class, and `:root` has the same palette.
 - Body and UI text use Geist Sans. Code uses Geist Mono.
 - The reading column has a fixed width. The surfaces are dark with hairline borders.
 - Keep the spacing, the type, the color, and the motion rules.
@@ -65,8 +65,8 @@ The package manager is Bun. The runtime needs Node 20 or later, and the checks n
 - Use CSS for motion: hovers, the navigation scrim, the galleries, and the reveals.
 - Use the easing curve `cubic-bezier(0.16, 1, 0.3, 1)`.
 - Use the durations `100ms`, `240ms`, `300-400ms`, and `800ms`.
-- A scroll reveal plays once, through `components/ds/reveal.tsx`.
-- `framer-motion` stays only in the older components that already use it.
+- A scroll reveal plays once, through `components/ds/reveal.tsx`. A filter changes the list at once, without motion.
+- `framer-motion` stays only in the table of contents of a post, the polaroids, the number ticker, the contribution graph, and the GitHub stars.
 - Do not add GSAP or animejs again.
 
 <!-- BEGIN:foundation -->

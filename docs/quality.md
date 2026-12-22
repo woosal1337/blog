@@ -30,7 +30,7 @@ Biome comes from the lockfile. Run `bun install` after a clone, before the check
 Three gates need an explanation:
 
 - **Build.** The check uses `NEXT_DIST_DIR=.next-verify`, so it does not touch the `.next` folder of a running development server. It compiles and prerenders each page, but it does not write the export: Next.js always uses `.next` for an export. The `deploy` job in `.github/workflows/deploy-cloudflare.yml` builds the export on each pull request, and the `verify` skill does it on your machine.
-- **Unused code.** `knip.json` names as entries the older components that no page uses today. [Decision 0001](decisions/0001-adopt-the-foundation-template.md) lists them. A new unused file, export or dependency fails.
+- **Unused code.** `knip.json` names as entries the older components that no page uses today. [Decision 0001](decisions/0001-adopt-the-foundation-template.md) lists them. A new unused file, export or dependency fails, with four limits. knip skips the exports of an entry file. It takes each `tools/**/*.ts` as an entry, because people start those scripts by hand. It skips `videos/**` and `public/embed/**`. It does not report `server-only`, because Next.js supplies that package.
 - **Tools.** The Python tool checks leave out `tools/chrome-contour/`. Its script runs only inside Blender, and `bpy` does not exist outside it.
 
 `bun run lint` calls `next lint`. ESLint is not installed, so that command only opens a setup question. It is not a gate.
@@ -129,7 +129,7 @@ The check also reads each tracked text file up to 2 MB, its path, and the target
 - Only the user adds an allowlist entry, in a reviewed pull request. The entry takes effect after that pull request merges.
 - No rule can find a private name or a hostname. Read each diff for those.
 - A secret in an old commit fails the check until the history is rewritten. Rotate the secret in every case.
-- `.gitleaksignore` names the five findings that this public history had before the check: a public browser key for the analytics, three lines of a post, and one address in a deleted script. A new finding fails.
+- The last three allowlists in `.gitleaks.toml` cover the five findings that this public history had before the check: a public browser key for the analytics, three lines of a post, and one address in a deleted script. Each one names its commit and its file, so the same text in a new commit fails.
 - Install gitleaks with `brew install gitleaks`. CI installs version 8.30.1 and verifies its checksum. gitleaks takes security patches only. Betterleaks, from the same author, reads the same rule file.
 
 ## Commit identity
@@ -244,7 +244,6 @@ Record the reason for each entry below.
 | exclude `videos/**` | Published content. The site and the YouTube descriptions show these files to readers, with their comments. |
 | exclude `public/embed/**` | A generated bundle that the site serves as it is. |
 | exclude `public/_headers`, `public/_redirects` | Cloudflare configuration. The checker has no rule for this file type. |
-| exclude `.gitleaksignore` | A list of fingerprints. The checker has no rule for this file type. |
 
 ### Known limits
 

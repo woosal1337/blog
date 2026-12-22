@@ -40,3 +40,24 @@ paths = ['''(?:^|/)tools/tests/''', '''(?:^|/)tools/check-commits\.py$''', '''(?
 description = "Lockfiles hold versions and hashes. The secret rules still scan them."
 targetRules = ["private-email", "private-ip-address", "private-home-path", "agent-attribution"]
 paths = ['''(?:^|/)(?:[^/]+\.lock|package-lock\.json|pnpm-lock\.yaml|go\.sum|Package\.resolved)$''']
+
+[[allowlists]]
+description = "The public browser key of the site analytics. Every page of the site shows it."
+condition = "AND"
+targetRules = ["generic-api-key"]
+commits = ["95c53bf7381676707339b3ed3f133d7f4a98abe5"]
+paths = ['''^lib/analytics\.ts$''']
+
+[[allowlists]]
+description = "Lines of a post that name an agent as its topic, not as an author."
+condition = "AND"
+targetRules = ["agent-attribution"]
+commits = ["f494c971a5f2b49fbf99d8ae8b50e7e2b9a2ec42", "9e07a049708852549a298d149cd14284a8369d6b", "dc4c5d129d94dfd5d9e2ddbb8fcc1afd0af7427b"]
+paths = ['''/i-cloned-my-advisory-board/page\.mdx$''']
+
+[[allowlists]]
+description = "One address in a script that a later commit deleted."
+condition = "AND"
+targetRules = ["private-email"]
+commits = ["dc4c5d129d94dfd5d9e2ddbb8fcc1afd0af7427b"]
+paths = ['''^deploy/commit-and-push\.sh$''']

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import sharp from "sharp";
 
 const [site, folder] = process.argv.slice(2);
 if (!site || !folder) {
@@ -91,6 +92,9 @@ const flows = {
 			const card = await fetchPath(new URL(image).pathname);
 			assert.equal(card.status, 200, image);
 			assert.match(card.headers.get("content-type"), /^image\//, image);
+			const picture = sharp(Buffer.from(await card.arrayBuffer()));
+			await picture.stats();
+			assert.equal((await picture.metadata()).width, 1200, image);
 		}
 		const feed = await (await fetchPath("/blog/rss.xml")).text();
 		assert.equal(
@@ -186,8 +190,8 @@ const flows = {
 	async addresses() {
 		const old = readFileSync("public/_redirects", "utf8")
 			.split("\n")
-			.filter((line) => line.startsWith("/") && !line.includes("*"))
-			.map((line) => line.split(" "));
+			.filter((line) => line.startsWith("/"))
+			.map((line) => line.replace("*", "any-page").split(" "));
 		assert.ok(old.length > 5);
 		const broken = [];
 		for (const [from, to, status] of old) {

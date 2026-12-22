@@ -66,7 +66,7 @@ The arguments are `OUT.png [SIZE_PX] [SAMPLES] [ENV.png] [MARK.svg]`. The script
 - **With `ENV.png`**, a lat-long light map, the object reflects the same light as the spheres of the profile picture. The light map lights only the reflections. The camera sees the ground, which is transparent. The map already holds the tones of the picture, so the base color is white.
 - **Without `ENV.png`**, the softboxes in `LIGHTS` give a darker look.
 - **Without `MARK.svg`**, the object is an inflated square: `z = DEPTH * sqrt((1 - x^2) * (1 - y^2))`. Its outline is an exact square, and it fills about 71% of the frame.
-- **With `MARK.svg`**, the object is that mark: a round chrome band between each two lines, and a pillow in the inner line. The mark needs nested closed lines, with one path for each line and the same point order. Each band sits one step higher than the band around it, and each line shows as a dark groove. The camera is orthographic, and the 256-unit box of the SVG fills the frame, so the render sits exactly on the flat mark.
+- **With `MARK.svg`**, the object is that mark: a round chrome band between each two lines, and a pillow in the inner line. The mark needs nested closed lines, with one path for each line and the same point order. The script reads only the path commands `m`, `l`, `h`, `v` and `z`. A curve gives wrong points without an error. Each band sits one step higher than the band around it, and each line shows as a dark groove. The camera is orthographic, and the 256-unit box of the SVG fills the frame, so the render sits exactly on the flat mark.
 
 | Constant | Meaning |
 | --- | --- |
