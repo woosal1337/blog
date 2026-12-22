@@ -12,6 +12,8 @@ export type StoryCardProps = {
 
 	label?: string;
 	cover?: string | null;
+	/** A cover that is not an image file of the site. */
+	media?: React.ReactNode;
 
 	publishedAt?: string;
 
@@ -26,6 +28,7 @@ export function StoryCard({
 	summary,
 	label,
 	cover,
+	media,
 	publishedAt,
 	featured = false,
 	className,
@@ -39,25 +42,28 @@ export function StoryCard({
 				className,
 			)}
 		>
-			{cover && (
+			{(cover || media) && (
 				<div
 					className={cn(
 						"relative aspect-[2/1] overflow-hidden bg-[#060606]",
 						featured && "aspect-[16/9]",
 					)}
 				>
-					<Image
-						src={cover}
-						alt={`Cover image for “${title}”`}
-						fill
-						priority={featured}
-						sizes={
-							featured
-								? "(max-width: 768px) 100vw, 680px"
-								: "(max-width: 768px) 100vw, 332px"
-						}
-						className="object-cover"
-					/>
+					{media ??
+						(cover && (
+							<Image
+								src={cover}
+								alt={`Cover image for “${title}”`}
+								fill
+								priority={featured}
+								sizes={
+									featured
+										? "(max-width: 768px) 100vw, 680px"
+										: "(max-width: 768px) 100vw, 332px"
+								}
+								className="object-cover"
+							/>
+						))}
 				</div>
 			)}
 			<div className={cn("p-5", featured && "p-6")}>

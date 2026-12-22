@@ -49,7 +49,9 @@ function CheckIcon() {
 	);
 }
 
-export function PostTopBar() {
+export function PostTopBar({
+	back,
+}: { back?: { href: string; label: string } }) {
 	const [copied, setCopied] = useState(false);
 
 	const copy = () => {
@@ -62,11 +64,11 @@ export function PostTopBar() {
 
 	return (
 		<div className="mb-10 flex items-center justify-between">
-			<BackButton />
+			<BackButton {...back} />
 			<button
 				type="button"
 				onClick={copy}
-				aria-label={copied ? "Link copied" : "Copy link to this post"}
+				aria-label={copied ? "Link copied" : "Copy link to this page"}
 				data-sound="toggle"
 				className="liquid-press inline-block rounded-[999px]"
 			>
