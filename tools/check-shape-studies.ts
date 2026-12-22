@@ -10,7 +10,7 @@ import {
 	studySampleScale,
 } from "../lib/shape-study";
 
-const studies: ShapeStudy[] = ["mesh", "ribbons", "orbit", "rings"];
+const studies: ShapeStudy[] = ["mesh", "ribbons", "orbit", "rings", "hill"];
 const sizes = [
 	[272, 180],
 	[342, 200],
