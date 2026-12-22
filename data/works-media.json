@@ -1,0 +1,190 @@
+{
+	"chrome-spheres/bearing": {
+		"hash": "7aae067a",
+		"width": 1024,
+		"height": 1024,
+		"widths": [640, 1024]
+	},
+	"chrome-spheres/brushed": {
+		"hash": "073d072b",
+		"width": 1024,
+		"height": 1024,
+		"widths": [640, 1024]
+	},
+	"chrome-spheres/final": {
+		"hash": "af816797",
+		"width": 750,
+		"height": 750,
+		"widths": [640, 750]
+	},
+	"chrome-spheres/inner-light": {
+		"hash": "7f029bfb",
+		"width": 1024,
+		"height": 1024,
+		"widths": [640, 1024]
+	},
+	"chrome-spheres/liquid-silver": {
+		"hash": "82eef37c",
+		"width": 1024,
+		"height": 1024,
+		"widths": [640, 1024]
+	},
+	"chrome-spheres/obsidian": {
+		"hash": "6f6ee5d1",
+		"width": 1024,
+		"height": 1024,
+		"widths": [640, 1024]
+	},
+	"chrome-spheres/park": {
+		"hash": "39acd8c4",
+		"width": 1024,
+		"height": 1024,
+		"widths": [640, 1024]
+	},
+	"chrome-spheres/satin": {
+		"hash": "d4683c38",
+		"width": 1024,
+		"height": 1024,
+		"widths": [640, 1024]
+	},
+	"chrome-spheres/sunset": {
+		"hash": "8a73676e",
+		"width": 1024,
+		"height": 1024,
+		"widths": [640, 1024]
+	},
+	"contour-mark/acid": {
+		"hash": "f46a8973",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/chrome": {
+		"hash": "2a996703",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/clay": {
+		"hash": "8822a1d2",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/cobalt": {
+		"hash": "234a7374",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/contour-black.svg": {
+		"hash": "13609d55",
+		"bytes": 13847
+	},
+	"contour-mark/contour-chrome.png": {
+		"hash": "920ab2c7",
+		"bytes": 2618226
+	},
+	"contour-mark/contour-small-black.svg": {
+		"hash": "9170046b",
+		"bytes": 26203
+	},
+	"contour-mark/contour-small-white.svg": {
+		"hash": "0f290c9d",
+		"bytes": 26203
+	},
+	"contour-mark/contour-white.svg": {
+		"hash": "f5d49fd4",
+		"bytes": 13847
+	},
+	"contour-mark/contour-wire.png": {
+		"hash": "98a5cbe4",
+		"bytes": 2675232
+	},
+	"contour-mark/copper": {
+		"hash": "0e5fd5a9",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/detail": {
+		"hash": "2a9a4968",
+		"width": 3200,
+		"height": 1800,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/front-chrome": {
+		"hash": "920ab2c7",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/front-clay": {
+		"hash": "12d04acd",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/front-wire": {
+		"hash": "98a5cbe4",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/graphite": {
+		"hash": "5254fe66",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/loop-chrome": {
+		"hash": "b360a67c",
+		"width": 864,
+		"height": 864,
+		"widths": [640, 864],
+		"video": true
+	},
+	"contour-mark/loop-wire": {
+		"hash": "dd9e2246",
+		"width": 864,
+		"height": 864,
+		"widths": [640, 864],
+		"video": true
+	},
+	"contour-mark/not-found": {
+		"hash": "3bd01a4e",
+		"width": 2880,
+		"height": 1620,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/porcelain": {
+		"hash": "99d2199d",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"contour-mark/post-cover": {
+		"hash": "1f647189",
+		"width": 1200,
+		"height": 628,
+		"widths": [640, 1200]
+	},
+	"contour-mark/share-card": {
+		"hash": "02f9ff34",
+		"width": 1200,
+		"height": 630,
+		"widths": [640, 1200]
+	},
+	"contour-mark/wire": {
+		"hash": "7c6fbe21",
+		"width": 2000,
+		"height": 2000,
+		"widths": [640, 1280, 2000]
+	},
+	"line-studies/orbit": {
+		"hash": "3c3a9ac8",
+		"width": 2000,
+		"height": 1500,
+		"widths": [640, 1280, 2000]
+	}
+}

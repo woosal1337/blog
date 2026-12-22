@@ -7,6 +7,12 @@ import { rehypePrettyCodeOptions } from "./lib/mdx-options.mjs";
 // build stays a Node server for Coolify on igris.
 const staticExport = process.env.STATIC_EXPORT === "1";
 
+if (staticExport && !process.env.WORKS_MEDIA_URL) {
+	throw new Error(
+		"WORKS_MEDIA_URL is not set. The public site needs the public address of the works media.",
+	);
+}
+
 const nextConfig = {
 	...(staticExport && { output: "export", trailingSlash: false }),
 	distDir: process.env.NEXT_DIST_DIR || ".next",
@@ -35,6 +41,16 @@ const nextConfig = {
 				destination: `/videos/the-cure-for-ai-slop/kit/${to}`,
 				permanent: true,
 			})),
+		];
+	},
+	// Without a public address, the works media comes from the local R2 server. See tools/works/README.md.
+	async rewrites() {
+		if (process.env.WORKS_MEDIA_URL) return [];
+		return [
+			{
+				source: "/works-media/:path*",
+				destination: "http://127.0.0.1:3061/:path*",
+			},
 		];
 	},
 	logging: {
