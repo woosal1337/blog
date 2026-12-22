@@ -40,7 +40,7 @@ The flat SVG marks stay in use for small sizes and for all other places.
 
 ## Finishes and turns
 
-The brand guide in the works tab uses these extra arguments after the SVG: `FINISH YAW,PITCH FRAMES`.
+The brand guide in the lab tab uses these extra arguments after the SVG: `FINISH YAW,PITCH FRAMES`.
 
 - `FINISH` is `chrome`, `wire`, `clay`, `porcelain`, `graphite`, `obsidian`, `cobalt`, `copper` or `acid`. For `clay` and `porcelain`, give `""` as the light map. Then the softboxes of the script light the object.
 - `YAW,PITCH` turns the object, in degrees. The guide uses `28,-22`.
