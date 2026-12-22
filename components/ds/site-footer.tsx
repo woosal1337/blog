@@ -5,8 +5,6 @@ import { outboundProps } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
-const PAGES = [{ href: "/", label: "Home" }, ...NAV_ITEMS] as const;
-
 const ELSEWHERE = [
 	{ href: "https://x.com/woosal1337", label: "X", external: true },
 	{ href: "https://github.com/woosal1337", label: "GitHub", external: true },
@@ -85,7 +83,7 @@ export function SiteFooter() {
 			<div className="mx-auto max-w-column px-6 pb-14 pt-10">
 				<div className="grid grid-cols-3 items-center border-t border-line pt-10">
 					<FooterColumn>
-						{PAGES.map((item) => (
+						{NAV_ITEMS.map((item) => (
 							<li key={item.href}>
 								<Link href={item.href} className={quietLink}>
 									{item.label}
