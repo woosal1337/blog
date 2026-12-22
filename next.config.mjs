@@ -20,7 +20,6 @@ const nextConfig = {
 	reactStrictMode: false,
 	async redirects() {
 		return [
-			{ source: "/setup", destination: "/lab", permanent: true },
 			{ source: "/gallery", destination: "/wall", permanent: true },
 			{ source: "/gallery/:path*", destination: "/wall", permanent: true },
 			{

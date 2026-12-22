@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import * as React from "react";
 
-export type LabChip = {
+export type SetupChip = {
 	name: string;
 	href: string;
 };
@@ -29,7 +29,7 @@ function Mark({
 	open,
 	spot,
 }: {
-	chip: LabChip;
+	chip: SetupChip;
 	index: number;
 	open: boolean;
 	spot: { x: number; y: number; r: number };
@@ -83,7 +83,7 @@ function Mark({
 	);
 }
 
-export function LabChipRow({
+export function SetupChipRow({
 	name,
 	desc,
 	chips,
@@ -92,7 +92,7 @@ export function LabChipRow({
 }: {
 	name: string;
 	desc?: string;
-	chips: LabChip[];
+	chips: SetupChip[];
 	className: string;
 	children: React.ReactNode;
 }) {

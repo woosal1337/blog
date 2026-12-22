@@ -1,5 +1,5 @@
-import { type LabChip, LabChipRow } from "@/components/blocks/lab-chip-row";
-import { OrbitField } from "@/components/blocks/lab-orbit";
+import { type SetupChip, SetupChipRow } from "@/components/blocks/setup-chip-row";
+import { OrbitField } from "@/components/blocks/setup-orbit";
 import { BackButton } from "@/components/ds/back-button";
 import { Reveal } from "@/components/ds/reveal";
 import { Section, Shell } from "@/components/ds/shell";
@@ -8,15 +8,15 @@ import { Computer } from "lucide-react";
 import Image from "next/image";
 
 export const metadata = createPageMetadata({
-	title: "Lab",
+	title: "Setup",
 	description:
-		"The lab ege (e/acc) runs day to day: the AI coding agents, skills, and knowledge tools he works with, and the self-hosted infrastructure underneath them.",
+		"The setup ege (e/acc) runs day to day: the AI coding agents, skills, and knowledge tools he works with, and the self-hosted infrastructure underneath them.",
 	socialDescription:
-		"The lab: the agents, skills, and knowledge tools I use every day, and the infrastructure underneath.",
-	path: "/lab",
+		"The setup: the agents, skills, and knowledge tools I use every day, and the infrastructure underneath.",
+	path: "/setup",
 });
 
-type LabItem = {
+type SetupItem = {
 	name: string;
 	desc?: string;
 	href?: string;
@@ -25,7 +25,7 @@ type LabItem = {
 	bleed?: boolean;
 	code?: string;
 	pc?: boolean;
-	chips?: LabChip[];
+	chips?: SetupChip[];
 };
 
 function faviconFor(href: string): string | undefined {
@@ -69,7 +69,7 @@ function TileFrame() {
 	);
 }
 
-function Tile({ name, href, iconHref, image, bleed, code, pc }: LabItem) {
+function Tile({ name, href, iconHref, image, bleed, code, pc }: SetupItem) {
 	const favicon = faviconFor(iconHref ?? href ?? "");
 	return (
 		<div className="relative grid size-12 shrink-0 place-items-center">
@@ -136,15 +136,15 @@ function Tile({ name, href, iconHref, image, bleed, code, pc }: LabItem) {
 	);
 }
 
-function LabRow(item: LabItem) {
+function LabRow(item: SetupItem) {
 	const { name, desc, href, chips } = item;
 	const classes =
 		"-mx-3 flex items-center justify-between gap-6 rounded-[10px] px-3 py-3 transition-colors duration-200 ease-house";
 	if (chips && chips.length > 0) {
 		return (
-			<LabChipRow name={name} desc={desc} chips={chips} className={classes}>
+			<SetupChipRow name={name} desc={desc} chips={chips} className={classes}>
 				<Tile {...item} />
-			</LabChipRow>
+			</SetupChipRow>
 		);
 	}
 	const inner = (
@@ -187,7 +187,7 @@ function LabGroup({
 	);
 }
 
-const AGENTS: LabItem[] = [
+const AGENTS: SetupItem[] = [
 	{
 		name: "Herdr",
 		desc: "The runtime the agents live in. A background server owns their terminals, so a closed lid never stops the work, and every pane reports whether its agent is working, blocked or idle.",
@@ -206,7 +206,7 @@ const AGENTS: LabItem[] = [
 	},
 ];
 
-const SKILLS: LabItem[] = [
+const SKILLS: SetupItem[] = [
 	{
 		name: "ponytail",
 		desc: "Lazy senior dev mode, always on in Claude Code and Grok. The agent makes the smallest change that fully solves the task: reuse what exists, stdlib first, no code nobody asked for.",
@@ -257,7 +257,7 @@ const SKILLS: LabItem[] = [
 	},
 ];
 
-const HOMELAB: LabItem[] = [
+const HOMELAB: SetupItem[] = [
 	{
 		name: "Rika",
 		desc: "Apple M5, 10 cores. Integrated GPU. 24 GB RAM.",
@@ -307,7 +307,7 @@ const HOMELAB: LabItem[] = [
 	},
 ];
 
-const KNOWLEDGE: LabItem[] = [
+const KNOWLEDGE: SetupItem[] = [
 	{
 		name: "Obsidian",
 		desc: "Local vault for personal notes and journaling. Deliberately not wired to MCP, some things are just for me.",
@@ -323,7 +323,7 @@ export default function LabPage() {
 				<Reveal immediate>
 					<header className="mb-10">
 						<h1 className="font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-							The lab
+							The setup
 						</h1>
 						<p className="mt-3 font-ui text-[15px] leading-relaxed text-ink-mute">
 							The agents, skills, and knowledge tools I use every day.

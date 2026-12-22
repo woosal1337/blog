@@ -1,6 +1,6 @@
 import { BioProse } from "@/components/blocks/bio-prose";
 import { FameShelf } from "@/components/blocks/fame-shelf";
-import { LabOrbit } from "@/components/blocks/lab-orbit";
+import { SetupOrbit } from "@/components/blocks/setup-orbit";
 import { SocialIcons } from "@/components/blocks/social-icons";
 import { EpisodeCard } from "@/components/ds/episode-card";
 import { FeatureCard } from "@/components/ds/feature-card";
@@ -213,7 +213,7 @@ export default async function HomePage() {
 					</section>
 				)}
 
-				<LabOrbit className="mt-10 block" />
+				<SetupOrbit className="mt-10 block" />
 			</div>
 
 			<section className="mt-24 pb-24">

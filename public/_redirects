@@ -1,5 +1,4 @@
 # Cloudflare static redirects. Keep in step with redirects() in next.config.mjs.
-/setup /lab 308
 /gallery /wall 308
 /gallery/* /wall 308
 /blog/companyos /blog/elliptic 308
