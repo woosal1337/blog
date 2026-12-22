@@ -45,7 +45,8 @@ export function StoryCard({
 			{(cover || media) && (
 				<div
 					className={cn(
-						"relative aspect-[2/1] overflow-hidden bg-[#060606]",
+						"relative aspect-[2/1] overflow-hidden",
+						cover && "bg-[#060606]",
 						featured && "aspect-[16/9]",
 					)}
 				>
