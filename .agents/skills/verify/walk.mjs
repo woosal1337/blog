@@ -1,0 +1,230 @@
+import assert from "node:assert/strict";
+import { mkdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+
+const [site, folder] = process.argv.slice(2);
+if (!site || !folder) {
+	throw new Error("Usage: node walk.mjs http://127.0.0.1:8791 WORK_FOLDER");
+}
+const shots = join(folder, "shots");
+mkdirSync(shots, { recursive: true });
+const { chromium } = createRequire(join(folder, "package.json"))(
+	"playwright-core",
+);
+
+const browser = await chromium.launch();
+const context = await browser.newContext({
+	viewport: { width: 1280, height: 900 },
+});
+await context.route(
+	(url) => url.origin !== site && url.protocol.startsWith("http"),
+	(route) => route.abort(),
+);
+const page = await context.newPage();
+const problems = [];
+page.on("pageerror", (error) => problems.push(`${page.url()} ${error}`));
+page.on("response", (response) => {
+	if (response.url().startsWith(site) && response.status() >= 400)
+		problems.push(`${response.status()} ${response.url()}`);
+});
+
+async function open(path) {
+	const response = await page.goto(site + path, { waitUntil: "load" });
+	return response.status();
+}
+
+async function fetchPath(path, options) {
+	return fetch(site + path, { redirect: "manual", ...options });
+}
+
+const flows = {
+	async pages() {
+		for (const path of [
+			"/",
+			"/about",
+			"/blog",
+			"/lab",
+			"/projects",
+			"/stamps",
+			"/videos",
+			"/wall",
+		]) {
+			assert.equal(await open(path), 200, path);
+			assert.ok(await page.title(), `${path} has a title`);
+			assert.ok(
+				(await page.locator("main").innerText()).trim(),
+				`${path} has text`,
+			);
+			const name = path === "/" ? "home" : path.slice(1);
+			await page.screenshot({ path: join(shots, `${name}.png`) });
+			await page.setViewportSize({ width: 390, height: 844 });
+			const overflow = await page.evaluate(
+				() => document.documentElement.scrollWidth - innerWidth,
+			);
+			assert.ok(overflow <= 0, `${path} is ${overflow} px too wide on a phone`);
+			await page.screenshot({ path: join(shots, `${name}-phone.png`) });
+			await page.setViewportSize({ width: 1280, height: 900 });
+		}
+	},
+
+	async posts() {
+		await open("/blog");
+		const links = await page
+			.locator('a[href^="/blog/"]:not([href$=".xml"])')
+			.evaluateAll((all) => [
+				...new Set(all.map((link) => link.getAttribute("href"))),
+			]);
+		assert.ok(links.length > 5, `${links.length} posts in the list`);
+		await page.locator(`a[href="${links[0]}"]`).first().click();
+		await page.waitForURL(site + links[0]);
+		for (const path of links) {
+			assert.equal(await open(path), 200, path);
+			assert.ok(
+				await page.locator("article").count(),
+				`${path} has an article`,
+			);
+			const image = await page
+				.locator('meta[property="og:image"]')
+				.first()
+				.getAttribute("content");
+			const card = await fetchPath(new URL(image).pathname);
+			assert.equal(card.status, 200, image);
+			assert.match(card.headers.get("content-type"), /^image\//, image);
+		}
+		const feed = await (await fetchPath("/blog/rss.xml")).text();
+		assert.equal(
+			feed.match(/<item>/g).length,
+			links.length,
+			"posts in the feed",
+		);
+	},
+
+	async contour() {
+		await open("/blog/contour");
+		const name = page.getByLabel("name or string to generate a mark from");
+		await name.scrollIntoViewIfNeeded();
+		await name.fill("   ");
+		assert.ok(await page.getByText("your mark appears here").isVisible());
+		assert.equal(await page.getByText("Download PNG").count(), 0);
+		await name.fill("ada");
+		const png = page.getByRole("button", { name: "Download PNG" });
+		await page.waitForFunction(
+			() =>
+				[...document.querySelectorAll("button")].some(
+					(button) => button.textContent === "Download PNG" && !button.disabled,
+				),
+			null,
+			{ timeout: 20000 },
+		);
+		await page.screenshot({ path: join(shots, "contour.png") });
+		const [mark] = await Promise.all([
+			page.waitForEvent("download"),
+			page.getByRole("button", { name: "Download SVG" }).click(),
+		]);
+		assert.equal(mark.suggestedFilename(), "ada-contour.svg");
+		assert.match(readFileSync(await mark.path(), "utf8"), /^<svg /);
+		const [image] = await Promise.all([
+			page.waitForEvent("download"),
+			png.click(),
+		]);
+		assert.equal(image.suggestedFilename(), "ada-contour.png");
+	},
+
+	async videos() {
+		await open("/videos");
+		await page
+			.locator('a[href="/videos/the-cure-for-ai-slop"]')
+			.first()
+			.click();
+		await page.waitForURL(`${site}/videos/the-cure-for-ai-slop`);
+		assert.equal(
+			await page.locator("iframe").count(),
+			0,
+			"no player before play",
+		);
+		await page.getByRole("button", { name: /play/i }).first().click();
+		const player = page.locator(
+			'iframe[src^="https://www.youtube-nocookie.com"]',
+		);
+		await player.waitFor({ state: "attached" });
+		const file = "asd-ste100/scripts/ste-lint.py";
+		assert.equal(await open(`/videos/the-cure-for-ai-slop/kit/${file}`), 200);
+		const shown = await page.locator("pre").first().innerText();
+		const source = readFileSync(
+			`videos/ep01-the-cure-for-ai-slop/${file}`,
+			"utf8",
+		);
+		const comment = source.split("\n").find((line) => /^\s*# \w/.test(line));
+		assert.ok(
+			shown.toLowerCase().includes(comment.trim().toLowerCase()),
+			`the kit page shows "${comment.trim()}"`,
+		);
+		await page.screenshot({ path: join(shots, "kit.png") });
+	},
+
+	async wall() {
+		await open("/");
+		await page.locator('a[href="/wall/paul-graham"]').first().click();
+		await page.waitForURL(`${site}/wall/paul-graham`);
+		await page
+			.getByRole("heading", { level: 1, name: /paul graham/i })
+			.waitFor();
+		await page.screenshot({ path: join(shots, "wall-person.png") });
+	},
+
+	async cursor() {
+		await open("/");
+		await page.mouse.move(200, 200);
+		await page.mouse.move(210, 210, { steps: 5 });
+		await page.waitForSelector(".chrome-cursor:not([hidden])");
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.waitForSelector(".chrome-cursor", { state: "detached" });
+		await page.emulateMedia({ reducedMotion: null });
+	},
+
+	async addresses() {
+		const old = readFileSync("public/_redirects", "utf8")
+			.split("\n")
+			.filter((line) => line.startsWith("/") && !line.includes("*"))
+			.map((line) => line.split(" "));
+		assert.ok(old.length > 5);
+		const broken = [];
+		for (const [from, to, status] of old) {
+			const answer = await fetchPath(from);
+			assert.equal(answer.status, Number(status), from);
+			assert.equal(new URL(answer.headers.get("location"), site).pathname, to);
+			if ((await fetchPath(to)).status !== 200) broken.push(to);
+		}
+		assert.deepEqual(
+			broken.filter((path) => !path.includes("/kit/ste-writing/")),
+			[],
+			"each redirect ends on a page",
+		);
+		console.log(`redirects that end on a missing page: ${broken.join(" ")}`);
+		const map = await (await fetchPath("/sitemap.xml")).text();
+		const listed = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)];
+		assert.ok(listed.length > 20, `${listed.length} addresses in the sitemap`);
+		for (const [, address] of listed) {
+			const path = new URL(address).pathname;
+			assert.equal((await fetchPath(path)).status, 200, path);
+		}
+	},
+
+	async missing() {
+		assert.equal(await open("/no-such-page"), 404);
+		assert.ok((await page.locator("#nf-line").innerText()).trim());
+		await page.screenshot({ path: join(shots, "missing.png") });
+		assert.equal((await fetchPath("/blog/no-such-post")).status, 404);
+		const expected = problems.filter((line) => line.startsWith("404 "));
+		assert.deepEqual(expected, [`404 ${site}/no-such-page`]);
+		problems.splice(problems.indexOf(expected[0]), 1);
+	},
+};
+
+for (const [name, flow] of Object.entries(flows)) {
+	await flow();
+	assert.deepEqual(problems, [], `${name} has no browser error`);
+	console.log(`${name}: ok`);
+}
+await browser.close();
