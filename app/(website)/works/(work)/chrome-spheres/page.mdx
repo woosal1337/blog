@@ -10,9 +10,9 @@ export const meta = {
 	title: "Chrome spheres",
 	date: "2026-12-10",
 	kind: "image",
-	summary:
-		"The default profile icon, in liquid chrome. It is now my profile picture.",
-	cover: "chrome-spheres/final",
+	summary: "The default profile icon, in liquid chrome. It is now my profile picture.",
+	tags: ["midjourney", "chrome", "profile picture"],
+	cover: "chrome-spheres/cover",
 	coverAlt: "A small chrome sphere over a large one on black",
 };
 
@@ -24,21 +24,11 @@ export const metadata = createPageMetadata({
 
 <WorkHeader meta={meta} />
 
-<Plate
-	media="chrome-spheres/final"
-	alt="A small chrome sphere floats over a large chrome sphere on black"
-	caption="The final picture. It is the profile picture on this site."
-	ratio="3/2"
-	fit="contain"
-	ground="#000"
-	priority
-/>
-
-The default profile icon is a circle over a half circle.
+The default profile icon, *in liquid chrome.*
 
 ## First round
 
-The first 36 images tested materials. The outdoor reflections looked good, but a park and a sunset say nothing about me.
+36 images. A park and a sunset *say nothing about me.*
 
 <Plates cols={3}>
 	<Plate media="chrome-spheres/park" alt="Chrome spheres that reflect a park" caption="Park" />
@@ -48,7 +38,9 @@ The first 36 images tested materials. The outdoor reflections looked good, but a
 
 ## Second round
 
-The next 44 images removed the world. The metal now reflects only a black studio with white lights.
+44 images. The metal reflects *only a black studio.*
+
+<Plate media="chrome-spheres/liquid-silver" alt="Spheres in liquid silver chrome" caption="Liquid silver, the pick of this round" />
 
 <Plates cols={2}>
 	<Plate media="chrome-spheres/obsidian" alt="Spheres in black glass" caption="Obsidian glass" />
@@ -57,21 +49,21 @@ The next 44 images removed the world. The metal now reflects only a black studio
 	<Plate media="chrome-spheres/satin" alt="Spheres in matte black" caption="Matte black" />
 </Plates>
 
-<Plate
-	media="chrome-spheres/liquid-silver"
-	alt="Spheres in liquid silver chrome"
-	caption="Liquid silver, the pick of this round. One more run gave the brighter final picture."
-/>
+## Final
+
+<Plate media="chrome-spheres/final" alt="A small chrome sphere floats over a large chrome sphere on black" />
+
+## How it was made
 
 <Approach
 	tools={["Midjourney v7"]}
 	prompt="close-up of two spheres stacked on the vertical center line on a pure black background, a small sphere floats in the middle of the frame, its diameter is 38 percent of the frame width, directly below it the top dome of a much larger sphere rises from the bottom edge, the large sphere is cropped by the bottom edge so only its top third is visible, a narrow black gap separates the two spheres, the pair reads as an abstract head and shoulders profile icon, both spheres are mirror-finish liquid silver chrome with two smooth swirl grooves, a ripple dimple on the underside of the small sphere and its reflection on the top of the large sphere, the chrome reflects only a black studio with white softbox panels, crisp white highlights, deep black reflections, no floor, perfectly centered, symmetrical, studio product render --no color, landscape, trees, sky, park, sunset, horizon, floor, ground, water, ripples on the ground, text, logo, third sphere, frame, border, gradient background --ar 1:1 --seed 7701 --raw --v 7"
 >
 
-1. Each prompt describes the layout first and the material second. Only the material part changes between runs, and the seed stays the same.
-2. The model often ignores the layout. I crop each pick to one frame, so that the pictures compare well.
-3. Each pick goes through a test at 64 px and 40 px, because a profile picture is small.
+1. The prompt describes the layout first. Only the material changes between runs.
+2. The model often ignores the layout, so I crop each pick to one frame.
+3. One more run gave the brighter final picture.
 
-The prompt below made the liquid silver picture. That run also used a reference image for the object.
+This prompt made the liquid silver picture, with a reference image for the object.
 
 </Approach>

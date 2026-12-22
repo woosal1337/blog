@@ -10,8 +10,8 @@ export const meta = {
 	title: "Line studies",
 	date: "2026-10-02",
 	kind: "art",
-	summary:
-		"Four drawings that fold and return in 48 seconds. They run live, not as video.",
+	summary: "Lines that fold and return in 48 seconds. They run live, not as video.",
+	tags: ["generative", "canvas"],
 	cover: "line-studies/orbit",
 	coverAlt: "Thin grey lines weave through each other on a dark ground",
 };
@@ -24,35 +24,44 @@ export const metadata = createPageMetadata({
 
 <WorkHeader meta={meta} />
 
+Lines that fold and return *in 48 seconds.*
+
 ## Folded mesh
 
-<Plate ground="#101010" caption="114 lines, from the header of the blog page.">
-	<ShapeStudy study="mesh" className="h-[220px] sm:h-[400px]" />
+<Plate ground="#101010">
+	<ShapeStudy study="mesh" className="h-[220px] sm:h-[340px]" />
 </Plate>
 
 ## Ribbons
 
-<Plate ground="#101010" caption="64 lines, from the header of the projects page.">
-	<ShapeStudy study="ribbons" className="h-[220px] sm:h-[400px]" />
+<Plate ground="#101010">
+	<ShapeStudy study="ribbons" className="h-[220px] sm:h-[340px]" />
 </Plate>
 
 ## Orbit
 
-<Plate ground="#101010" caption="56 lines, from the header of the videos page.">
-	<ShapeStudy study="orbit" className="h-[220px] sm:h-[400px]" />
+<Plate ground="#101010">
+	<ShapeStudy study="orbit" className="h-[220px] sm:h-[340px]" />
 </Plate>
 
 ## Rings
 
-<Plate ground="#101010" caption="50 lines, from the header of the about page.">
-	<ShapeStudy study="rings" className="h-[220px] sm:h-[400px]" />
+<Plate ground="#101010">
+	<ShapeStudy study="rings" className="h-[220px] sm:h-[340px]" />
 </Plate>
+
+## Hill
+
+<Plate ground="#101010">
+	<ShapeStudy study="hill" className="h-[220px] sm:h-[340px]" />
+</Plate>
+
+## How it was made
 
 <Approach tools={["TypeScript", "Canvas 2D"]}>
 
-1. The geometry is my own. The mood comes from [Book of Shapes](https://bookofshapes.com/).
-2. Each line is a sum of sine waves. The phase makes one full turn in 48 seconds, so the end meets the start.
-3. The canvas draws 20 frames each second. It groups lines with the same strength into one stroke, which keeps a phone cool.
-4. The drawing stops when it leaves the screen. With reduced motion it stays still.
+1. Each line is a sum of sine waves. The end meets the start, so the loop has no cut.
+2. The canvas draws 20 frames each second and stops off the screen.
+3. The geometry is my own. The mood comes from [Book of Shapes](https://bookofshapes.com/).
 
 </Approach>

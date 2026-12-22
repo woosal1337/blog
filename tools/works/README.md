@@ -37,24 +37,27 @@ The works tab shows art, images, videos, designs, brand guides and research. Eac
 - Each name in R2 holds a hash. A new version of a file gets a new address, and old pages keep working.
 - `bun tools/works/check.ts` checks that R2 has each file. It also lists files that no work uses.
 
+## The page
+
+A work uses the frame of a blog post: `components/blocks/post-shell.tsx` gives both the top bar, the contents list, the stamp and the previous and next links. Show more media than text. Start with one line that has an *accent*. Then use one short line for each section, or none.
+
 ## Blocks
 
 Import these from `@/components/blocks/work-blocks`. Each one is optional.
 
 | Block | Use |
 | --- | --- |
-| `WorkHeader` | Kind, date, title and summary |
-| `Contents` | Links to the sections of a long guide, for a phone |
+| `WorkHeader` | The header of a blog post, with the kind of the work and the cover |
 | `Plate` | One picture, video or live drawing, with a caption |
 | `Plates` | A row of 2, 3 or 4 plates. Use two for before and after. |
 | `ClearSpace` | The free zone around a mark |
-| `Swatches` | Colors with hex, RGB and contrast |
+| `Swatches` | Colors with a name, the hex value and the use |
 | `TypeSample` | One typeface at a large size |
 | `Misuse` | Six things to avoid with a mark |
 | `Downloads` | Files to keep. Upload them with `--file`. |
-| `Approach` | How it was made: tools, steps and the prompt |
+| `Approach` | The tools, short steps and the prompt. Put it below `## How it was made`. |
 
-A brand guide uses this order: idea, construction, space and size, one color, 3D form, finishes, color, type, motion, in use, what to avoid, files, how it was made. The wireframe, the clay and the colors of a 3D mark come from `tools/chrome-contour/render.py`.
+A brand guide uses this order: construction, space and size, one color, 3D form, finishes, color, type, motion, in use, what to avoid, files, how it was made. The wireframe, the clay and the colors of a 3D mark come from `tools/chrome-contour/render.py`.
 
 ## Where the media comes from
 

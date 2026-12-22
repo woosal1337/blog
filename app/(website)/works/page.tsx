@@ -1,3 +1,4 @@
+import { ShapeStudy } from "@/components/blocks/shape-study";
 import { WorksGrid } from "@/components/blocks/works-grid";
 import { BackButton } from "@/components/ds/back-button";
 import { Reveal } from "@/components/ds/reveal";
@@ -34,10 +35,12 @@ export default async function WorksPage() {
 							Works
 						</h1>
 						<p className="mt-3 max-w-[620px] font-ui text-[15px] leading-relaxed text-ink-mute">
-							Art, images, designs, brand guides and research. Most pieces come
-							with notes on how I made them.
+							Art, images, designs, brand guides and research.
 						</p>
 					</header>
+				</Reveal>
+				<Reveal immediate className="mb-6">
+					<ShapeStudy study="hill" className="h-[180px] sm:h-[220px]" />
 				</Reveal>
 				<WorksGrid
 					works={works.map((work) => ({
@@ -49,7 +52,6 @@ export default async function WorksPage() {
 						publishedAt: work.date,
 						cover: workMedia(work.cover),
 						coverAlt: work.coverAlt,
-						coverFit: work.coverFit,
 					}))}
 				/>
 			</Shell>
