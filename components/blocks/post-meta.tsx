@@ -12,28 +12,32 @@ interface PostMetaProps {
 		date: string;
 		updated?: string;
 		summary: string;
+		/** Shows in place of the reading time, for example "Brand guide". */
+		kind?: string;
 		tags?: string[];
 		readingMinutes?: number;
 		cover?: string;
 		coverAlt?: string;
 	};
+	/** A cover that is not an image file of the site. */
+	children?: React.ReactNode;
 }
 
 const WORDS_PER_MINUTE = 220;
 
-export function PostMeta({ meta }: PostMetaProps) {
+export function PostMeta({ meta, children }: PostMetaProps) {
 	const [readingMinutes, setReadingMinutes] = useState<number | undefined>(
 		meta.readingMinutes,
 	);
 
 	useEffect(() => {
-		if (meta.readingMinutes) return;
+		if (meta.readingMinutes || meta.kind) return;
 		const article = document.querySelector("article");
 		if (!article) return;
 		const text = article.textContent ?? "";
 		const words = text.trim().split(/\s+/).filter(Boolean).length;
 		setReadingMinutes(Math.max(1, Math.round(words / WORDS_PER_MINUTE)));
-	}, [meta.readingMinutes]);
+	}, [meta.readingMinutes, meta.kind]);
 
 	return (
 		<header className="not-prose mb-10">
@@ -48,6 +52,12 @@ export function PostMeta({ meta }: PostMetaProps) {
 								{formatPostDate(meta.updated)}
 							</time>
 						</span>
+					</>
+				) : null}
+				{meta.kind ? (
+					<>
+						<span className="text-line">·</span>
+						<span>{meta.kind}</span>
 					</>
 				) : null}
 				{readingMinutes ? (
@@ -87,6 +97,7 @@ export function PostMeta({ meta }: PostMetaProps) {
 					/>
 				</div>
 			) : null}
+			{children}
 		</header>
 	);
 }

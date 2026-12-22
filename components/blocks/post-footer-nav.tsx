@@ -8,7 +8,10 @@ export type PostNavItem = {
 	title: string;
 };
 
-export function PostFooterNav({ posts }: { posts: PostNavItem[] }) {
+export function PostFooterNav({
+	posts,
+	base,
+}: { posts: PostNavItem[]; base: string }) {
 	const pathname = usePathname();
 	const slug = pathname?.split("/").filter(Boolean).pop();
 	const index = posts.findIndex((post) => post.slug === slug);
@@ -24,7 +27,7 @@ export function PostFooterNav({ posts }: { posts: PostNavItem[] }) {
 			<div className="mb-16 mt-4 grid grid-cols-1 gap-6 border-t border-line pt-8 sm:grid-cols-2">
 				{older ? (
 					<Link
-						href={`/blog/${older.slug}`}
+						href={`${base}/${older.slug}`}
 						className="group flex flex-col gap-1"
 					>
 						<span className="font-ui text-[12px] text-ink-mute">
@@ -39,7 +42,7 @@ export function PostFooterNav({ posts }: { posts: PostNavItem[] }) {
 				)}
 				{newer ? (
 					<Link
-						href={`/blog/${newer.slug}`}
+						href={`${base}/${newer.slug}`}
 						className="group flex flex-col items-end gap-1 text-right"
 					>
 						<span className="font-ui text-[12px] text-ink-mute">
