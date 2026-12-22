@@ -41,6 +41,7 @@ Requires Node >= 20 and Bun. No environment variables required.
 - `bun dev` — dev server
 - `bun run build` — production build
 - `bun run check` — Biome lint and format with auto-fix
+- `python3 tools/quality.py check` — every gate that CI runs, listed in [the quality gates](docs/quality.md)
 
 ## Credits
 
