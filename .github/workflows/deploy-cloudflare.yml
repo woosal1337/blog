@@ -17,6 +17,7 @@ jobs:
   deploy:
     name: Build and deploy the static export
     runs-on: ubuntu-latest
+    environment: ${{ github.event_name != 'pull_request' && 'cloudflare' || '' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
