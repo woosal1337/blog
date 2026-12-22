@@ -1,8 +1,9 @@
-import { WorksGrid } from "@/components/blocks/works-grid";
 import { BackButton } from "@/components/ds/back-button";
 import { Reveal } from "@/components/ds/reveal";
 import { Section, Shell } from "@/components/ds/shell";
+import { StoryCard } from "@/components/ds/story-card";
 import { createPageMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import { WORK_KINDS, getAllWorks } from "@/lib/works";
 import { workMedia } from "@/lib/works-media";
 
@@ -25,7 +26,7 @@ export default async function WorksPage() {
 	const works = await getAllWorks();
 
 	return (
-		<Section className="overflow-x-clip">
+		<Section>
 			<Shell width="column">
 				<BackButton className="mb-8" />
 				<Reveal immediate className="mb-8">
@@ -38,18 +39,44 @@ export default async function WorksPage() {
 						</p>
 					</header>
 				</Reveal>
-				<WorksGrid
-					works={works.map((work) => ({
-						href: `/works/${work.slug}`,
-						title: work.title,
-						summary: work.summary,
-						kind: WORK_KINDS[work.kind],
-						date: cardDate(work.date),
-						publishedAt: work.date,
-						cover: workMedia(work.cover),
-						coverAlt: work.coverAlt,
-					}))}
-				/>
+				<div className="grid gap-4 md:grid-cols-2">
+					{works.map((work, index) => {
+						// An odd count gets a wide first card, so the last row is always full.
+						const wide = index === 0 && works.length % 2 === 1;
+						const cover = workMedia(work.cover);
+						return (
+							<Reveal
+								key={work.slug}
+								immediate={index === 0}
+								delay={index % 2 === 0 ? 2 : 1}
+								className={cn(wide && "md:col-span-2")}
+							>
+								<StoryCard
+									featured={wide}
+									href={`/works/${work.slug}`}
+									title={work.title}
+									summary={work.summary}
+									label={WORK_KINDS[work.kind]}
+									date={cardDate(work.date)}
+									publishedAt={work.date}
+									media={
+										<img
+											src={cover.src}
+											srcSet={cover.srcSet}
+											sizes={
+												wide
+													? "(max-width: 768px) 100vw, 632px"
+													: "(max-width: 768px) 100vw, 308px"
+											}
+											alt={work.coverAlt}
+											className="absolute inset-0 size-full object-cover [mask-image:linear-gradient(black_72%,transparent)]"
+										/>
+									}
+								/>
+							</Reveal>
+						);
+					})}
+				</div>
 			</Shell>
 		</Section>
 	);
