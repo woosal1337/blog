@@ -18,8 +18,7 @@ The lab tab (`/lab`) shows art, images, videos, designs, brand guides and resear
 | Kind | Start from |
 | --- | --- |
 | `brand`: a logo, an icon, a revamp | `contour-mark` |
-| `image`, `video`, `design`, `research` | `chrome-spheres` |
-| `art`, with live code | `line-studies` |
+| `image`, `video`, `design`, `art`, `research` | `chrome-spheres` |
 
 `draft: true` in `meta` keeps a work out of the tab and the sitemap. The page itself stays reachable by its address.
 

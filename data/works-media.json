@@ -186,11 +186,5 @@
 		"width": 2000,
 		"height": 2000,
 		"widths": [640, 1280, 2000]
-	},
-	"line-studies/orbit": {
-		"hash": "34a0cd70",
-		"width": 2000,
-		"height": 1047,
-		"widths": [640, 1280, 2000]
 	}
 }
