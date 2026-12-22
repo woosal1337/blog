@@ -88,7 +88,7 @@ export function WorksGrid({ works }: { works: Work[] }) {
 												: "(max-width: 768px) 100vw, 308px"
 										}
 										alt={work.coverAlt}
-										className="absolute inset-0 size-full object-cover"
+										className="absolute inset-0 size-full object-cover [mask-image:linear-gradient(black_72%,transparent)]"
 									/>
 								}
 							/>

@@ -25,7 +25,7 @@ export default async function WorksPage() {
 	const works = await getAllWorks();
 
 	return (
-		<Section>
+		<Section className="overflow-x-clip">
 			<Shell width="column">
 				<BackButton className="mb-8" />
 				<Reveal immediate className="mb-8">
