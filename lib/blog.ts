@@ -3,7 +3,7 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 
-export { formatPostDate, formatTag, slugify } from "./blog-utils";
+export { formatPostDate, formatTag } from "./blog-utils";
 
 export type BlogPostFrontmatter = {
 	title: string;
@@ -24,12 +24,6 @@ export type BlogPostFrontmatter = {
 export type BlogPostMeta = BlogPostFrontmatter & {
 	slug: string;
 	readingMinutes: number;
-};
-
-export type Heading = {
-	id: string;
-	text: string;
-	level: 2 | 3;
 };
 
 const POSTS_DIR = path.join(
@@ -69,40 +63,6 @@ function stripMdx(raw: string): string {
 function computeReadingMinutes(raw: string): number {
 	const words = stripMdx(raw).trim().split(/\s+/).filter(Boolean).length;
 	return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
-}
-
-import { slugify as slugifyImpl } from "./blog-utils";
-
-export function getHeadings(slug: string): Heading[] {
-	const raw = readRaw(slug);
-	if (!raw) return [];
-
-	const seen = new Map<string, number>();
-	const headings: Heading[] = [];
-	const lines = raw.split("\n");
-	let inFence = false;
-
-	for (const line of lines) {
-		if (/^```/.test(line)) {
-			inFence = !inFence;
-			continue;
-		}
-		if (inFence) continue;
-
-		const match = /^(#{2,3})\s+(.+?)\s*$/.exec(line);
-		if (!match) continue;
-
-		const level = match[1].length as 2 | 3;
-		const text = match[2].replace(/[*_`]/g, "").trim();
-		const baseId = slugifyImpl(text);
-		const count = seen.get(baseId) ?? 0;
-		seen.set(baseId, count + 1);
-		const id = count === 0 ? baseId : `${baseId}-${count}`;
-
-		headings.push({ id, text, level });
-	}
-
-	return headings;
 }
 
 async function loadMeta(slug: string): Promise<BlogPostMeta | null> {

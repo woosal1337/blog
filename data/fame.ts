@@ -1,9 +1,9 @@
-export type FameLink = {
+type FameLink = {
 	label: string;
 	href: string;
 };
 
-export type FameCredit = {
+type FameCredit = {
 	author: string;
 	sourceHref: string;
 	license: string;

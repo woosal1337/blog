@@ -5,7 +5,6 @@ import path from "node:path";
 import type { KitFile, VideoEpisodeFrontmatter } from "./video-utils";
 
 export type {
-	EpisodeChapter,
 	EpisodeKit,
 	EpisodeSource,
 	KitFile,
@@ -14,14 +13,10 @@ export type {
 } from "./video-utils";
 
 export {
-	chapterSeconds,
-	chapterUrl,
 	formatBytes,
-	formatTimecode,
 	kitFileHref,
 	kitFileLanguage,
 	kitFileSlug,
-	watchUrl,
 } from "./video-utils";
 
 import type { VideoEpisodeMeta } from "./video-utils";
@@ -59,7 +54,7 @@ async function loadMeta(slug: string): Promise<VideoEpisodeMeta | null> {
 	}
 }
 
-export async function getAllEpisodesWithHidden(): Promise<VideoEpisodeMeta[]> {
+async function getAllEpisodesWithHidden(): Promise<VideoEpisodeMeta[]> {
 	const episodes = await Promise.all(listSlugs().map(loadMeta));
 	return episodes
 		.filter((e): e is VideoEpisodeMeta => Boolean(e) && !e?.draft)
@@ -68,16 +63,6 @@ export async function getAllEpisodesWithHidden(): Promise<VideoEpisodeMeta[]> {
 
 export async function getAllEpisodes(): Promise<VideoEpisodeMeta[]> {
 	return (await getAllEpisodesWithHidden()).filter((e) => !e.hidden);
-}
-
-export async function getEpisode(
-	slug: string,
-): Promise<VideoEpisodeMeta | null> {
-	return loadMeta(slug);
-}
-
-export function getAllEpisodeSlugs(): string[] {
-	return listSlugs();
 }
 
 function kitDirFor(dir: string): string | null {

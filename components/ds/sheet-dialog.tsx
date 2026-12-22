@@ -7,8 +7,6 @@ import { X } from "lucide-react";
 import * as React from "react";
 
 const SheetDialog = DialogPrimitive.Root;
-const SheetDialogTrigger = DialogPrimitive.Trigger;
-const SheetDialogClose = DialogPrimitive.Close;
 
 const SheetDialogContent = React.forwardRef<
 	React.ElementRef<typeof DialogPrimitive.Content>,
@@ -67,8 +65,6 @@ SheetDialogDescription.displayName = "SheetDialogDescription";
 
 export {
 	SheetDialog,
-	SheetDialogTrigger,
-	SheetDialogClose,
 	SheetDialogContent,
 	SheetDialogTitle,
 	SheetDialogDescription,

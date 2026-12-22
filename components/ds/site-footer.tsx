@@ -22,44 +22,6 @@ const ELSEWHERE = [
 	{ href: "/blog/rss.xml", label: "RSS", external: true },
 ] as const;
 
-export type BreadcrumbItem = {
-	label: string;
-	href?: string;
-};
-
-export function BreadcrumbBand({
-	items,
-	className,
-}: { items: BreadcrumbItem[]; className?: string }) {
-	return (
-		<div className={cn("border-b border-line bg-paper", className)}>
-			<Shell className="flex flex-wrap items-center gap-2 py-3 font-mono text-caption text-ink-soft">
-				{items.map((item, index) => (
-					<span key={item.label} className="flex items-center gap-2">
-						{index > 0 && (
-							<span aria-hidden="true" className="text-ink-mute">
-								/
-							</span>
-						)}
-						{item.href ? (
-							<Link
-								href={item.href}
-								className="transition-colors duration-200 ease-house hover:text-foreground"
-							>
-								{item.label}
-							</Link>
-						) : (
-							<span className="max-w-[40ch] truncate text-foreground">
-								{item.label}
-							</span>
-						)}
-					</span>
-				))}
-			</Shell>
-		</div>
-	);
-}
-
 const quietLink =
 	"font-ui text-ink-mute transition-colors duration-200 ease-house hover:text-ink";
 

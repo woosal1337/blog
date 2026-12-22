@@ -1,6 +1,4 @@
 export const OA_COLLECTOR_URL = "https://oa-c.chele.bi";
-export const OA_API_URL = "https://oa-api.chele.bi";
-export const OA_DASHBOARD_URL = "https://oa.chele.bi";
 export const OA_TRACKING_KEY = "oa_pk_WPcvR3jtpIrcB5E6Ya6jxeM0d_mf049I";
 
 export const OA_EVENTS = {
@@ -25,7 +23,7 @@ export function eventProps(
 	return attrs;
 }
 
-export function linkHost(href: string): string | undefined {
+function linkHost(href: string): string | undefined {
 	try {
 		return new URL(href).hostname.replace(/^www\./, "");
 	} catch {
