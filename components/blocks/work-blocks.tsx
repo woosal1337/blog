@@ -19,13 +19,7 @@ import {
 export function WorkHeader({ meta }: { meta: WorkFrontmatter }) {
 	return (
 		<PostMeta meta={{ ...meta, cover: undefined, kind: WORK_KINDS[meta.kind] }}>
-			<Plate
-				media={meta.cover}
-				alt={meta.coverAlt}
-				ratio="1200/628"
-				ground="#000"
-				priority
-			/>
+			<Plate media={meta.cover} alt={meta.coverAlt} ratio="1200/628" priority />
 		</PostMeta>
 	);
 }

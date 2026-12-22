@@ -1,60 +1,60 @@
 {
 	"chrome-spheres/bearing": {
-		"hash": "7aae067a",
+		"hash": "c2ffb1dc",
 		"width": 1024,
 		"height": 1024,
 		"widths": [640, 1024]
 	},
 	"chrome-spheres/brushed": {
-		"hash": "073d072b",
+		"hash": "df6559d5",
 		"width": 1024,
 		"height": 1024,
 		"widths": [640, 1024]
 	},
 	"chrome-spheres/cover": {
-		"hash": "10c48cbf",
+		"hash": "cf70bd4b",
 		"width": 1600,
 		"height": 838,
 		"widths": [640, 1280, 1600]
 	},
 	"chrome-spheres/final": {
-		"hash": "af816797",
+		"hash": "675ac153",
 		"width": 750,
 		"height": 750,
 		"widths": [640, 750]
 	},
 	"chrome-spheres/inner-light": {
-		"hash": "7f029bfb",
+		"hash": "98b33de0",
 		"width": 1024,
 		"height": 1024,
 		"widths": [640, 1024]
 	},
 	"chrome-spheres/liquid-silver": {
-		"hash": "82eef37c",
+		"hash": "dd3bdf19",
 		"width": 1024,
 		"height": 1024,
 		"widths": [640, 1024]
 	},
 	"chrome-spheres/obsidian": {
-		"hash": "6f6ee5d1",
+		"hash": "604096ea",
 		"width": 1024,
 		"height": 1024,
 		"widths": [640, 1024]
 	},
 	"chrome-spheres/park": {
-		"hash": "39acd8c4",
+		"hash": "1576b652",
 		"width": 1024,
 		"height": 1024,
 		"widths": [640, 1024]
 	},
 	"chrome-spheres/satin": {
-		"hash": "d4683c38",
+		"hash": "16960a09",
 		"width": 1024,
 		"height": 1024,
 		"widths": [640, 1024]
 	},
 	"chrome-spheres/sunset": {
-		"hash": "8a73676e",
+		"hash": "e4d4ee8f",
 		"width": 1024,
 		"height": 1024,
 		"widths": [640, 1024]
@@ -114,7 +114,7 @@
 		"widths": [640, 1280, 2000]
 	},
 	"contour-mark/detail": {
-		"hash": "2a9a4968",
+		"hash": "826c0d1b",
 		"width": 3200,
 		"height": 1800,
 		"widths": [640, 1280, 2000]
@@ -144,17 +144,17 @@
 		"widths": [640, 1280, 2000]
 	},
 	"contour-mark/loop-chrome": {
-		"hash": "b360a67c",
-		"width": 864,
+		"hash": "d0bfd9ad",
+		"width": 1152,
 		"height": 864,
-		"widths": [640, 864],
+		"widths": [640, 1152],
 		"video": true
 	},
 	"contour-mark/loop-wire": {
-		"hash": "dd9e2246",
-		"width": 864,
+		"hash": "24a8539b",
+		"width": 1152,
 		"height": 864,
-		"widths": [640, 864],
+		"widths": [640, 1152],
 		"video": true
 	},
 	"contour-mark/not-found": {
@@ -188,9 +188,9 @@
 		"widths": [640, 1280, 2000]
 	},
 	"line-studies/orbit": {
-		"hash": "3c3a9ac8",
+		"hash": "34a0cd70",
 		"width": 2000,
-		"height": 1500,
+		"height": 1047,
 		"widths": [640, 1280, 2000]
 	}
 }
