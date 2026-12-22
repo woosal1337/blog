@@ -9,7 +9,7 @@ const SOUNDS = {
 	back: { src: "/sounds/button.mp3", gain: 0.4 },
 	forward: { src: "/sounds/forward.mp3", gain: 0.65 },
 	button: { src: "/sounds/button.mp3", gain: 0.4 },
-	toggle: { src: "/sounds/toggle.mp3", gain: 0.4 },
+	toggle: { src: "/sounds/button.mp3", gain: 0.4 },
 	close: { src: "/sounds/button.mp3", gain: 0.4 },
 } as const;
 
