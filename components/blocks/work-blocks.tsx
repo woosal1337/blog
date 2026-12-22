@@ -1,11 +1,11 @@
+import { Details } from "@/components/blocks/post-blocks";
+import { PostMeta } from "@/components/blocks/post-meta";
 import { EntryRow } from "@/components/ds/entry-row";
 import { LoopVideo } from "@/components/ds/loop-video";
 import { Tag } from "@/components/ds/tag";
-import { formatPostDate } from "@/lib/blog-utils";
-import { contrast, hexToRgb } from "@/lib/contrast";
 import { cn } from "@/lib/utils";
 import { formatBytes } from "@/lib/video-utils";
-import { WORK_KINDS, type WorkFrontmatter, getWorkSections } from "@/lib/works";
+import { WORK_KINDS, type WorkFrontmatter } from "@/lib/works";
 import { workFile, workMedia } from "@/lib/works-media";
 import {
 	Children,
@@ -15,43 +15,18 @@ import {
 	isValidElement,
 } from "react";
 
-const PAPER = "#101010";
-
+/** The header of a blog post, with the kind of the work and a cover from R2. */
 export function WorkHeader({ meta }: { meta: WorkFrontmatter }) {
 	return (
-		<header className="mb-10">
-			<p className="flex flex-wrap items-center gap-x-2 font-ui text-[13px] text-ink-mute">
-				<span>{WORK_KINDS[meta.kind]}</span>
-				<span className="text-line">·</span>
-				<time dateTime={meta.date}>{formatPostDate(meta.date)}</time>
-			</p>
-			<h1 className="mt-4 font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-				{meta.title}
-			</h1>
-			<p className="mt-4 max-w-[620px] font-ui text-[16px] leading-[1.65] text-ink-soft">
-				{meta.summary}
-			</p>
-		</header>
-	);
-}
-
-/** The sections of a long guide. Wide screens show the side list of the layout instead. */
-export function Contents({ slug }: { slug: string }) {
-	return (
-		<nav aria-label="Contents" className="my-8 xl:hidden">
-			<ul className="grid grid-cols-2 gap-x-4 border-t border-line">
-				{getWorkSections(slug).map(({ id, text }) => (
-					<li key={id} className="border-b border-line">
-						<a
-							href={`#${id}`}
-							className="flex min-h-11 items-center font-ui text-[15px] text-ink-soft transition-colors duration-200 ease-house hover:text-ink"
-						>
-							{text}
-						</a>
-					</li>
-				))}
-			</ul>
-		</nav>
+		<PostMeta meta={{ ...meta, cover: undefined, kind: WORK_KINDS[meta.kind] }}>
+			<Plate
+				media={meta.cover}
+				alt={meta.coverAlt}
+				ratio="1200/628"
+				ground="#000"
+				priority
+			/>
+		</PostMeta>
 	);
 }
 
@@ -95,7 +70,7 @@ export function Plate({
 	return (
 		<figure className="my-8 min-w-0">
 			<div
-				className="relative overflow-hidden rounded-[12px] border border-line"
+				className="relative overflow-hidden rounded-[14px] border border-line"
 				style={{ background: ground, aspectRatio: ratio }}
 			>
 				{file?.video && !player ? (
@@ -124,7 +99,7 @@ export function Plate({
 					<img
 						src={file.src}
 						srcSet={file.srcSet}
-						sizes={`(min-width: 1280px) ${Math.round(820 / cols)}px, (min-width: 680px) ${Math.round(632 / cols)}px, ${Math.round(100 / Math.min(cols, 2))}vw`}
+						sizes={`(min-width: 680px) ${Math.round(632 / cols)}px, ${Math.round(100 / cols)}vw`}
 						width={file.width}
 						height={file.height}
 						alt={alt}
@@ -145,7 +120,7 @@ export function Plate({
 }
 
 const COLUMNS = {
-	2: "sm:grid-cols-2",
+	2: "grid-cols-2",
 	3: "grid-cols-3",
 	4: "grid-cols-2 sm:grid-cols-4",
 } as const;
@@ -172,31 +147,29 @@ export function Plates({
 
 export function Swatches({
 	colors,
-}: { colors: { name: string; hex: string; use: string }[] }) {
+}: { colors: { name: string; hex: string; use?: string }[] }) {
 	return (
 		<ul
-			className="my-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-[repeat(var(--count),minmax(0,1fr))] sm:gap-x-4"
+			className="my-8 grid grid-cols-[repeat(var(--count),minmax(0,1fr))] gap-x-2 sm:gap-x-4"
 			style={{ "--count": colors.length } as React.CSSProperties}
 		>
 			{colors.map(({ name, hex, use }) => (
 				<li key={name}>
 					<div
-						className="h-24 rounded-[12px] border border-line"
+						className="h-20 rounded-[12px] border border-line sm:h-24"
 						style={{ background: hex }}
 					/>
 					<p className="mt-2.5 font-ui text-[14px] font-medium text-ink">
 						{name}
 					</p>
-					<p className="mt-1 font-mono text-[12px] leading-[1.6] text-ink-soft">
+					<p className="mt-1 font-mono text-[11.5px] leading-[1.6] text-ink-soft">
 						{hex}
-						<br />
-						{hexToRgb(hex).join(" ")}
-						<br />
-						{contrast(hex, PAPER).toFixed(1)}:1 on paper
 					</p>
-					<p className="mt-1.5 font-ui text-[13px] leading-snug text-ink-soft">
-						{use}
-					</p>
+					{use && (
+						<p className="mt-1 font-ui text-[13px] leading-snug text-ink-soft">
+							{use}
+						</p>
+					)}
 				</li>
 			))}
 		</ul>
@@ -385,39 +358,29 @@ export function Downloads({
 	);
 }
 
-/** Optional notes on how a piece was made. Write the steps as a numbered list inside it. */
+/** How a piece was made: the tools, short steps as a numbered list, and the prompt. */
 export function Approach({
 	tools,
 	prompt,
 	children,
 }: { tools: string[]; prompt?: string; children?: ReactNode }) {
 	return (
-		<section className="mt-16 rounded-[16px] border border-line bg-[#0a0a0a] p-5 sm:p-8">
-			<h2
-				id="how-it-was-made"
-				data-toc-heading="2"
-				className="scroll-mt-24 font-ui text-[19px] font-semibold tracking-tight text-ink"
-			>
-				How it was made
-			</h2>
-			<ul aria-label="Tools" className="mt-4 flex flex-wrap gap-2">
+		<>
+			<ul aria-label="Tools" className="mt-5 flex flex-wrap gap-2">
 				{tools.map((tool) => (
 					<li key={tool}>
 						<Tag>{tool}</Tag>
 					</li>
 				))}
 			</ul>
-			<div className="max-w-[620px]">{children}</div>
+			{children}
 			{prompt && (
-				<>
-					<h3 className="mt-8 font-ui text-[14px] font-medium text-ink">
-						Prompt
-					</h3>
-					<p className="mt-3 whitespace-pre-wrap break-words rounded-[12px] border border-line bg-paper p-4 font-mono text-[13px] leading-[1.65] text-ink-soft">
+				<Details summary="Prompt">
+					<p className="whitespace-pre-wrap break-words font-mono text-[13px] leading-[1.65] text-ink-soft">
 						{prompt}
 					</p>
-				</>
+				</Details>
 			)}
-		</section>
+		</>
 	);
 }

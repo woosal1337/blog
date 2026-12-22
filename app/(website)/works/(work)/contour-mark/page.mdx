@@ -7,7 +7,6 @@ import {
 import {
 	Approach,
 	ClearSpace,
-	Contents,
 	Downloads,
 	Misuse,
 	Plate,
@@ -23,60 +22,39 @@ export const meta = {
 	title: "Contour, the brand guide",
 	date: "2026-12-23",
 	kind: "brand",
-	summary:
-		"My name, drawn as eight lines of a map. How the mark is built and how to use it.",
-	cover: "contour-mark/chrome",
-	coverAlt: "The contour mark as a chrome object, seen from the side",
-	coverFit: "contain",
+	summary: "My name, drawn as eight lines of a map.",
+	tags: ["logo", "3d", "blender"],
+	cover: "contour-mark/detail",
+	coverAlt: "Close view of the chrome mark: bright bands fold around the center",
 };
 
 export const metadata = createPageMetadata({
 	title: meta.title,
-	description: meta.summary,
+	description: `${meta.summary} How the mark is built and how to use it.`,
 	path: "/works/contour-mark",
 });
 
 <WorkHeader meta={meta} />
 
-<Plate
-	media="contour-mark/detail"
-	alt="Close view of the chrome mark: bright metal bands fold around the center"
-	ratio="16/9"
-	ground="#000"
-	priority
-/>
-
-<Contents slug="contour-mark" />
-
-## Idea
-
-A name goes in, and a small landscape comes out. Code turns the name into a hash. The hash walks through the digits of pi, and the walk sets the shape of eight lines. The same name gives the same mark each time.
-
-The lines behave like height lines on a map. They run side by side and bulge in the same places, because all of them come from one hill. [The story of the mark](/blog/contour) explains the code.
+My name, drawn as eight lines *of a map.* Read [the story of the mark](/blog/contour).
 
 ## Construction
 
-The mark sits on a square of 256 units. Eight circles start at a radius of 18 units and grow by 10.25 units each. The dashed circles show this base. The solid lines are the mark.
+Eight circles, bent by four waves, *stacked into a hill.*
 
-<Plate caption="Each center moves 1.25 units to the right of the one before it. This makes the hill lean.">
+<Plate>
 	<ContourBlueprint />
 </Plate>
 
-Four waves bend each circle. The waves are weak on the inner line and strong on the outer line, so the center stays calm.
-
 <ContourWaves />
 
-Lift each line by one step, and the hill shows. This drawing is the plan for the 3D object.
-
-<Plate caption="The eight lines as eight heights, with ribs between them.">
+<Plate>
 	<ContourLayers />
 </Plate>
 
 ## Space and size
 
-Keep an empty zone of one x around the mark. One x is two steps between the lines, or 20.5 units. That is 11 percent of the width of the mark.
-
-<Plate>
+<Plate caption="Keep x free on each side. It is two steps between the lines, 11 percent of the width.">
 	<ClearSpace
 		src="/contour-logo/contour-logo-white.svg"
 		size={256}
@@ -85,31 +63,27 @@ Keep an empty zone of one x around the mark. One x is two steps between the line
 	/>
 </Plate>
 
-The size is the height of the mark. The standard mark works from 64 px up. Below that its lines get too thin, so use the small version. Its lines are 0.5 px at each size. The smallest size is 24 px.
-
-<Plate>
+<Plate caption="The height of the mark. Below 64 px, use the small version. The smallest size is 24 px.">
 	<ContourSizes />
 </Plate>
 
 ## One color
 
-The flat mark has one color and no fill. Use white on dark grounds and black on light grounds. On a strong color, use the version with more contrast.
-
 <Plates cols={3}>
-	<Plate caption="White on paper" ground="#101010" ratio="1/1">
+	<Plate caption="On paper" ground="#101010" ratio="1/1">
 		<img src="/contour-logo/contour-logo-white.svg" alt="White mark on a dark ground" className="absolute inset-0 size-full p-[4%]" />
 	</Plate>
-	<Plate caption="Black on ink" ground="#f5f5f5" ratio="1/1">
+	<Plate caption="On ink" ground="#f5f5f5" ratio="1/1">
 		<img src="/contour-logo/contour-logo-black.svg" alt="Black mark on a light ground" className="absolute inset-0 size-full p-[4%]" />
 	</Plate>
-	<Plate caption="White on cobalt" ground="#3061f6" ratio="1/1">
+	<Plate caption="On cobalt" ground="#3061f6" ratio="1/1">
 		<img src="/contour-logo/contour-logo-white.svg" alt="White mark on a blue ground" className="absolute inset-0 size-full p-[4%]" />
 	</Plate>
 </Plates>
 
 ## 3D form
 
-The space between two lines becomes a round band. Each band sits one step higher than the band around it. From the front, each line of the flat mark shows as a dark groove.
+<Plate media="contour-mark/loop-wire" alt="The wire mesh turns from side to side" ground="#000" ratio="4/3" fit="contain" />
 
 <Plates cols={3}>
 	<Plate media="contour-mark/front-wire" alt="The mark as a wire mesh, from the front" caption="Wireframe" ground="#000" ratio="1/1" />
@@ -117,66 +91,55 @@ The space between two lines becomes a round band. Each band sits one step higher
 	<Plate media="contour-mark/front-chrome" alt="The mark in chrome, from the front" caption="Chrome" ground="#000" ratio="1/1" />
 </Plates>
 
-<Plates cols={2}>
-	<Plate media="contour-mark/loop-wire" alt="The wire mesh turns from side to side" caption="The mesh, 5 second loop" ground="#000" ratio="1/1" />
-	<Plate media="contour-mark/loop-chrome" alt="The chrome mark turns from side to side" caption="The finish, same move" ground="#000" ratio="1/1" />
-</Plates>
+<Plate media="contour-mark/loop-chrome" alt="The chrome mark turns from side to side" ground="#000" ratio="4/3" fit="contain" />
 
 ## Finishes
 
-Chrome is the main finish. Use it for share cards, covers and large pictures. The other neutral finishes are for quiet places. The three colors are for special pieces only. Use one finish in each picture.
+Chrome comes first. *One finish in each picture.*
 
-<Plates cols={4}>
-	<Plate media="contour-mark/chrome" alt="Mark in chrome" caption="Chrome, main" ground="#000" ratio="1/1" />
+<Plates cols={2}>
+	<Plate media="contour-mark/chrome" alt="Mark in chrome" caption="Chrome" ground="#000" ratio="1/1" />
 	<Plate media="contour-mark/graphite" alt="Mark in graphite" caption="Graphite" ground="#000" ratio="1/1" />
 	<Plate media="contour-mark/porcelain" alt="Mark in porcelain" caption="Porcelain" ground="#000" ratio="1/1" />
-	<Plate media="contour-mark/clay" alt="Mark in clay" caption="Clay, for form checks" ground="#000" ratio="1/1" />
+	<Plate media="contour-mark/clay" alt="Mark in clay" caption="Clay" ground="#000" ratio="1/1" />
 	<Plate media="contour-mark/cobalt" alt="Mark in cobalt metal" caption="Cobalt" ground="#000" ratio="1/1" />
 	<Plate media="contour-mark/copper" alt="Mark in copper" caption="Copper" ground="#000" ratio="1/1" />
 	<Plate media="contour-mark/acid" alt="Mark in acid green metal" caption="Acid" ground="#000" ratio="1/1" />
-	<Plate media="contour-mark/wire" alt="Mark as a wire mesh" caption="Wireframe, for process" ground="#000" ratio="1/1" />
+	<Plate media="contour-mark/wire" alt="Mark as a wire mesh" caption="Wireframe" ground="#000" ratio="1/1" />
 </Plates>
 
 ## Color
 
-The brand is grey. Paper is the ground, and ink carries the text.
-
 <Swatches
 	colors={[
-		{ name: "Paper", hex: "#101010", use: "Page ground" },
-		{ name: "Line", hex: "#404040", use: "Borders, never text" },
-		{ name: "Ink mute", hex: "#787878", use: "Dates and small notes" },
-		{ name: "Ink soft", hex: "#a0a0a0", use: "Body text" },
-		{ name: "Ink", hex: "#f5f5f5", use: "Titles and the mark" },
+		{ name: "Paper", hex: "#101010", use: "Ground" },
+		{ name: "Line", hex: "#404040", use: "Borders" },
+		{ name: "Ink mute", hex: "#787878", use: "Dates" },
+		{ name: "Ink soft", hex: "#a0a0a0", use: "Text" },
+		{ name: "Ink", hex: "#f5f5f5", use: "Titles" },
 	]}
 />
 
-The finish colors are the base colors of the 3D materials. The light changes them in each render.
-
 <Swatches
 	colors={[
-		{ name: "Graphite", hex: "#737374", use: "Metal" },
-		{ name: "Cobalt", hex: "#3061f6", use: "Metal, special pieces" },
-		{ name: "Copper", hex: "#f7aa7c", use: "Metal, special pieces" },
-		{ name: "Acid", hex: "#cef33f", use: "Metal, special pieces" },
+		{ name: "Graphite", hex: "#737374" },
+		{ name: "Cobalt", hex: "#3061f6" },
+		{ name: "Copper", hex: "#f7aa7c" },
+		{ name: "Acid", hex: "#cef33f" },
 	]}
 />
 
 ## Type
 
-All text is lowercase. One family does most of the work, and the serif marks a single word.
-
 <div className="my-8">
-	<TypeSample font="ui" name="Geist Sans" spec="Titles and text, 400 to 600" sample="Eight lines, one hill" />
-	<TypeSample font="mono" name="Geist Mono" spec="Code, numbers and labels, 400" sample="r 18.00 + 10.25" />
-	<TypeSample font="serif" name="Georgia Italic" spec="One word in a sentence" sample="uncharted" />
+	<TypeSample font="ui" name="Geist Sans" spec="Titles and text" sample="Eight lines, one hill" />
+	<TypeSample font="mono" name="Geist Mono" spec="Code and labels" sample="r 18.00 + 10.25" />
+	<TypeSample font="serif" name="Georgia Italic" spec="One accent in a sentence" sample="uncharted" />
 </div>
 
 ## Motion
 
-The lines draw from the center out. Each line takes 1.2 seconds and starts 144 ms after the one inside it. At 2.6 seconds the lines fade into chrome. All motion uses one curve, `cubic-bezier(0.16, 1, 0.3, 1)`. With reduced motion, the chrome mark shows at once.
-
-<Plate caption="The live mark from the footer of the home page.">
+<Plate caption="Each line takes 1.2 seconds, from the center out. The chrome comes in at 2.6 seconds.">
 	<div className="grid place-items-center py-14">
 		<AnimatedContourLogo className="size-56" trigger="visible" />
 	</div>
@@ -184,11 +147,11 @@ The lines draw from the center out. Each line takes 1.2 seconds and starts 144 m
 
 ## In use
 
-<Plate media="contour-mark/share-card" alt="Share card with the chrome mark on black" caption="Share card, 1200 by 630. The ground is pure black." />
+<Plate media="contour-mark/share-card" alt="Share card with the chrome mark on black" caption="Share card" />
 
 <Plates cols={2}>
-	<Plate media="contour-mark/post-cover" alt="Cover of a post with its own chrome contour" caption="Post cover. Each title makes its own mark." ratio="16/9" />
-	<Plate media="contour-mark/not-found" alt="The 404 page with a small chrome mark and a large faint one behind it" caption="The 404 page. The large mark is only a texture." ratio="16/9" />
+	<Plate media="contour-mark/post-cover" alt="Cover of a post with its own chrome contour" caption="Post cover" ratio="16/9" />
+	<Plate media="contour-mark/not-found" alt="The 404 page with a small chrome mark and a large faint one behind it" caption="404 page" ratio="16/9" />
 </Plates>
 
 ## What to avoid
@@ -208,12 +171,12 @@ The lines draw from the center out. Each line takes 1.2 seconds and starts 144 m
 	]}
 />
 
+## How it was made
+
 <Approach tools={["TypeScript", "SHA-256", "Blender 5.2", "Cycles"]}>
 
-1. The generator draws the eight lines from my first name, with a capital e.
-2. A Blender script reads the SVG file and builds a round band between each two lines.
-3. The camera has no perspective, so the front view sits exactly on the flat mark.
-4. The metal reflects a light map from my chrome profile picture. Both share the same light.
-5. One script renders all finishes. Only the color, the shine and the roughness of the material change.
+1. Code draws the eight lines from my first name, with a capital e.
+2. Blender builds a round band between each two lines.
+3. The metal reflects the light of my chrome profile picture.
 
 </Approach>

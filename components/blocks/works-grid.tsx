@@ -1,10 +1,22 @@
 "use client";
 
-import { WorkCard, type WorkCardProps } from "@/components/ds/work-card";
+import { StoryCard } from "@/components/ds/story-card";
 import { cn } from "@/lib/utils";
+import type { WorkMedia } from "@/lib/works-media";
 import { useEffect, useState } from "react";
 
-export function WorksGrid({ works }: { works: WorkCardProps[] }) {
+type Work = {
+	href: string;
+	title: string;
+	summary: string;
+	kind: string;
+	date: string;
+	publishedAt: string;
+	cover: WorkMedia;
+	coverAlt: string;
+};
+
+export function WorksGrid({ works }: { works: Work[] }) {
 	const [kind, setKind] = useState<string | null>(null);
 	const kinds = [...new Set(works.map((work) => work.kind))];
 	// The address keeps the filter, so a swipe back from a work returns to the same list.
@@ -53,7 +65,28 @@ export function WorksGrid({ works }: { works: WorkCardProps[] }) {
 					const wide = index === 0 && shown.length % 2 === 1;
 					return (
 						<div key={work.href} className={wide ? "md:col-span-2" : undefined}>
-							<WorkCard {...work} wide={wide} />
+							<StoryCard
+								featured={wide}
+								href={work.href}
+								title={work.title}
+								summary={work.summary}
+								label={work.kind}
+								date={work.date}
+								publishedAt={work.publishedAt}
+								media={
+									<img
+										src={work.cover.src}
+										srcSet={work.cover.srcSet}
+										sizes={
+											wide
+												? "(max-width: 768px) 100vw, 632px"
+												: "(max-width: 768px) 100vw, 308px"
+										}
+										alt={work.coverAlt}
+										className="absolute inset-0 size-full object-cover"
+									/>
+								}
+							/>
 						</div>
 					);
 				})}

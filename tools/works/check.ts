@@ -1,13 +1,9 @@
-/** Checks the contrast math, and that R2 holds each file of data/works-media.json.
+/** Checks that R2 holds each file of data/works-media.json.
  *    bun tools/works/check.ts */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import manifest from "../../data/works-media.json";
-import { contrast } from "../../lib/contrast";
 import { workFile, workMedia } from "../../lib/works-media";
-
-assert.equal(contrast("#000000", "#ffffff"), 21);
-assert.equal(contrast("#767676", "#ffffff").toFixed(2), "4.54");
 
 const stored = new Set(
 	execFileSync("rclone", ["lsf", "-R", "--files-only", "r2:works-media"])
