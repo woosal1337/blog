@@ -38,6 +38,14 @@ The hash comes from the contour lines of the title. A changed title thus needs a
 
 The flat SVG marks stay in use for small sizes and for all other places.
 
+## Finishes and turns
+
+The brand guide in the works tab uses these extra arguments after the SVG: `FINISH YAW,PITCH FRAMES`.
+
+- `FINISH` is `chrome`, `wire`, `clay`, `porcelain`, `graphite`, `obsidian`, `cobalt`, `copper` or `acid`. For `clay` and `porcelain`, give `""` as the light map. Then the softboxes of the script light the object.
+- `YAW,PITCH` turns the object, in degrees. The guide uses `28,-22`.
+- With `FRAMES`, the object swings from side to side in one loop. Each frame is one PNG.
+
 ## Liquid chrome cursor
 
 Run `bun tools/chrome-contour/render-cursor.ts` to rebuild `public/chrome-cursor.webp`. Run `bun tools/chrome-contour/check-cursor.ts` to check the file.
