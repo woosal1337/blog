@@ -1,4 +1,4 @@
-export type ShapeStudy = "mesh" | "ribbons" | "orbit" | "rings" | "hill";
+export type ShapeStudy = "mesh" | "ribbons" | "orbit" | "rings";
 
 export interface StudyLine {
 	points: number[];
@@ -131,29 +131,6 @@ export function shapeStudyLines(
 				return [
 					width * 0.5 + size * Math.cos(angle) * radius * 1.28,
 					height * 0.47 + size * Math.sin(angle) * radius,
-				];
-			});
-		}
-	}
-
-	if (study === "hill") {
-		const size = Math.min(width * 0.3, height * 0.46);
-		const sway = 0.12 * Math.sin(phase);
-		for (let line = 0; line < 60; line++) {
-			const v = line / 59;
-			// Wide steps at the foot and narrow steps at the top give the slope of a mountain.
-			const lift = v ** 1.7 * (1.12 + 0.1 * Math.cos(phase));
-			addLine(160, 0.2 + v * 0.62, (u) => {
-				const angle = u * TAU;
-				const radius =
-					(1 - 0.97 * v) *
-					(1 +
-						0.2 * Math.sin(angle * 3 + phase + v * 2.2) +
-						0.11 * Math.cos(angle * 5 - phase * 2 + v * 3) +
-						0.05 * Math.sin(angle * 2 - phase));
-				return [
-					width * 0.5 + size * (1.2 * Math.cos(angle) * radius + sway * v),
-					height * 0.66 + size * (0.46 * Math.sin(angle) * radius - lift),
 				];
 			});
 		}

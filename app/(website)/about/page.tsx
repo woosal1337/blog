@@ -1,5 +1,4 @@
 import { BioProse, BioTerm } from "@/components/blocks/bio-prose";
-import { ShapeStudy } from "@/components/blocks/shape-study";
 import { BackButton } from "@/components/ds/back-button";
 import { IconLink } from "@/components/ds/icon-link";
 import { Reveal } from "@/components/ds/reveal";
@@ -185,11 +184,6 @@ export default function AboutPage() {
 								rest. I speak <BioTerm id="languages">four languages</BioTerm>.
 							</p>
 						</BioProse>
-
-						<ShapeStudy
-							study="rings"
-							className="mt-6 h-[230px] w-full sm:h-[280px]"
-						/>
 					</Reveal>
 				</Shell>
 			</Section>
