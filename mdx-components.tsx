@@ -82,7 +82,7 @@ function HeadingAnchor({ id }: { id: string }) {
 		<a
 			href={`#${id}`}
 			aria-label="link to this section"
-			className="ml-2 align-middle text-tertiary opacity-0 transition-opacity duration-200 ease-house group-hover:opacity-100"
+			className="ml-2 align-middle text-tertiary opacity-0 transition-opacity duration-200 ease-house focus-visible:opacity-100 group-hover:opacity-100"
 		>
 			#
 		</a>

@@ -116,7 +116,7 @@ const TocItem = memo(function TocItem({
 			animate={active ? "active" : "normal"}
 			whileHover="hover"
 			className={cn(
-				"group relative flex h-px items-center gap-3 after:absolute after:inset-x-0 after:-inset-y-3",
+				"group relative flex h-px items-center gap-3 outline-none after:absolute after:inset-x-0 after:-inset-y-3",
 				entry.level === 3 && "pl-3",
 			)}
 		>
@@ -131,7 +131,7 @@ const TocItem = memo(function TocItem({
 			/>
 			<span
 				className={cn(
-					"min-w-0 truncate font-ui text-[13px] transition-colors duration-150 ease-out",
+					"min-w-0 truncate font-ui text-[13px] transition-colors duration-150 ease-out group-focus-visible:text-ink group-focus-visible:underline",
 					active ? "text-ink" : "text-ink-soft group-hover:text-ink",
 				)}
 			>
