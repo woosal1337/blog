@@ -10,7 +10,9 @@
 		"build": "next build",
 		"start": "next start",
 		"check": "biome check --write .",
-		"lint": "next lint"
+		"lint": "next lint",
+		"typecheck": "next typegen && tsc --noEmit",
+		"test": "bun tools/check-pointer-lean.ts && bun tools/check-shape-studies.ts && bun tools/chrome-contour/check-cursor.ts && bun tools/chrome-contour/check-live.ts"
 	},
 	"dependencies": {
 		"@mdx-js/loader": "^3.0.1",

@@ -1,0 +1,236 @@
+{
+	"name": "blog",
+	"audience": "public",
+	"owner": {
+		"name": "Ege Chelebi",
+		"email": "ege@chele.bi"
+	},
+	"board": {
+		"key": "BLOG"
+	},
+	"remote": "git@github.com:woosal1337/blog.git",
+	"github": {
+		"owner": "woosal1337",
+		"url": "https://github.com/woosal1337/blog",
+		"description": "My blog website.",
+		"homepage": "https://chele.bi",
+		"topics": [],
+		"visibility": "public",
+		"default_branch": "main"
+	},
+	"stack": {
+		"runtime": {
+			"name": "Node.js",
+			"version": "22.12 or later"
+		},
+		"framework": {
+			"name": "Next.js",
+			"version": "15.5"
+		},
+		"language": {
+			"name": "TypeScript",
+			"version": "5"
+		},
+		"package_manager": {
+			"name": "Bun",
+			"version": "1.4"
+		},
+		"lockfile": "bun.lock",
+		"tools": {
+			"python": "3.12 or later",
+			"uv": "0.13.1",
+			"gitleaks": "8.30.1",
+			"biome": "1.9.0",
+			"knip": "6.57.0",
+			"ruff": "0.17.4",
+			"markdownlint-cli2": "0.24.1",
+			"mypy": "2.4.1",
+			"vulture": "2.16"
+		}
+	},
+	"spec": {
+		"tool": "OpenSpec",
+		"package": "@fission-ai/openspec",
+		"version": "2.0.0",
+		"schema": "spec-driven",
+		"agents": ["claude", "codex", "cursor", "pi"]
+	},
+	"commands": {
+		"dev": ["bun", "run", "dev"],
+		"build": ["bun", "run", "build"],
+		"test": ["bun", "run", "test"]
+	},
+	"quality": {
+		"pre_commit_version": "4.6.2",
+		"required": ["types", "build"],
+		"source_comments": {
+			"directives": [
+				"// biome-ignore lint/\\w+/\\w+: .+",
+				"/\\* webpackIgnore: true \\*/"
+			],
+			"exclude": [
+				"videos/**",
+				"public/embed/**",
+				"public/_headers",
+				"public/_redirects",
+				".gitleaksignore"
+			]
+		},
+		"commits": {
+			"since": "6fc3adaf656d0a494a26c605a2656c968180a9e3"
+		},
+		"checks": [
+			{
+				"id": "spec",
+				"env": {
+					"DO_NOT_TRACK": "1"
+				},
+				"argv": [
+					"npx",
+					"-y",
+					"@fission-ai/openspec@2.0.0",
+					"validate",
+					"--all",
+					"--strict",
+					"--no-interactive"
+				]
+			},
+			{
+				"id": "secrets",
+				"argv": ["python3", "tools/check-secrets.py"]
+			},
+			{
+				"id": "format",
+				"argv": ["bun", "run", "biome", "format", "."]
+			},
+			{
+				"id": "lint",
+				"argv": [
+					"bun",
+					"run",
+					"biome",
+					"check",
+					"--formatter-enabled=false",
+					"."
+				]
+			},
+			{
+				"id": "verify",
+				"argv": ["python3", "tools/check-verify.py"]
+			},
+			{
+				"id": "markdown",
+				"argv": ["npx", "-y", "markdownlint-cli2@0.24.1"]
+			},
+			{
+				"id": "types",
+				"env": {
+					"NEXT_DIST_DIR": ".next-verify"
+				},
+				"argv": ["bun", "run", "typecheck"]
+			},
+			{
+				"id": "unused",
+				"argv": ["bunx", "knip@6.57.0"]
+			},
+			{
+				"id": "source-comments",
+				"argv": ["python3", "tools/check-source-comments.py"]
+			},
+			{
+				"id": "test",
+				"argv": ["bun", "run", "test"]
+			},
+			{
+				"id": "kit-hooks",
+				"argv": [
+					"node",
+					"--test",
+					"videos/ep01-the-cure-for-ai-slop/asd-ste100/tests/run-python.test.cjs",
+					"videos/ep01-the-cure-for-ai-slop/asd-ste100/tests/linter-e2e.test.cjs"
+				]
+			},
+			{
+				"id": "kit-linter",
+				"argv": [
+					"python3",
+					"-m",
+					"unittest",
+					"discover",
+					"-s",
+					"videos/ep01-the-cure-for-ai-slop/asd-ste100/tests",
+					"-p",
+					"test_*.py"
+				]
+			},
+			{
+				"id": "tools-format",
+				"argv": [
+					"uvx",
+					"ruff@0.17.4",
+					"format",
+					"--check",
+					"--isolated",
+					"tools",
+					"--exclude",
+					"tools/chrome-contour"
+				]
+			},
+			{
+				"id": "tools-lint",
+				"argv": [
+					"uvx",
+					"ruff@0.17.4",
+					"check",
+					"--isolated",
+					"tools",
+					"--exclude",
+					"tools/chrome-contour"
+				]
+			},
+			{
+				"id": "tools-types",
+				"argv": [
+					"uvx",
+					"mypy@2.4.1",
+					"tools",
+					"--exclude",
+					"/tests/",
+					"--exclude",
+					"/chrome-contour/"
+				]
+			},
+			{
+				"id": "tools-unused",
+				"argv": [
+					"uvx",
+					"vulture@2.16",
+					"tools",
+					"--exclude",
+					"*/tests/*,*/chrome-contour/*",
+					"--min-confidence",
+					"60"
+				]
+			},
+			{
+				"id": "tools-test",
+				"argv": ["python3", "-m", "unittest", "discover", "-s", "tools/tests"]
+			},
+			{
+				"id": "build",
+				"env": {
+					"NEXT_DIST_DIR": ".next-verify"
+				},
+				"argv": ["bun", "run", "build"]
+			},
+			{
+				"id": "commits",
+				"argv": ["python3", "tools/check-commits.py"]
+			}
+		]
+	},
+	"foundation": {
+		"version": 3,
+		"source": "woosal1337/foundation"
+	}
+}

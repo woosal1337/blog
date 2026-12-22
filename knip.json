@@ -1,0 +1,19 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"entry": [
+		"tools/**/*.ts",
+		".agents/skills/verify/walk.mjs",
+		"components/blocks/ascii/*.tsx",
+		"components/blocks/contribution-graph.tsx",
+		"components/blocks/github-stars.tsx",
+		"components/blocks/polaroid.tsx",
+		"components/blocks/setup-terrain.tsx",
+		"components/ds/cta-link.tsx",
+		"components/ds/theme-switcher.tsx",
+		"components/hooks/*.ts",
+		"components/ui/carousel.tsx",
+		"components/ui/dialog.tsx"
+	],
+	"ignore": ["public/embed/**", "videos/**"],
+	"ignoreDependencies": ["server-only"]
+}
