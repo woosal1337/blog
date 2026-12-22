@@ -9,7 +9,7 @@ import { ReadingProgress } from "@/components/blocks/reading-progress";
 
 type PostShellProps = {
 	/** The path in front of each slug, for the previous and next links. */
-	base: "/blog" | "/works";
+	base: "/blog" | "/lab";
 	back?: { href: string; label: string };
 	items: PostNavItem[];
 	stamps: { slug: string; date: string }[];

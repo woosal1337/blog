@@ -1,4 +1,7 @@
-import { type SetupChip, SetupChipRow } from "@/components/blocks/setup-chip-row";
+import {
+	type SetupChip,
+	SetupChipRow,
+} from "@/components/blocks/setup-chip-row";
 import { OrbitField } from "@/components/blocks/setup-orbit";
 import { BackButton } from "@/components/ds/back-button";
 import { Reveal } from "@/components/ds/reveal";
@@ -136,7 +139,7 @@ function Tile({ name, href, iconHref, image, bleed, code, pc }: SetupItem) {
 	);
 }
 
-function LabRow(item: SetupItem) {
+function SetupRow(item: SetupItem) {
 	const { name, desc, href, chips } = item;
 	const classes =
 		"-mx-3 flex items-center justify-between gap-6 rounded-[10px] px-3 py-3 transition-colors duration-200 ease-house";
@@ -173,7 +176,7 @@ function LabRow(item: SetupItem) {
 	);
 }
 
-function LabGroup({
+function SetupGroup({
 	children,
 	first = false,
 }: {
@@ -315,7 +318,7 @@ const KNOWLEDGE: SetupItem[] = [
 	},
 ];
 
-export default function LabPage() {
+export default function SetupPage() {
 	return (
 		<Section>
 			<Shell width="column">
@@ -335,29 +338,29 @@ export default function LabPage() {
 				</Reveal>
 
 				<div className="mt-12">
-					<LabGroup first>
+					<SetupGroup first>
 						{AGENTS.map((row) => (
-							<LabRow key={row.name} {...row} />
+							<SetupRow key={row.name} {...row} />
 						))}
-					</LabGroup>
+					</SetupGroup>
 
-					<LabGroup>
+					<SetupGroup>
 						{SKILLS.map((row) => (
-							<LabRow key={row.name} {...row} />
+							<SetupRow key={row.name} {...row} />
 						))}
-					</LabGroup>
+					</SetupGroup>
 
-					<LabGroup>
+					<SetupGroup>
 						{HOMELAB.map((row) => (
-							<LabRow key={row.name} {...row} />
+							<SetupRow key={row.name} {...row} />
 						))}
-					</LabGroup>
+					</SetupGroup>
 
-					<LabGroup>
+					<SetupGroup>
 						{KNOWLEDGE.map((row) => (
-							<LabRow key={row.name} {...row} />
+							<SetupRow key={row.name} {...row} />
 						))}
-					</LabGroup>
+					</SetupGroup>
 				</div>
 			</Shell>
 		</Section>

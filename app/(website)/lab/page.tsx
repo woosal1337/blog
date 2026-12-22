@@ -8,10 +8,10 @@ import { WORK_KINDS, getAllWorks } from "@/lib/works";
 import { workMedia } from "@/lib/works-media";
 
 export const metadata = createPageMetadata({
-	title: "Works",
+	title: "Lab",
 	description:
 		"Art, images, videos, designs, brand guides and research by ege (e/acc), with notes on how each piece was made.",
-	path: "/works",
+	path: "/lab",
 });
 
 function cardDate(date: string): string {
@@ -32,7 +32,7 @@ export default async function WorksPage() {
 				<Reveal immediate className="mb-8">
 					<header>
 						<h1 className="font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-							Works
+							Lab
 						</h1>
 						<p className="mt-3 max-w-[620px] font-ui text-[15px] leading-relaxed text-ink-mute">
 							Art, images, designs, brand guides and research.
@@ -53,7 +53,7 @@ export default async function WorksPage() {
 							>
 								<StoryCard
 									featured={wide}
-									href={`/works/${work.slug}`}
+									href={`/lab/${work.slug}`}
 									title={work.title}
 									summary={work.summary}
 									label={WORK_KINDS[work.kind]}

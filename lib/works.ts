@@ -27,13 +27,7 @@ export type WorkFrontmatter = {
 
 export type WorkMeta = WorkFrontmatter & { slug: string };
 
-const WORKS_DIR = path.join(
-	process.cwd(),
-	"app",
-	"(website)",
-	"works",
-	"(work)",
-);
+const WORKS_DIR = path.join(process.cwd(), "app", "(website)", "lab", "(work)");
 
 export async function getAllWorks(): Promise<WorkMeta[]> {
 	const slugs = fs
@@ -47,7 +41,7 @@ export async function getAllWorks(): Promise<WorkMeta[]> {
 	const works = await Promise.all(
 		slugs.map(async (slug) => {
 			const { meta } = (await import(
-				`@/app/(website)/works/(work)/${slug}/page.mdx`
+				`@/app/(website)/lab/(work)/${slug}/page.mdx`
 			)) as { meta: WorkFrontmatter };
 			return { slug, ...meta };
 		}),

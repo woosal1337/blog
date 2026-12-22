@@ -12,11 +12,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		"",
 		"/blog",
 		"/projects",
-		"/works",
+		"/lab",
 		"/videos",
 		"/wall",
 		"/about",
-		"/lab",
+		"/setup",
 	].map((route) => ({
 		url: absoluteUrl(route || "/"),
 	}));
@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	}));
 
 	const workRoutes = (await getAllWorks()).map((work) => ({
-		url: absoluteUrl(`/works/${work.slug}`),
+		url: absoluteUrl(`/lab/${work.slug}`),
 		lastModified: work.date,
 	}));
 

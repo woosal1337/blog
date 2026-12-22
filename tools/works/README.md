@@ -1,6 +1,6 @@
 # Works
 
-The works tab shows art, images, videos, designs, brand guides and research. Each work is one MDX file. The media of all works is in Cloudflare R2. Git holds only the list of the media, `data/works-media.json`.
+The lab tab (`/lab`) shows art, images, videos, designs, brand guides and research. Each piece in it is a work, and each work is one MDX file. The media of all works is in Cloudflare R2. Git holds only the list of the media, `data/works-media.json`.
 
 ## Add a work
 
@@ -11,7 +11,7 @@ The works tab shows art, images, videos, designs, brand guides and research. Eac
    bun tools/works/push.ts new-logo ~/renders/*.png ~/renders/turn.mp4
    ```
 
-3. Make `app/(website)/works/(work)/new-logo/page.mdx`. Copy the file of a work with the same kind.
+3. Make `app/(website)/lab/(work)/new-logo/page.mdx`. Copy the file of a work with the same kind.
 4. Set `meta`. The `cover` is a key from `data/works-media.json`, for example `new-logo/front`.
 5. Run `bun run build`. The build stops if a page names media that is not in the list.
 

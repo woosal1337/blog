@@ -11,8 +11,8 @@ export default async function WorkLayout({
 	}));
 	return (
 		<PostShell
-			base="/works"
-			back={{ href: "/works", label: "Back to works" }}
+			base="/lab"
+			back={{ href: "/lab", label: "Back to lab" }}
 			items={works}
 			stamps={works}
 		>
