@@ -13,10 +13,13 @@ const ICON =
 
 export function GlassButtonSurface({
 	size = 40,
+	pill = false,
 	className,
 	children,
 }: {
 	size?: number;
+	/** The child sets the width. Without it, the surface is a circle. */
+	pill?: boolean;
 	className?: string;
 	children: React.ReactNode;
 }) {
@@ -29,7 +32,14 @@ export function GlassButtonSurface({
 	useSilverMetal(resolvedTheme === "light" ? "light" : "dark");
 
 	const icon = (
-		<span className={ICON} style={{ width: size, height: size }}>
+		<span
+			className={ICON}
+			style={{
+				width: pill ? undefined : size,
+				height: size,
+				paddingInline: pill ? 5 : undefined,
+			}}
+		>
 			{children}
 		</span>
 	);
@@ -38,7 +48,7 @@ export function GlassButtonSurface({
 		return (
 			<span
 				className={cn(
-					"metal-btn inline-block rounded-[999px] border border-line",
+					"metal-btn inline-block rounded-[999px] shadow-[inset_0_0_0_1px_rgb(var(--line))]",
 					className,
 				)}
 			>
@@ -51,7 +61,8 @@ export function GlassButtonSurface({
 		<MetalFx
 			ref={root}
 			preset="silver"
-			variant="circle"
+			variant={pill ? "button" : "circle"}
+			ringCssPx={pill ? (2 * size) / METAL_BASELINE : undefined}
 			theme={resolvedTheme === "light" ? "light" : "dark"}
 			innerShadow
 			scale={size / METAL_BASELINE}

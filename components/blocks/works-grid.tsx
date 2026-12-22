@@ -1,5 +1,6 @@
 "use client";
 
+import { GlassButtonSurface } from "@/components/ds/glass-button";
 import { StoryCard } from "@/components/ds/story-card";
 import { cn } from "@/lib/utils";
 import type { WorkMedia } from "@/lib/works-media";
@@ -47,14 +48,18 @@ export function WorksGrid({ works }: { works: Work[] }) {
 							aria-pressed={kind === item}
 							onClick={() => choose(item)}
 							data-sound="toggle"
-							className={cn(
-								"min-h-10 rounded-[999px] border px-4 font-ui text-[13.5px] transition-colors duration-200 ease-house",
-								kind === item
-									? "border-ink bg-ink text-paper"
-									: "border-line text-ink-soft hover:border-line-strong hover:text-ink",
-							)}
+							className="liquid-press inline-block rounded-[999px]"
 						>
-							{item ?? "All"}
+							<GlassButtonSurface pill>
+								<span
+									className={cn(
+										"grid h-[30px] place-items-center rounded-[999px] px-3 font-ui text-[13.5px]",
+										kind === item && "bg-ink text-paper",
+									)}
+								>
+									{item ?? "All"}
+								</span>
+							</GlassButtonSurface>
 						</button>
 					))}
 				</div>
