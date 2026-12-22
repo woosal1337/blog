@@ -46,7 +46,7 @@ Requires Node >= 20 and Bun. No environment variables required.
 
 The [My Tesla](https://github.com/woosal1337/my-tesla/blob/main/docs/images/logo.svg), [TRDS](https://trds.chele.bi/varliklar/kiris-isaret.svg), and [ade](https://github.com/woosal1337/ade/blob/main/site/app/icon.svg) card marks follow their project identities. The Knap Templates mark is an original folded-page design. The index card uses the square project icon.
 
-The animated line studies in `components/blocks/shape-study.tsx` use original geometry inspired by [Book of Shapes](https://bookofshapes.com/). They show in the line studies of the lab tab. The 48-second loop repeats automatically without controls. Reduced motion shows a static view. The renderer groups strokes, scales curve detail to the width, and draws at 20 frames per second. The background grain uses a static texture. Run `bun tools/check-shape-studies.ts` to check loop continuity and canvas bounds.
+The background grain is a static texture from `tools/generate-grain.ts`.
 
 The earlier ASCII components in `components/blocks/ascii/` remain from [cobanov/soft-club-ui](https://github.com/cobanov/soft-club-ui) (MIT). The table-of-contents marker geometry follows [ncdai's LineNav](https://chanhdai.com/components/line-nav).
 

@@ -53,6 +53,7 @@ export default async function WorksPage() {
 							>
 								<StoryCard
 									featured={wide}
+									className="h-full"
 									href={`/lab/${work.slug}`}
 									title={work.title}
 									summary={work.summary}
