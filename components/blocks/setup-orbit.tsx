@@ -148,11 +148,11 @@ export function OrbitField() {
 	);
 }
 
-export function LabOrbit({ className }: { className?: string }) {
+export function SetupOrbit({ className }: { className?: string }) {
 	return (
 		<Link
-			href="/lab"
-			aria-label="The lab, the machines, containers, MCP servers and tools I use every day"
+			href="/setup"
+			aria-label="The setup, the machines, containers, MCP servers and tools I use every day"
 			className={className}
 		>
 			<div className="group flex h-full flex-col rounded-[16px] border border-line bg-[#060606] p-1 transition-colors duration-200 ease-house hover:border-line-strong">
@@ -164,7 +164,7 @@ export function LabOrbit({ className }: { className?: string }) {
 					/>
 				</div>
 				<div className="px-3.5 pb-3 pt-3.5">
-					<p className="font-ui text-[15px] font-medium text-ink">Lab</p>
+					<p className="font-ui text-[15px] font-medium text-ink">Setup</p>
 					<p className="mt-1 font-ui text-[14px] leading-snug text-ink-mute">
 						The machines, the mesh and the tools my agents and I use every day.
 					</p>
