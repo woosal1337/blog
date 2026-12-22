@@ -1,0 +1,58 @@
+import { WorksGrid } from "@/components/blocks/works-grid";
+import { BackButton } from "@/components/ds/back-button";
+import { Reveal } from "@/components/ds/reveal";
+import { Section, Shell } from "@/components/ds/shell";
+import { createPageMetadata } from "@/lib/seo";
+import { WORK_KINDS, getAllWorks } from "@/lib/works";
+import { workMedia } from "@/lib/works-media";
+
+export const metadata = createPageMetadata({
+	title: "Works",
+	description:
+		"Art, images, videos, designs, brand guides and research by ege (e/acc), with notes on how each piece was made.",
+	path: "/works",
+});
+
+function cardDate(date: string): string {
+	return new Date(date).toLocaleDateString("en-US", {
+		month: "long",
+		day: "numeric",
+		year: "numeric",
+	});
+}
+
+export default async function WorksPage() {
+	const works = await getAllWorks();
+
+	return (
+		<Section>
+			<Shell width="column">
+				<BackButton className="mb-8" />
+				<Reveal immediate className="mb-8">
+					<header>
+						<h1 className="font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
+							Works
+						</h1>
+						<p className="mt-3 max-w-[620px] font-ui text-[15px] leading-relaxed text-ink-mute">
+							Art, images, designs, brand guides and research. Most pieces come
+							with notes on how I made them.
+						</p>
+					</header>
+				</Reveal>
+				<WorksGrid
+					works={works.map((work) => ({
+						href: `/works/${work.slug}`,
+						title: work.title,
+						summary: work.summary,
+						kind: WORK_KINDS[work.kind],
+						date: cardDate(work.date),
+						publishedAt: work.date,
+						cover: workMedia(work.cover),
+						coverAlt: work.coverAlt,
+						coverFit: work.coverFit,
+					}))}
+				/>
+			</Shell>
+		</Section>
+	);
+}

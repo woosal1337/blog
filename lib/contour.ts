@@ -105,7 +105,12 @@ export async function contourGeometry(seed: string, samples = 200) {
 
 		rings.push(points);
 	}
-	return { rings, generatedStroke };
+	return {
+		rings,
+		generatedStroke,
+		harmonics,
+		offset: { x: offsetX, y: offsetY },
+	};
 }
 
 export async function generateContour(
