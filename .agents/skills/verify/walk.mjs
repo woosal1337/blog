@@ -19,7 +19,9 @@ const context = await browser.newContext({
 	viewport: { width: 1280, height: 900 },
 });
 await context.route(
-	(url) => url.origin !== site && url.protocol.startsWith("http"),
+	(url) =>
+		![site, "https://works-media.chele.bi"].includes(url.origin) &&
+		url.protocol.startsWith("http"),
 	(route) => route.abort(),
 );
 const page = await context.newPage();
@@ -47,6 +49,7 @@ const flows = {
 			"/blog",
 			"/lab",
 			"/projects",
+			"/setup",
 			"/stamps",
 			"/videos",
 			"/wall",
@@ -102,6 +105,46 @@ const flows = {
 			links.length,
 			"posts in the feed",
 		);
+	},
+
+	async lab() {
+		await open("/lab");
+		const work = page.locator('a[href^="/lab/"]').first();
+		const path = await work.getAttribute("href");
+		await work.click();
+		await page.waitForURL(site + path);
+		await page.getByRole("heading", { level: 1 }).waitFor();
+		const pictures = page.locator("article img");
+		assert.ok(await pictures.count(), `${path} has pictures`);
+		for (const picture of await pictures.all()) {
+			await picture.scrollIntoViewIfNeeded();
+			await picture.evaluate((image) => image.decode());
+		}
+		await page.screenshot({ path: join(shots, "lab-work.png") });
+		assert.equal((await fetchPath("/lab/no-such-work")).status, 404);
+		assert.equal(await open("/setup"), 200);
+		await page.getByRole("heading", { level: 1, name: /setup/i }).waitFor();
+	},
+
+	async cards() {
+		const map = await (await fetchPath("/sitemap.xml")).text();
+		const pictures = new Set();
+		for (const [, address] of map.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+			const path = new URL(address).pathname;
+			const html = await (await fetchPath(path)).text();
+			const [, picture] =
+				html.match(/property="og:image" content="([^"]+)"/) ?? [];
+			assert.ok(picture, `${path} names a share picture`);
+			pictures.add(new URL(picture).pathname);
+		}
+		for (const path of pictures) {
+			const card = await fetchPath(path);
+			assert.equal(card.status, 200, path);
+			assert.match(card.headers.get("content-type"), /^image\//, path);
+			const bytes = Buffer.from(await card.arrayBuffer());
+			assert.ok(bytes.length < 600_000, `${path} has ${bytes.length} bytes`);
+			assert.ok((await sharp(bytes).metadata()).width >= 1200, path);
+		}
 	},
 
 	async contour() {

@@ -14,7 +14,7 @@ Run these commands from the root of the repository. They need no secret.
 
 1. Install: `bun install --frozen-lockfile`
 2. Test data: none. The posts, the episodes and the kits are in the repository.
-3. Build the export: `STATIC_EXPORT=1 bun run build`. It writes `out/`.
+3. Build the export: `STATIC_EXPORT=1 WORKS_MEDIA_URL=https://works-media.chele.bi bun run build`. It writes `out/`. The build reads the media of the lab from that public address.
 4. Serve it in a second terminal: `WRANGLER_SEND_METRICS=false bunx wrangler@4.168.0 dev --ip 127.0.0.1 --port 8791`. Wrangler reads `wrangler.jsonc`, `_headers` and `_redirects`, so the answers are the same as in production.
 5. Ready when: the output shows `Ready on http://127.0.0.1:8791`.
 6. Stop: press `Ctrl-C` in the second terminal.
@@ -43,7 +43,7 @@ node .agents/skills/verify/walk.mjs http://127.0.0.1:8791 ~/.cache/blog-verify
 
 Each flow prints `<name>: ok`. The first problem stops the script with an exit code of 1.
 The screenshots are in `~/.cache/blog-verify/shots/`. Look at them, because the script does not judge the look.
-The script blocks each request to another host. So a walk sends no visit to the site analytics, and some icons on the lab page stay empty.
+The script blocks each request to another host. So a walk sends no visit to the site analytics, and some icons on the setup page stay empty. Only the media of the lab may load from its own host.
 
 ## Check a change
 
@@ -69,7 +69,7 @@ Do this on the same branch as the change.
 
 ### pages
 
-1. Open the home page, about, blog, lab, projects, stamps, videos and wall.
+1. Open the home page, about, blog, lab, projects, setup, stamps, videos and wall.
 2. Each page answers with 200 and has a title and text.
 3. Each page fits a phone of 390 px without a horizontal scroll.
 
@@ -82,6 +82,21 @@ Must fail: a page with an element that is wider than the phone stops the walk.
 3. Read `/blog/rss.xml`. It has one item for each post in the list.
 
 Must fail: `/blog/no-such-post` answers with 404.
+
+### lab
+
+1. Open `/lab` and click the first work. The work opens with its title.
+2. Go to the end of the page. Each picture of the work loads.
+3. Open `/setup`. It shows the machines and the tools.
+
+Must fail: `/lab/no-such-work` answers with 404.
+
+### cards
+
+1. Open each address in `/sitemap.xml`. Each one names a share picture.
+2. Each share picture loads as an image that is at least 1200 px wide and smaller than 600 KB.
+
+Must fail: a page with no share picture stops the walk.
 
 ### contour
 
