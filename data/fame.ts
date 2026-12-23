@@ -19,6 +19,8 @@ export type FamePerson = {
 	portrait: string;
 	portraitAlt: string;
 	portraitPosition: string;
+	/** A closer crop for the share card, when the face is small in the photo. */
+	cardCrop?: { zoom: number; position: string };
 	credit: FameCredit;
 	links: FameLink[];
 	paragraphs: string[];
@@ -229,6 +231,7 @@ export const fame: FamePerson[] = [
 		portrait: "/wall/carl-sagan.jpg",
 		portraitAlt: "Carl Sagan standing beside a Viking lander, from NASA/JPL",
 		portraitPosition: "center 25%",
+		cardCrop: { zoom: 1.45, position: "50% 8%" },
 		credit: {
 			author: "NASA/JPL",
 			sourceHref: "https://commons.wikimedia.org/wiki/File:Sagan_large.jpg",
@@ -548,6 +551,7 @@ export const fame: FamePerson[] = [
 		portraitAlt:
 			"Bronze statue of Sun Tzu holding a scroll at the Enchoen garden in Yurihama, Japan, photographed by 663highland",
 		portraitPosition: "center 20%",
+		cardCrop: { zoom: 1.6, position: "60% 20%" },
 		credit: {
 			author: "663highland",
 			sourceHref: "https://commons.wikimedia.org/wiki/File:Enchoen27n3200.jpg",
