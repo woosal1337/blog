@@ -3,19 +3,29 @@ import fs from "node:fs";
 import path from "node:path";
 
 // The name holds a hash of the contour lines, so a post with a changed title cannot keep an old render.
-export function chromeContourName(slug: string, svg: string) {
+export function chromeContourName(slug: string, svg: string, kind = "png") {
 	const lines = [...svg.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]);
 	const hash = createHash("sha256").update(lines.join("\n")).digest("hex");
-	return `${slug}.${hash.slice(0, 10)}.png`;
+	return `${slug}.${hash.slice(0, 10)}.${kind}`;
 }
 
-export function chromeContourSrc(slug: string, svg: string) {
-	const name = chromeContourName(slug, svg);
+function readRender(slug: string, svg: string, kind?: string) {
+	const name = chromeContourName(slug, svg, kind);
 	const file = path.join(process.cwd(), "public", "chrome-contour", name);
 	if (!fs.existsSync(file)) {
 		throw new Error(
 			`public/chrome-contour/${name} is missing. Run: bun tools/chrome-contour/render.ts ${slug}`,
 		);
 	}
-	return `data:image/png;base64,${fs.readFileSync(file).toString("base64")}`;
+	return fs.readFileSync(file);
+}
+
+/** The whole mark of a post, for its cover. */
+export function chromeContourSrc(slug: string, svg: string) {
+	return `data:image/png;base64,${readRender(slug, svg).toString("base64")}`;
+}
+
+/** A close view of the mark, for the share card. */
+export function chromeContourCloseUp(slug: string, svg: string) {
+	return readRender(slug, svg, "card.webp");
 }

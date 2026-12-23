@@ -12,7 +12,7 @@ bun tools/chrome-contour/render.ts the-post-slug
 
 - Without a slug, the command renders each post that has no up-to-date PNG.
 - `--force` renders again when a PNG is up to date.
-- The output is `public/chrome-contour/<slug>.<hash>.png`: 480 px, transparent ground, about 110 KB after oxipng.
+- The command makes two files in `public/chrome-contour/`, both with a transparent ground. `<slug>.<hash>.png` is the whole mark for the cover: 480 px, about 110 KB after oxipng. `<slug>.<hash>.card.webp` is a close view for the share card: 1200 by 628 px, about 160 KB.
 
 The hash comes from the contour lines of the title. A changed title thus needs a new render.
 
@@ -23,7 +23,7 @@ The hash comes from the contour lines of the title. A changed title thus needs a
 
 ## The build check
 
-`app/blog-og/[slug]/route.tsx` and `app/blog-cover/[slug]/route.tsx` read the PNG through `lib/chrome-contour.ts`. If the PNG of a post is missing or has an old hash, `bun run build` stops with the command that makes it.
+`app/blog-cover/[slug]/route.tsx` reads the PNG and `app/blog-og/[slug]/route.tsx` reads the close view, both through `lib/chrome-contour.ts`. If a file of a post is missing or has an old hash, `bun run build` stops with the command that makes it.
 
 ## The other chrome files
 

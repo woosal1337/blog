@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 import { chromeContourName } from "../../lib/chrome-contour";
 import { generateContour } from "../../lib/contour";
 
@@ -12,8 +13,15 @@ const POSTS = path.join(ROOT, "app/(website)/blog/(post)");
 const OUT = path.join(ROOT, "public/chrome-contour");
 const BLENDER =
 	process.env.BLENDER ?? "/Applications/Blender 5.2.app/Contents/MacOS/Blender";
-const SIZE = "480";
-const SAMPLES = "128";
+// The whole mark for the cover, and a close view of 1200 by 628 px for the share card.
+const VIEWS = [
+	{ kind: "png", args: ["480", "128"], after: [] },
+	{
+		kind: "card.webp",
+		args: ["1920", "64"],
+		after: ["chrome", "0,0", "0", "0.1875,0.3365,0.8125,0.6635"],
+	},
+];
 
 function run(command: string, args: string[]) {
 	const result = spawnSync(command, args, { encoding: "utf8" });
@@ -42,38 +50,46 @@ fs.mkdirSync(OUT, { recursive: true });
 
 for (const slug of slugs.length ? slugs : all) {
 	const svg = await generateContour(postTitle(slug), "#f5f5f5");
-	const name = chromeContourName(slug, svg);
-	const target = path.join(OUT, name);
-	if (fs.existsSync(target) && !force) {
-		console.log(`${name}: up to date`);
-		continue;
-	}
-	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "chrome-contour-"));
-	try {
-		const mark = path.join(tmp, "mark.svg");
-		const png = path.join(tmp, "out.png");
-		fs.writeFileSync(mark, svg);
-		run(BLENDER, [
-			"-b",
-			"--factory-startup",
-			"--python-exit-code",
-			"1",
-			"-P",
-			path.join(HERE, "render.py"),
-			"--",
-			png,
-			SIZE,
-			SAMPLES,
-			path.join(HERE, "env.jpg"),
-			mark,
-		]);
-		run("oxipng", ["-q", "-o", "4", "--strip", "safe", png]);
-		for (const old of fs.readdirSync(OUT)) {
-			if (old.startsWith(`${slug}.`)) fs.rmSync(path.join(OUT, old));
+	const names = VIEWS.map(({ kind }) => chromeContourName(slug, svg, kind));
+	for (const [i, view] of VIEWS.entries()) {
+		const target = path.join(OUT, names[i]);
+		if (fs.existsSync(target) && !force) {
+			console.log(`${names[i]}: up to date`);
+			continue;
 		}
-		fs.copyFileSync(png, target);
-		console.log(`${name}: rendered`);
-	} finally {
-		fs.rmSync(tmp, { recursive: true, force: true });
+		const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "chrome-contour-"));
+		try {
+			const mark = path.join(tmp, "mark.svg");
+			const png = path.join(tmp, "out.png");
+			fs.writeFileSync(mark, svg);
+			run(BLENDER, [
+				"-b",
+				"--factory-startup",
+				"--python-exit-code",
+				"1",
+				"-P",
+				path.join(HERE, "render.py"),
+				"--",
+				png,
+				...view.args,
+				path.join(HERE, "env.jpg"),
+				mark,
+				...view.after,
+			]);
+			if (view.kind === "png") {
+				run("oxipng", ["-q", "-o", "4", "--strip", "safe", png]);
+				fs.copyFileSync(png, target);
+			} else {
+				await sharp(png).webp({ quality: 84, alphaQuality: 90 }).toFile(target);
+			}
+			console.log(`${names[i]}: rendered`);
+		} finally {
+			fs.rmSync(tmp, { recursive: true, force: true });
+		}
+	}
+	for (const old of fs.readdirSync(OUT)) {
+		if (old.startsWith(`${slug}.`) && !names.includes(old)) {
+			fs.rmSync(path.join(OUT, old));
+		}
 	}
 }

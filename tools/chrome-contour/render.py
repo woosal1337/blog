@@ -1,5 +1,5 @@
 """Chrome object with a transparent ground, lit by the light map of the profile picture. Run with Blender (tested with 5.2):
-  Blender -b --factory-startup -P render.py -- OUT.png [SIZE_PX] [SAMPLES] [ENV.png] [MARK.svg] [FINISH] [YAW,PITCH] [FRAMES]
+  Blender -b --factory-startup -P render.py -- OUT.png [SIZE_PX] [SAMPLES] [ENV.png] [MARK.svg] [FINISH] [YAW,PITCH] [FRAMES] [CROP]
 tools/chrome-contour/render.ts runs it for the posts. See README.md in this folder.
 With ENV.png (a lat-long light map) the object reflects the same light as the spheres of the profile picture.
 Without it, the softboxes in LIGHTS give a darker look.
@@ -9,6 +9,7 @@ a round chrome band between each two lines, and a pillow in the inner line. Each
 Each line of the mark shows as a dark groove.
 The camera is then orthographic and the 256-unit box of the SVG fills the frame, so the render sits exactly on the flat mark.
 FINISH is a name from FINISHES, or "wire" for the mesh as lines. YAW,PITCH turns the object, in degrees.
+CROP is X0,Y0,X1,Y1 as parts of the frame from its lower left corner. Blender then renders only this part.
 With FRAMES the object swings from -YAW to YAW and back in one loop, and OUT gets a frame number before its extension.
 The output is an 8-bit RGBA PNG: the ground is transparent, so the object sits on any page colour without a box."""
 import sys, math, re
@@ -24,6 +25,7 @@ MARK = args[4] if len(args) > 4 else None
 FINISH = args[5] if len(args) > 5 else "chrome"
 YAW, PITCH = (float(v) for v in args[6].split(",")) if len(args) > 6 else (0.0, 0.0)
 FRAMES = int(args[7]) if len(args) > 7 else 0
+CROP = [float(v) for v in args[8].split(",")] if len(args) > 8 else None
 
 DEPTH = 0.85     # thickness of the front half (1 = round as a sphere on the centre lines)
 N = 384          # grid steps for each side
@@ -249,6 +251,9 @@ sc.view_settings.exposure = FINISHES[FINISH][3] if FINISH in FINISHES else 0.0
 sc.render.use_persistent_data = True
 sc.render.resolution_x = sc.render.resolution_y = SIZE; sc.render.resolution_percentage = 100
 sc.render.film_transparent = True
+if CROP:
+    sc.render.use_border = sc.render.use_crop_to_border = True
+    sc.render.border_min_x, sc.render.border_min_y, sc.render.border_max_x, sc.render.border_max_y = CROP
 sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "8"
 stem, ext = OUT.rsplit(".", 1)
 for f in range(FRAMES or 1):
