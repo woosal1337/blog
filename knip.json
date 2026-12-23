@@ -19,5 +19,6 @@
 		"components/ui/dialog.tsx"
 	],
 	"ignore": ["public/embed/**", "videos/**"],
-	"ignoreDependencies": ["server-only"]
+	"ignoreDependencies": ["server-only"],
+	"ignoreBinaries": ["ffmpeg", "rclone"]
 }

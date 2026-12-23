@@ -19,7 +19,7 @@ The checks `spec`, `secrets`, `format`, `source-comments`, `lint`, `markdown`, `
 | Markdown | `markdownlint-cli2` 0.24.1 with `.markdownlint-cli2.jsonc`, through `npx` |
 | Source comments | `python3 tools/check-source-comments.py` |
 | Verify skill | `python3 tools/check-verify.py` |
-| Tests | `bun run test`: the four check scripts in `tools/` |
+| Tests | `bun run test`: the three check scripts in `tools/` |
 | Kit hooks and kit linter | The tests of `videos/ep01-the-cure-for-ai-slop/asd-ste100/` |
 | Build | `bun run build` in `.next-verify` |
 | Tools: format, lint, types, unused code, tests | Ruff 0.17.4, mypy 2.4.1, vulture 2.16, and `unittest` on the Python files in `tools/` |
