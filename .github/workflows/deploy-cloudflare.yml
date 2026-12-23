@@ -30,6 +30,7 @@ jobs:
         run: bun run build
         env:
           STATIC_EXPORT: '1'
+          WORKS_MEDIA_URL: https://works-media.chele.bi
 
       - name: Deploy
         if: github.event_name != 'pull_request'
