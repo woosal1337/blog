@@ -4,8 +4,10 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { orbitSvg } from "../../components/blocks/setup-orbit";
 import { chromeContourName } from "../../lib/chrome-contour";
 import { generateContour } from "../../lib/contour";
+import { CARD_FRAMES, contourFrame } from "../../lib/contour-frame";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
@@ -40,18 +42,31 @@ function postTitle(slug: string) {
 	return JSON.parse(match[1]) as string;
 }
 
+/** The drawing of each render: the mark of a post, the frame of a share card, or the setup orbits. */
+function drawing(slug: string) {
+	if (slug === "setup-orbits") return orbitSvg();
+	if (slug.startsWith("frame-")) return contourFrame(slug.slice(6));
+	return generateContour(postTitle(slug), "#f5f5f5");
+}
+
 const args = process.argv.slice(2);
 const force = args.includes("--force");
 const slugs = args.filter((arg) => arg !== "--force");
-const all = fs
+const posts = fs
 	.readdirSync(POSTS)
 	.filter((slug) => fs.existsSync(path.join(POSTS, slug, "page.mdx")));
+const cards = [
+	...Object.keys(CARD_FRAMES).map((slug) => `frame-${slug}`),
+	"setup-orbits",
+];
 fs.mkdirSync(OUT, { recursive: true });
 
-for (const slug of slugs.length ? slugs : all) {
-	const svg = await generateContour(postTitle(slug), "#f5f5f5");
-	const names = VIEWS.map(({ kind }) => chromeContourName(slug, svg, kind));
-	for (const [i, view] of VIEWS.entries()) {
+for (const slug of slugs.length ? slugs : [...posts, ...cards]) {
+	const svg = await drawing(slug);
+	// Only a post has a cover, so only a post needs the whole mark.
+	const views = cards.includes(slug) ? VIEWS.slice(1) : VIEWS;
+	const names = views.map(({ kind }) => chromeContourName(slug, svg, kind));
+	for (const [i, view] of views.entries()) {
 		const target = path.join(OUT, names[i]);
 		if (fs.existsSync(target) && !force) {
 			console.log(`${names[i]}: up to date`);
