@@ -16,23 +16,21 @@ import {
 	WorkHeader,
 } from "@/components/blocks/work-blocks";
 import { AnimatedContourLogo } from "@/components/ds/animated-contour-logo";
-import { createPageMetadata } from "@/lib/seo";
+import { createWorkMetadata } from "@/lib/seo";
 
 export const meta = {
 	title: "Contour, the brand guide",
 	date: "2026-12-23",
 	kind: "brand",
 	summary: "My name, drawn as eight lines of a map.",
+	seoDescription:
+		"My name, drawn as eight lines of a map. How the mark is built and how to use it.",
 	tags: ["logo", "3d", "blender"],
 	cover: "contour-mark/detail",
 	coverAlt: "Close view of the chrome mark: bright bands fold around the center",
 };
 
-export const metadata = createPageMetadata({
-	title: meta.title,
-	description: `${meta.summary} How the mark is built and how to use it.`,
-	path: "/lab/contour-mark",
-});
+export const metadata = createWorkMetadata(meta, "contour-mark");
 
 <WorkHeader meta={meta} />
 

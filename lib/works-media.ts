@@ -58,3 +58,16 @@ export function workFile(key: string): { href: string; bytes: number } {
 		bytes,
 	};
 }
+
+/** The largest web copy of an image, as bytes. The build uses it for the share cards. */
+export async function fetchWorkMedia(key: string): Promise<Buffer> {
+	const { src } = workMedia(key);
+	const url = process.env.WORKS_MEDIA_URL
+		? src
+		: src.replace(BASE, "http://127.0.0.1:3061");
+	const response = await fetch(url);
+	if (!response.ok) {
+		throw new Error(`The build cannot read ${url}: ${response.status}`);
+	}
+	return Buffer.from(await response.arrayBuffer());
+}

@@ -17,6 +17,7 @@ export type WorkFrontmatter = {
 	date: string;
 	kind: keyof typeof WORK_KINDS;
 	summary: string;
+	seoDescription?: string;
 	/** A key of data/works-media.json, for example "contour-mark/chrome". */
 	cover: string;
 	coverAlt: string;

@@ -2,7 +2,7 @@ import { BackButton } from "@/components/ds/back-button";
 import { Reveal } from "@/components/ds/reveal";
 import { Section, Shell } from "@/components/ds/shell";
 import { StoryCard } from "@/components/ds/story-card";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, labPreviewUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { WORK_KINDS, getAllWorks } from "@/lib/works";
 import { workMedia } from "@/lib/works-media";
@@ -12,6 +12,10 @@ export const metadata = createPageMetadata({
 	description:
 		"Art, images, videos, designs, brand guides and research by ege (e/acc), with notes on how each piece was made.",
 	path: "/lab",
+	image: {
+		url: labPreviewUrl("lab"),
+		alt: "The newest works of the lab side by side",
+	},
 });
 
 function cardDate(date: string): string {

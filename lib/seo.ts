@@ -1,5 +1,6 @@
 import type { BlogPostFrontmatter } from "@/lib/blog";
 import type { VideoEpisodeFrontmatter } from "@/lib/video-utils";
+import type { WorkFrontmatter } from "@/lib/works";
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.chele.bi";
@@ -28,6 +29,10 @@ export function postPreviewUrl(slug: string) {
 	return absoluteUrl(`/blog-og/${slug}?v=2`);
 }
 
+export function labPreviewUrl(slug: string) {
+	return absoluteUrl(`/lab-og/${slug}?v=1`);
+}
+
 export function videoPreviewUrl(thumbnail: string) {
 	const url = new URL(thumbnail, SITE_URL);
 	url.searchParams.set("v", "2");
@@ -41,6 +46,8 @@ type PageMetadataOptions = {
 	socialDescription?: string;
 	path: string;
 	absoluteTitle?: boolean;
+	/** A share card of 1200 by 628. Without it, the page uses the general card. */
+	image?: { url: string; alt: string };
 };
 
 export function createPageMetadata({
@@ -50,9 +57,10 @@ export function createPageMetadata({
 	socialDescription = description,
 	path,
 	absoluteTitle = false,
+	image: card,
 }: PageMetadataOptions): Metadata {
 	const canonical = absoluteUrl(path);
-	const image = absoluteUrl(SITE_IMAGE);
+	const image = card?.url ?? absoluteUrl(SITE_IMAGE);
 
 	return {
 		title: absoluteTitle ? { absolute: title } : title,
@@ -70,8 +78,8 @@ export function createPageMetadata({
 				{
 					url: image,
 					width: 1200,
-					height: 630,
-					alt: SITE_SOCIAL_TITLE,
+					height: card ? 628 : 630,
+					alt: card?.alt ?? SITE_SOCIAL_TITLE,
 				},
 			],
 		},
@@ -84,6 +92,18 @@ export function createPageMetadata({
 			images: [image],
 		},
 	};
+}
+
+export function createWorkMetadata(
+	meta: WorkFrontmatter,
+	slug: string,
+): Metadata {
+	return createPageMetadata({
+		title: meta.title,
+		description: meta.seoDescription ?? meta.summary,
+		path: `/lab/${slug}`,
+		image: { url: labPreviewUrl(slug), alt: meta.coverAlt },
+	});
 }
 
 export function createEpisodeMetadata(
