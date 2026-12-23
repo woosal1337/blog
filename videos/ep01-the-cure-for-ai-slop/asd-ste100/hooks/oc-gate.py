@@ -16,8 +16,7 @@ reply — real feedback, one turn later, not a same-turn correction.
 Usage: python3 oc-gate.py --session <id>   (reply text on stdin)
 Output: JSON on stdout, {"status": "pass"|"warn"|"over_ceiling"}
 
-Canonical copy: ~/.config/opencode/asd-ste100/hooks/oc-gate.py. Not part of
-the upstream chele-bi kit — written for the opencode port, 2026-09-11.
+Canonical copy: the ep01 kit, asd-ste100/hooks/oc-gate.py
 """
 import argparse
 import hashlib

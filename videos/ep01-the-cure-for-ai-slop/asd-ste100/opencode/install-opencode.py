@@ -138,6 +138,21 @@ def hooks_entry():
     }
 
 
+OWN_SCRIPTS = (MARKER, "ste-pregate", "ste-refresh", "oc-pretooluse-wrap")
+
+
+def other_groups(groups):
+    """The hook groups with every hook of this kit taken out. A group can
+    hold hooks of the reader next to ours, so the filter works per hook."""
+    kept = []
+    for group in groups:
+        hooks = [h for h in group.get("hooks", [])
+                 if not any(name in h.get("command", "") for name in OWN_SCRIPTS)]
+        if hooks:
+            kept.append({**group, "hooks": hooks})
+    return kept
+
+
 def main():
     parser = argparse.ArgumentParser(description="Install the asd-ste100 skill on opencode.")
     parser.add_argument("--dry-run", action="store_true")
@@ -153,14 +168,9 @@ def main():
         drop_link(SKILL_LINK, actions, dry)
         drop_link(KIT_LINK, actions, dry)
         for event in ("PreToolUse", "PostToolUse"):
-            groups = hooks_config.get("hooks", {}).get(event, [])
-            kept = [g for g in groups
-                    if not any(MARKER in h.get("command", "") or "ste-pregate" in h.get("command", "")
-                               or "ste-refresh" in h.get("command", "")
-                               or "oc-pretooluse-wrap" in h.get("command", "")
-                               for h in g.get("hooks", []))]
+            kept = other_groups(hooks_config.get("hooks", {}).get(event, []))
             if kept:
-                hooks_config.setdefault("hooks", {})[event] = kept
+                hooks_config["hooks"][event] = kept
             else:
                 hooks_config.get("hooks", {}).pop(event, None)
         plugins = oc_config.get("plugin", [])
@@ -173,7 +183,9 @@ def main():
         ensure_link(KIT_LINK, SRC, actions, dry)
         ensure_link(SKILL_LINK, SRC, actions, dry)
 
-        hooks_config.setdefault("hooks", {}).update(hooks_entry())
+        hooks = hooks_config.setdefault("hooks", {})
+        for event, groups in hooks_entry().items():
+            hooks[event] = other_groups(hooks.get(event, [])) + groups
         actions.append("set      PreToolUse + PostToolUse in hooks.json")
 
         plugins = oc_config.setdefault("plugin", [])
