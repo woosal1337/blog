@@ -7,6 +7,8 @@ Without MARK.svg the object is an "inflated square": z = DEPTH * sqrt((1 - x^2) 
 With MARK.svg (a mark of nested closed lines, each line one path with the same point order) the object is that mark:
 a round chrome band between each two lines, and a pillow in the inner line. Each band sits one step higher than the band around it.
 Each line of the mark shows as a dark groove.
+If MARK.svg has ellipses, the object is the setup drawing: chrome rings with a ball on each ring.
+If the SVG has the attribute data-window, the inner line stays open: a picture goes there.
 The camera is then orthographic and the 256-unit box of the SVG fills the frame, so the render sits exactly on the flat mark.
 FINISH is a name from FINISHES, or "wire" for the mesh as lines. YAW,PITCH turns the object, in degrees.
 CROP is X0,Y0,X1,Y1 as parts of the frame from its lower left corner. Blender then renders only this part.
@@ -39,6 +41,8 @@ MARK_BAND = 3.2           # height of a band, in SVG units (the lines are about 
 MARK_PILLOW = 7.0         # height of the pillow in the inner line
 if FINISH == "wire":      # a mesh that is open enough to read as lines
     MARK_J, MARK_M = 120, 5
+ORBIT_WIDTH = 160.0       # the drawing of the setup fills this part of the 256-unit box
+ORBIT_TUBE, ORBIT_BALL = 1.5, 3.4   # radius of a ring in units of the drawing, and size of a ball against its dot
 WIRE = 0.0045             # line width of the wire finish, in scene units
 # base color (linear), metallic, roughness, exposure of the picture in stops
 FINISHES = {
@@ -106,6 +110,8 @@ def finish(ob):
 
 
 def chrome_material():
+    if "chrome" in bpy.data.materials:
+        return bpy.data.materials["chrome"]
     m = bpy.data.materials.new("chrome"); m.use_nodes = True
     bsdf = m.node_tree.nodes["Principled BSDF"]
     bsdf.inputs["Base Color"].default_value = (BASE, BASE, BASE, 1)
@@ -140,7 +146,7 @@ def parse_rings(svg):
 
 def smooth_ring(p, n):
     """Resample a closed line to n points. Only the low harmonics stay, so the 2-decimal steps of the SVG do not shake the reflections."""
-    f = np.fft.rfft(p, axis=0); f[MARK_HARMONICS + 1:] = 0
+    f = np.fft.rfft(p, axis=0); f[(MARK_HARMONICS if n > len(p) else n // 4) + 1:] = 0
     q = np.fft.irfft(f, n=n, axis=0) * (n / len(p))
     back = np.fft.irfft(f, n=len(p), axis=0)
     assert np.abs(back - p).max() < 0.05, "the smooth line must stay on the points of the mark"
@@ -171,6 +177,8 @@ def build_mark(svg):
         lift = MARK_STEP * (len(R) - 2 - i)                          # each band sits one step higher than the band around it
         strip((1 - w) * R[i] + w * R[i + 1], np.repeat((lift + MARK_BAND * np.cos(a))[:, None], MARK_J, 1))
     assert lift == 0, "the outline of the mark must sit on the ground plane"
+    if "data-window" in open(svg).read():                            # the inner line is a window for a picture: no pillow
+        return mark_object(verts, faces)
     lift = MARK_STEP * (len(R) - 1)
     a = np.linspace(0, np.pi / 2, MARK_M + 1)[1 if FINISH != "wire" else MARK_M // 2:]   # the pillow in the inner line. The wire stays open in the centre: its lines meet there.
     s = np.sin(a)[:, None]
@@ -179,12 +187,53 @@ def build_mark(svg):
     idx = strip(c + (s * g)[..., None] * (R[0] - c), np.repeat((lift + MARK_PILLOW * np.cos(a))[:, None], MARK_J, 1))
     verts.append(np.array([[(c[0] - 128) * k, -(lift + MARK_PILLOW) * k, (128 - c[1]) * k]]))
     fan = [(count, int(q), int(r)) for q, r in zip(idx[0], np.roll(idx[0], -1))] if FINISH != "wire" else []
+    return mark_object(verts, faces, fan)
+
+
+def mark_object(verts, faces, fan=()):
     me = bpy.data.meshes.new("mark")
-    me.from_pydata(np.concatenate(verts).tolist(), [], np.concatenate(faces).tolist() + fan)
+    me.from_pydata(np.concatenate(verts).tolist(), [], np.concatenate(faces).tolist() + list(fan))
     for poly in me.polygons:
         poly.use_smooth = True
     ob = bpy.data.objects.new("mark", me); bpy.context.collection.objects.link(ob)
     finish(ob)
+    return ob
+
+
+def build_orbits(svg):
+    """The setup drawing in 3D. Each ellipse is a round ring that leans to the camera, and each full circle is a ball on its ring."""
+    text = open(svg).read()
+    num = lambda tag, name: float(re.search(rf' {name}="(-?[\d.]+)', tag).group(1))
+    left, top, width, height = (float(v) for v in re.search(r'viewBox="([^"]+)"', text).group(1).split())
+    k = ORBIT_WIDTH / width * HALF_FRAME / 128.0                     # units of the drawing to scene units
+    rings = [(num(t, "rx"), num(t, "ry"), math.radians(float(re.search(r"rotate\((-?[\d.]+)", t).group(1))))
+             for t in re.findall(r"<ellipse[^>]+>", text)]
+    balls = [(num(t, "cx"), num(t, "cy"), num(t, "r")) for t in re.findall(r"<circle[^>]+>", text.split('<g fill="#f5f5f5">')[1])]
+    sun = balls[-1]
+    cx, cy = sun[0], sun[1]
+    dx, dy = cx - left - width / 2, cy - top - height / 2             # the sun can sit off the middle of the drawing
+    ob = None
+
+    def place(x, y, z, tilt):                                        # drawing units with z to the camera, to scene units
+        c, s = math.cos(tilt), math.sin(tilt)
+        return np.stack([(x * c - y * s + dx) * k, -z * k, -(x * s + y * c + dy) * k], -1)
+
+    for rx, ry, tilt in rings:
+        t = np.linspace(0, 2 * np.pi, 720, endpoint=False)[:, None]; p = np.linspace(0, 2 * np.pi, 32, endpoint=False)[None]
+        lean = ry / rx; deep = math.sqrt(1 - lean * lean)
+        r = rx + ORBIT_TUBE * np.cos(p); h = ORBIT_TUBE * np.sin(p)
+        flat = r * np.sin(t)
+        v = place(r * np.cos(t), flat * lean - h * deep, flat * deep + h * lean, tilt).reshape(-1, 3)
+        idx = np.arange(720 * 32).reshape(720, 32); a, b = np.roll(idx, -1, 0), np.roll(idx, -1, 1)
+        ob = mark_object([v], [np.stack([idx, a, np.roll(a, -1, 1), b], -1).reshape(-1, 4)])
+    for i, (x, y, r) in enumerate(balls):
+        x, y = x - cx, y - cy; z = 0.0
+        if i < len(rings):                                           # a planet. The last ball is the sun.
+            rx, ry, tilt = rings[i]
+            z = math.sqrt(rx * rx - ry * ry) * (y * math.cos(tilt) - x * math.sin(tilt)) / ry
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=128, ring_count=64, radius=r * ORBIT_BALL * k, location=((x + dx) * k, -z * k, -(y + dy) * k))
+        ob = bpy.context.object
+        bpy.ops.object.shade_smooth(); finish(ob)
     return ob
 
 
@@ -217,7 +266,7 @@ sc = bpy.context.scene
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
 aim = bpy.data.objects.new("aim", None); bpy.context.collection.objects.link(aim)
-ob = build_mark(MARK) if MARK else build_square()
+ob = build_square() if not MARK else build_orbits(MARK) if "<ellipse" in open(MARK).read() else build_mark(MARK)
 ob.rotation_euler = (math.radians(PITCH), 0, math.radians(YAW))
 if not ENV:
     for i, L in enumerate(LIGHTS):

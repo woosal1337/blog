@@ -67,7 +67,7 @@ export function orbitSvg() {
 		(p, k) =>
 			`<circle cx="${p.x}" cy="${p.y}" r="${p.size}" opacity="${1 - k * 0.09}"/>`,
 	);
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${CX - 180} ${CY - 94} 360 188" width="1200" height="627"><g fill="none" stroke="#c8c8c8" stroke-width="0.7">${rings.join("")}<circle cx="${CX}" cy="${CY}" r="8.6"/></g><g fill="#f5f5f5">${planets.join("")}<circle cx="${CX}" cy="${CY}" r="4.6"/></g></svg>`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${CX - 175} ${CY - 103} 350 183.2" width="1200" height="628"><g fill="none" stroke="#c8c8c8" stroke-width="0.7">${rings.join("")}<circle cx="${CX}" cy="${CY}" r="8.6"/></g><g fill="#f5f5f5">${planets.join("")}<circle cx="${CX}" cy="${CY}" r="4.6"/></g></svg>`;
 }
 
 export function OrbitField() {
