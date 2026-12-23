@@ -5,6 +5,8 @@
   Content-Type: image/png
 /blog-cover/*
   Content-Type: image/png
+/lab-og/*
+  Content-Type: image/jpeg
 /blog-icon/*
   Content-Type: image/svg+xml; charset=utf-8
 

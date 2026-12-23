@@ -4,7 +4,7 @@ import {
 	Plates,
 	WorkHeader,
 } from "@/components/blocks/work-blocks";
-import { createPageMetadata } from "@/lib/seo";
+import { createWorkMetadata } from "@/lib/seo";
 
 export const meta = {
 	title: "Chrome spheres",
@@ -16,11 +16,7 @@ export const meta = {
 	coverAlt: "A small chrome sphere over a large one on black",
 };
 
-export const metadata = createPageMetadata({
-	title: meta.title,
-	description: meta.summary,
-	path: "/lab/chrome-spheres",
-});
+export const metadata = createWorkMetadata(meta, "chrome-spheres");
 
 <WorkHeader meta={meta} />
 
