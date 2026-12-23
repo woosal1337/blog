@@ -7,7 +7,7 @@ import { Section, Shell } from "@/components/ds/shell";
 import { Tag } from "@/components/ds/tag";
 import { ProfilePageJsonLd } from "@/components/seo/json-ld";
 import { formatTag } from "@/lib/blog-utils";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, pageCard } from "@/lib/seo";
 import {
 	awards,
 	cn,
@@ -23,6 +23,7 @@ export const metadata = createPageMetadata({
 	socialDescription:
 		"AI engineer building generative-art systems, agent infrastructure, and open-source developer tools.",
 	path: "/about",
+	image: pageCard("about", "Two chrome spheres on black"),
 	absoluteTitle: true,
 });
 

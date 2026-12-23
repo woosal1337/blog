@@ -58,9 +58,17 @@ Import these from `@/components/blocks/work-blocks`. Each one is optional.
 
 A brand guide uses this order: construction, space and size, one color, 3D form, finishes, color, type, motion, in use, what to avoid, files, how it was made. The wireframe, the clay and the colors of a 3D mark come from `tools/chrome-contour/render.py`.
 
-## The share card
+## The share cards
 
-Each work gets its own share card from its cover, title and date. The lab page gets a card with its newest covers. `app/lab-og/[slug]/route.tsx` makes them during the build, so the build must reach the media. When you change the look of the cards, increase the number in `labPreviewUrl` (`lib/seo.ts`). Apps then load the new image.
+Every share card of the site comes from `lib/share-card.tsx`. The build makes the cards, so the build must reach the media.
+
+| Card | Route | Pictures |
+| --- | --- | --- |
+| A work | `app/lab-og` | Its cover |
+| A blog post | `app/blog-og` | The close view of its chrome mark |
+| A tab or a person | `app/page-og` | The newest content of the tab, or the portrait |
+
+A video keeps its YouTube thumbnail. When you change the look of the cards, increase the number after `?v=` in `lib/seo.ts`. Apps then load the new image.
 
 ## Where the media comes from
 

@@ -1,7 +1,7 @@
 import { BackButton } from "@/components/ds/back-button";
 import { Section, Shell } from "@/components/ds/shell";
 import { fame, getFamePerson } from "@/data/fame";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, pageCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -21,6 +21,7 @@ export async function generateMetadata({
 		title: person.name,
 		description: `${person.name}, ${person.role}. ${person.paragraphs[0]}`,
 		path: `/wall/${person.slug}`,
+		image: pageCard(person.slug, person.portraitAlt),
 	});
 }
 

@@ -47,4 +47,4 @@ Motion uses one easing curve `cubic-bezier(0.16, 1, 0.3, 1)`, scroll reveals pla
 
 ## SEO
 
-`app/robots.ts` and `app/sitemap.ts` generate SEO files. OpenGraph and Twitter metadata configured in root layout.
+`app/robots.ts` and `app/sitemap.ts` generate SEO files. OpenGraph and Twitter metadata configured in root layout. The share cards come from `lib/share-card.tsx` (routes `app/page-og`, `app/blog-og`, `app/lab-og`).

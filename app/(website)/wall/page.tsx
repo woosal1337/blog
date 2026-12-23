@@ -2,13 +2,14 @@ import { BooksShelf } from "@/components/blocks/books-shelf";
 import { BackButton } from "@/components/ds/back-button";
 import { Reveal } from "@/components/ds/reveal";
 import { Section, Shell } from "@/components/ds/shell";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, pageCard } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
 	title: "Shelf",
 	description: "Books on ege (e/acc)'s shelf.",
 	socialDescription: "Books on my shelf.",
 	path: "/wall",
+	image: pageCard("shelf", "Books from the shelf"),
 });
 
 export default function WallPage() {

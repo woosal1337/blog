@@ -3,7 +3,7 @@ import { EpisodeCard } from "@/components/ds/episode-card";
 import { Reveal } from "@/components/ds/reveal";
 import { Section, Shell } from "@/components/ds/shell";
 import { VideoIndexJsonLd } from "@/components/seo/json-ld";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, pageCard } from "@/lib/seo";
 import { getAllEpisodes } from "@/lib/videos";
 
 export const metadata = createPageMetadata({
@@ -13,6 +13,7 @@ export const metadata = createPageMetadata({
 	socialDescription:
 		"Claim tests and deep dives on AI engineering and agents, each published with the skill, linter, or data behind it.",
 	path: "/videos",
+	image: pageCard("videos", "The newest videos"),
 });
 
 function cardDate(date: string): string {

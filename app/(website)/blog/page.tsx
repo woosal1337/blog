@@ -6,7 +6,7 @@ import { Section, Shell } from "@/components/ds/shell";
 import { StoryCard } from "@/components/ds/story-card";
 import { BlogIndexJsonLd } from "@/components/seo/json-ld";
 import { type BlogPostMeta, formatTag, getAllPosts } from "@/lib/blog";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, pageCard } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
 	title: "AI Engineering, Agents & Local-First Tools",
@@ -15,6 +15,7 @@ export const metadata = createPageMetadata({
 	socialDescription:
 		"Essays on AI agents, context engineering, local-first software, developer tools, and applied research.",
 	path: "/blog",
+	image: pageCard("blog", "The chrome marks of the newest posts"),
 });
 
 function cardDate(date: string): string {

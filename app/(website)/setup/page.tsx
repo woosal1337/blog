@@ -6,7 +6,7 @@ import { OrbitField } from "@/components/blocks/setup-orbit";
 import { BackButton } from "@/components/ds/back-button";
 import { Reveal } from "@/components/ds/reveal";
 import { Section, Shell } from "@/components/ds/shell";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, pageCard } from "@/lib/seo";
 import { Computer } from "lucide-react";
 import Image from "next/image";
 
@@ -17,6 +17,7 @@ export const metadata = createPageMetadata({
 	socialDescription:
 		"The setup: the agents, skills, and knowledge tools I use every day, and the infrastructure underneath.",
 	path: "/setup",
+	image: pageCard("setup", "Orbits around a small sun"),
 });
 
 type SetupItem = {

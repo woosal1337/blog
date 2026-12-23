@@ -7,7 +7,7 @@ export const SITE_URL = "https://www.chele.bi";
 export const SITE_NAME = "ege (e/acc)";
 export const SITE_SOCIAL_TITLE = "ege (e/acc) - ai, research, art";
 export const SITE_HANDLE = "@woosal1337";
-export const SITE_IMAGE = "/og-card.jpg?v=5";
+export const SITE_IMAGE = "/page-og/home?v=1";
 export const SITE_DESCRIPTION =
 	"ege (e/acc) is an AI engineer at Refik Anadol Studio, building thoughtful tools where code meets large-scale generative art — with writing on agent-native development, open source, and applied AI.";
 
@@ -26,7 +26,12 @@ export function absoluteUrl(pathname: string): string {
 }
 
 export function postPreviewUrl(slug: string) {
-	return absoluteUrl(`/blog-og/${slug}?v=2`);
+	return absoluteUrl(`/blog-og/${slug}?v=3`);
+}
+
+/** The share card of a tab or of a person on the shelf. See app/page-og. */
+export function pageCard(slug: string, alt: string) {
+	return { url: absoluteUrl(`/page-og/${slug}?v=1`), alt };
 }
 
 export function labPreviewUrl(slug: string) {
@@ -46,7 +51,7 @@ type PageMetadataOptions = {
 	socialDescription?: string;
 	path: string;
 	absoluteTitle?: boolean;
-	/** A share card of 1200 by 628. Without it, the page uses the general card. */
+	/** A share card of 1200 by 628. Without it, the page uses the card of the home page. */
 	image?: { url: string; alt: string };
 };
 
@@ -78,7 +83,7 @@ export function createPageMetadata({
 				{
 					url: image,
 					width: 1200,
-					height: card ? 628 : 630,
+					height: 628,
 					alt: card?.alt ?? SITE_SOCIAL_TITLE,
 				},
 			],
