@@ -44,6 +44,35 @@ These notes give the reasons that the code cannot show. The files are grouped by
 - The name of a chrome PNG holds a hash of the contour lines. So a post with a changed title cannot keep an old render.
 - The playground uses the same light map as the Blender renders.
 
+## Share cards
+
+`lib/share-card.tsx`, `lib/contour-frame.ts`, and `lib/chrome-contour.ts`:
+
+- A card is 1200 by 628 px. It has the address, the title and one line at the lower left, and pictures at the right.
+- The card renderer reads PNG only. The answer is a JPEG, because a photo as PNG is above the 600 KB that WhatsApp accepts for a preview.
+- The fade behind the title is in the alpha of the picture. So an empty area keeps the exact ground color.
+- `ART_LEFT` moves the art to the right, so its middle is clear of the title. A title above 26 characters gets more ground behind it. A card with a frame keeps the normal layout, because the window of the frame has a fixed place.
+- `position` in `CardTile` is a CSS `object-position` with two values. `zoom` of 1 shows as much of the picture as the tile allows. A logo is trimmed first, because the empty edge of a logo file makes the logo small.
+- One picture fills its window. More pictures stand in it with space around them. The pictures in a frame are grey, like the chrome.
+- `CARD_FRAMES` lists each card with a frame. The name is the slug of the card and the seed of its waves. A window is in px of the card, and `SCALE` is the number of px for each SVG unit.
+- In `contourFrame`, the first line is the window, and the waves grow with each line. `NARROW` is the narrowest part of a band, in SVG units. `BLUR` softens each corner. Without it, the reflections fold where an edge meets its round corner.
+- `cardCrop` in `data/fame.ts` is a closer crop for a person whose face is small in the photo.
+- The tiles of a tab show its newest content, so a new post, work or project changes the card.
+- When the look of the cards changes, increase the number after `?v=` in `lib/seo.ts`.
+
+## Lab
+
+`lib/works.ts`, `lib/works-media.ts`, `components/blocks/work-blocks.tsx`, and `tools/works/`:
+
+- `tools/works/README.md` has the steps for a new work.
+- A key such as `contour-mark/chrome` names a file in `data/works-media.json`. For a video, `src` is the poster.
+- Without `WORKS_MEDIA_URL`, `next.config.mjs` sends `/works-media` to the local R2 server. A static export needs the variable.
+- The build tries each download four times, so one network timeout does not stop a deploy.
+- `push.ts` turns a photo by its EXIF data first, because the web copy has no EXIF. The list changes last, so it never names a file that is not in R2.
+- On `/lab`, an odd count gets a wide first card, so the last row is always full.
+- `components/ds/loop-video.tsx` plays a silent loop only on the screen. With reduced motion, it waits for the reader. Low Power Mode on an iPhone blocks autoplay, and then the play button shows. A fast scroll only aborts the start.
+- In `components/blocks/contour-guide.tsx`, the size samples cut the empty edges of the file. So each label gives the height of the mark.
+
 ## Lowercase text
 
 One rule in `app/globals.css` sets `text-transform: lowercase` on every element. It changes only the painted case. The source text, the metadata, logos, book covers and YouTube frames stay as they are.

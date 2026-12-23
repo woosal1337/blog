@@ -40,7 +40,6 @@ const nextConfig = {
 			})),
 		];
 	},
-	// Without a public address, the works media comes from the local R2 server. See tools/works/README.md.
 	async rewrites() {
 		if (process.env.WORKS_MEDIA_URL) return [];
 		return [

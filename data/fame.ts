@@ -19,7 +19,6 @@ export type FamePerson = {
 	portrait: string;
 	portraitAlt: string;
 	portraitPosition: string;
-	/** A closer crop for the share card, when the face is small in the photo. */
 	cardCrop?: { zoom: number; position: string };
 	credit: FameCredit;
 	links: FameLink[];

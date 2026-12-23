@@ -15,7 +15,6 @@ const POSTS = path.join(ROOT, "app/(website)/blog/(post)");
 const OUT = path.join(ROOT, "public/chrome-contour");
 const BLENDER =
 	process.env.BLENDER ?? "/Applications/Blender 5.2.app/Contents/MacOS/Blender";
-// The whole mark for the cover, and a close view of 1200 by 628 px for the share card.
 const VIEWS = [
 	{ kind: "png", args: ["480", "128"], after: [] },
 	{
@@ -42,7 +41,6 @@ function postTitle(slug: string) {
 	return JSON.parse(match[1]) as string;
 }
 
-/** The drawing of each render: the mark of a post, the frame of a share card, or the setup orbits. */
 function drawing(slug: string) {
 	if (slug === "setup-orbits") return orbitSvg();
 	if (slug.startsWith("frame-")) return contourFrame(slug.slice(6));
@@ -63,7 +61,6 @@ fs.mkdirSync(OUT, { recursive: true });
 
 for (const slug of slugs.length ? slugs : [...posts, ...cards]) {
 	const svg = await drawing(slug);
-	// Only a post has a cover, so only a post needs the whole mark.
 	const views = cards.includes(slug) ? VIEWS.slice(1) : VIEWS;
 	const names = views.map(({ kind }) => chromeContourName(slug, svg, kind));
 	for (const [i, view] of views.entries()) {

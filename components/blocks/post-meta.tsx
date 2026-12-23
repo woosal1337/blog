@@ -12,14 +12,12 @@ interface PostMetaProps {
 		date: string;
 		updated?: string;
 		summary: string;
-		/** Shows in place of the reading time, for example "Brand guide". */
 		kind?: string;
 		tags?: string[];
 		readingMinutes?: number;
 		cover?: string;
 		coverAlt?: string;
 	};
-	/** A cover that is not an image file of the site. */
 	children?: React.ReactNode;
 }
 

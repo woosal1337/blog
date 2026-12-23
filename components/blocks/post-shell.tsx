@@ -8,7 +8,6 @@ import { PostTopBar } from "@/components/blocks/post-top-bar";
 import { ReadingProgress } from "@/components/blocks/reading-progress";
 
 type PostShellProps = {
-	/** The path in front of each slug, for the previous and next links. */
 	base: "/blog" | "/lab";
 	back?: { href: string; label: string };
 	items: PostNavItem[];
@@ -16,7 +15,6 @@ type PostShellProps = {
 	children: React.ReactNode;
 };
 
-/** The frame of a blog post and of a work: top bar, contents, stamp, previous and next. */
 export function PostShell({
 	base,
 	back,

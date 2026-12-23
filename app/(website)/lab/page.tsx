@@ -42,7 +42,6 @@ export default async function WorksPage() {
 				</Reveal>
 				<div className="grid gap-4 md:grid-cols-2">
 					{works.map((work, index) => {
-						// An odd count gets a wide first card, so the last row is always full.
 						const wide = index === 0 && works.length % 2 === 1;
 						const cover = workMedia(work.cover);
 						return (

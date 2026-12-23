@@ -22,7 +22,6 @@ const frame = async (slug: string) => ({
 	window: CARD_FRAMES[slug],
 });
 
-// One card for each tab. The tiles show the newest content, so a new post or work changes the card.
 const PAGES: Record<string, () => Promise<Response>> = {
 	home: async () =>
 		shareCard({

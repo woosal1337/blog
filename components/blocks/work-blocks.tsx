@@ -15,7 +15,6 @@ import {
 	isValidElement,
 } from "react";
 
-/** The header of a blog post, with the kind of the work and a cover from R2. */
 export function WorkHeader({ meta }: { meta: WorkFrontmatter }) {
 	return (
 		<PostMeta meta={{ ...meta, cover: undefined, kind: WORK_KINDS[meta.kind] }}>
@@ -25,20 +24,14 @@ export function WorkHeader({ meta }: { meta: WorkFrontmatter }) {
 }
 
 type PlateProps = {
-	/** A key of data/works-media.json. Use children for a live drawing. */
 	media?: string;
 	alt?: string;
 	caption?: ReactNode;
-	/** Any CSS color behind the picture. */
 	ground?: string;
-	/** Width by height, for example "16/9". Without it, the picture sets the height. */
 	ratio?: string;
 	fit?: "cover" | "contain";
-	/** Show the player with sound. Without it, a video is a silent loop. */
 	player?: boolean;
-	/** The first picture of a page loads at once. */
 	priority?: boolean;
-	/** Plates sets this. */
 	cols?: number;
 	children?: ReactNode;
 };
@@ -204,7 +197,6 @@ export function TypeSample({
 	);
 }
 
-/** The mark with its free zone. All numbers use the units of the SVG file. */
 export function ClearSpace({
 	src,
 	size,
@@ -352,7 +344,6 @@ export function Downloads({
 	);
 }
 
-/** How a piece was made: the tools, short steps as a numbered list, and the prompt. */
 export function Approach({
 	tools,
 	prompt,

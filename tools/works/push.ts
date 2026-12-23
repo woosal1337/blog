@@ -1,5 +1,3 @@
-/** Puts the media of one work in R2 and records it in data/works-media.json. See README.md in this folder.
- *    bun tools/works/push.ts <slug> [--file] <file>... */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -36,7 +34,6 @@ fs.mkdirSync(web, { recursive: true });
 fs.mkdirSync(originals, { recursive: true });
 
 async function webCopies(source: string, stem: string) {
-	// autoOrient first: a phone photo keeps its rotation in EXIF, and the web copy has no EXIF.
 	const { data, info } = await sharp(source, { limitInputPixels: false })
 		.rotate()
 		.toColorspace("srgb")
@@ -109,7 +106,6 @@ try {
 		"Cache-Control: public, max-age=31536000, immutable",
 	);
 
-	// The list changes last, so it never names a file that is not in R2.
 	const manifest = {
 		...JSON.parse(fs.readFileSync(MANIFEST, "utf8")),
 		...entries,

@@ -61,12 +61,14 @@ The brand guide in the lab tab uses these extra arguments after the SVG: `FINISH
 
 ## How render.py works
 
-The arguments are `OUT.png [SIZE_PX] [SAMPLES] [ENV.png] [MARK.svg]`. The script was tested with Blender 5.2.
+The arguments are `OUT.png [SIZE_PX] [SAMPLES] [ENV.png] [MARK.svg] [FINISH] [YAW,PITCH] [FRAMES] [CROP]`. `CROP` is `X0,Y0,X1,Y1` as parts of the frame from its lower left corner, and Blender renders only this part. The output is an RGBA PNG with a transparent ground. The script was tested with Blender 5.2.
 
 - **With `ENV.png`**, a lat-long light map, the object reflects the same light as the spheres of the profile picture. The light map lights only the reflections. The camera sees the ground, which is transparent. The map already holds the tones of the picture, so the base color is white.
 - **Without `ENV.png`**, the softboxes in `LIGHTS` give a darker look.
 - **Without `MARK.svg`**, the object is an inflated square: `z = DEPTH * sqrt((1 - x^2) * (1 - y^2))`. Its outline is an exact square, and it fills about 71% of the frame.
 - **With `MARK.svg`**, the object is that mark: a round chrome band between each two lines, and a pillow in the inner line. The mark needs nested closed lines, with one path for each line and the same point order. The script reads only the path commands `m`, `l`, `h`, `v` and `z`. A curve gives wrong points without an error. Each band sits one step higher than the band around it, and each line shows as a dark groove. The camera is orthographic, and the 256-unit box of the SVG fills the frame, so the render sits exactly on the flat mark.
+- **With `data-window` in the SVG**, the inner line stays open, because a picture goes there.
+- **With ellipses in the SVG**, the object is the drawing of the setup: a round ring for each ellipse, and a ball on each ring. The last ball is the sun, which can sit off the middle of the drawing.
 
 | Constant | Meaning |
 | --- | --- |
@@ -78,6 +80,10 @@ The arguments are `OUT.png [SIZE_PX] [SAMPLES] [ENV.png] [MARK.svg]`. The script
 | `MARK_BAND` | Height of a band, in SVG units. The lines are about 9.4 apart. |
 | `MARK_PILLOW` | Height of the pillow in the inner line |
 | `MARK_STEP` | How much higher each band sits than the band around it. The steps have no sides, so light goes below the bands and they stay bright. |
+| `ORBIT_WIDTH` | The part of the 256-unit box that the drawing of the setup fills |
+| `ORBIT_TUBE`, `ORBIT_BALL` | The radius of a ring in units of the drawing, and the size of a ball against its dot |
+| `WIRE` | Line width of the `wire` finish, in scene units. This finish uses fewer mesh steps, so it reads as lines. A holdout hides the lines behind the surface. |
+| `FINISHES` | For each finish: linear base color, metallic, roughness, and exposure in stops |
 | `LIGHTS` | One softbox in each row: azimuth, elevation, width, height, strength, soft edge, and gradient |
 
 In `LIGHTS`, azimuth 0 is the camera, a positive value is to the right, and 180 is behind the object. The width and the height are angles seen from the object. The soft edge goes from 0 to 0.5. The strength falls to 35% against the direction of the gradient. The five rows are, in order: the large box at the upper left, the box on the right, the box above, the dim glow from the floor, and the box behind the object that draws a thin line of light on the outline.

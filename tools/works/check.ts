@@ -1,5 +1,3 @@
-/** Checks that R2 holds each file of data/works-media.json.
- *    bun tools/works/check.ts */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import manifest from "../../data/works-media.json";

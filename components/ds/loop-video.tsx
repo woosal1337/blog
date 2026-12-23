@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** A silent loop. It plays only on the screen. With reduced motion it waits for the reader. */
 export function LoopVideo({
 	src,
 	poster,
@@ -34,7 +33,6 @@ export function LoopVideo({
 				return;
 			}
 			video.play().catch((error: DOMException) => {
-				// Low Power Mode on an iPhone blocks autoplay. A fast scroll only aborts it.
 				if (error.name === "NotAllowedError") setControls(true);
 			});
 		});

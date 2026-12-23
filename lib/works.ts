@@ -18,7 +18,6 @@ export type WorkFrontmatter = {
 	kind: keyof typeof WORK_KINDS;
 	summary: string;
 	seoDescription?: string;
-	/** A key of data/works-media.json, for example "contour-mark/chrome". */
 	cover: string;
 	coverAlt: string;
 	tags?: string[];

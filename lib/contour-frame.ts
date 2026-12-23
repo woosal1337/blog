@@ -1,12 +1,10 @@
 import { fame } from "../data/fame";
 import { CONTOUR_SIZE, contourGeometry } from "./contour";
 
-/** A window for a picture, in pixels of the share card. */
 export type FrameWindow = { width: number; height: number; radius: number };
 
 const PORTRAIT: FrameWindow = { width: 340, height: 440, radius: 28 };
 
-/** Each share card that has a chrome frame. The name is the slug of the card and the seed of its waves. */
 export const CARD_FRAMES: Record<string, FrameWindow> = {
 	shelf: { width: 540, height: 276, radius: 24 },
 	projects: { width: 540, height: 276, radius: 24 },
@@ -15,18 +13,14 @@ export const CARD_FRAMES: Record<string, FrameWindow> = {
 	...Object.fromEntries(fame.map(({ slug }) => [slug, PORTRAIT])),
 };
 
-/** Pixels of the share card for each SVG unit. The close view of a mark has the same scale. */
 const SCALE = 7.5;
 
 const BANDS = 9;
 const STEP = 8.6;
-/** The narrowest part of a band, in SVG units. */
 const NARROW = 3.4;
 const POINTS = 1440;
-/** The width of the blur of each corner, in points. Without it, the reflections fold where an edge meets its round corner. */
 const BLUR = 10;
 
-/** The distance from the center to the edge of a rounded rectangle. */
 function rectRadius(w: number, h: number, r: number, angle: number) {
 	const c = Math.abs(Math.cos(angle));
 	const s = Math.abs(Math.sin(angle));
@@ -51,7 +45,6 @@ function blur(values: number[]) {
 	);
 }
 
-/** Contour lines around a rounded window. The first line is the window. The waves of the seed grow with each line. */
 export async function contourFrame(seed: string) {
 	const window = CARD_FRAMES[seed];
 	const { harmonics } = await contourGeometry(seed);

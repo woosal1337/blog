@@ -6,39 +6,32 @@ import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import type { FrameWindow } from "./contour-frame";
 
-export const CARD_WIDTH = 1200;
-export const CARD_HEIGHT = 628;
+const CARD_WIDTH = 1200;
+const CARD_HEIGHT = 628;
 
 const GROUND = "#0a0a0a";
 const PUBLIC = path.join(process.cwd(), "public");
 const FONTS = path.join(PUBLIC, "fonts");
 
-/** Image bytes, or a path in public/ that starts with "/". */
 type Picture = Buffer | string;
 
 export type CardTile = {
 	picture: Picture;
-	/** A logo sits in the center of its tile. Every other picture fills the tile. */
 	logo?: boolean;
-	/** The part of the picture to keep, as a CSS object-position with two values. */
 	position?: string;
-	/** 1 shows as much of the picture as the tile allows. */
 	zoom?: number;
 };
 
 type ShareCard = {
-	/** The address above the title, for example "chele.bi/lab". */
 	site: string;
 	title: string;
 	detail: string;
 } & (
 	| { art: Picture; window?: undefined; tiles?: undefined }
 	| {
-			/** A chrome frame, with the pictures in its window. */
 			art: Picture;
 			window: FrameWindow;
 			tiles: CardTile[];
-			/** Show a play sign in the lower left corner. */
 			play?: boolean;
 	  }
 	| {
@@ -54,16 +47,12 @@ const load = (picture: Picture) =>
 		density: 300,
 	}).ensureAlpha();
 
-// The card renderer reads PNG only.
 const dataUri = (png: Buffer) =>
 	`data:image/png;base64,${png.toString("base64")}`;
 
-// The art moves this far to the right, so its middle is clear of the title.
 const ART_LEFT = 220;
 
-/** One picture from the right edge, faded behind the title. The fade is in the picture, so an empty area keeps the exact ground color. */
 async function artLayer(picture: Picture, long: boolean) {
-	// A long title needs more ground behind it.
 	const [left, solid, dim, clear] = long
 		? [300, 32, 52, 76]
 		: [ART_LEFT, 20, 38, 64];
@@ -105,7 +94,6 @@ async function tilePicture(
 ) {
 	if (tile.logo) {
 		const size = 112;
-		// Without the trim, the empty edge of a logo file makes the logo small.
 		const logo = await load(tile.picture)
 			.trim()
 			.resize(size * 2, size * 2, { fit: "contain", background: "transparent" })
@@ -137,7 +125,6 @@ async function tilePicture(
 	return { src: dataUri(part), width, height };
 }
 
-/** Up to three pictures side by side, like the cards of a page. With a window, they fill the window of the chrome frame, in grey like the chrome. */
 async function tileLayer(
 	tiles: CardTile[],
 	window?: FrameWindow,
@@ -145,7 +132,6 @@ async function tileLayer(
 ) {
 	const one = tiles.length === 1;
 	const gap = window ? 12 : 16;
-	// One picture fills its window. More pictures stand in it with space around them.
 	const edge = window && !one ? 16 : 0;
 	const total = window?.width ?? (one ? 400 : 700);
 	const full = window?.height ?? CARD_HEIGHT - 128;
@@ -221,10 +207,8 @@ async function tileLayer(
 	);
 }
 
-/** The share card of the site: the address, the title and one line at the lower left, and pictures at the right. */
 export async function shareCard(card: ShareCard) {
 	const { site, title, detail } = card;
-	// The window of a frame has a fixed place, so its card keeps the normal layout.
 	const long = !card.window && title.length > 26;
 	const size = long
 		? title.length > 48
@@ -311,7 +295,6 @@ export async function shareCard(card: ShareCard) {
 		},
 	);
 
-	// As PNG, a photo is above the 600 KB that WhatsApp accepts for a preview.
 	const jpeg = await sharp(Buffer.from(await image.arrayBuffer()))
 		.jpeg({ quality: 88 })
 		.toBuffer();

@@ -106,7 +106,6 @@ function Tile({ name, href, iconHref, image, bleed, code, pc }: SetupItem) {
 				</div>
 			) : favicon && bleed ? (
 				<div className="relative size-10 overflow-hidden rounded-[10px]">
-					{/* eslint-disable-next-line @next/next/no-img-element */}
 					<img
 						src={favicon}
 						alt=""
@@ -119,7 +118,6 @@ function Tile({ name, href, iconHref, image, bleed, code, pc }: SetupItem) {
 				</div>
 			) : favicon ? (
 				<div className="relative grid size-10 place-items-center rounded-[10px] bg-white">
-					{/* eslint-disable-next-line @next/next/no-img-element */}
 					<img
 						src={favicon}
 						alt=""

@@ -17,7 +17,6 @@ export type WorkMedia = {
 	video?: string;
 };
 
-// next.config.mjs sends /works-media to the local R2 server. A static export needs WORKS_MEDIA_URL.
 const BASE = process.env.WORKS_MEDIA_URL ?? "/works-media";
 
 function find(key: string): ManifestEntry {
@@ -30,7 +29,6 @@ function find(key: string): ManifestEntry {
 	return entry;
 }
 
-/** The web copies of an image or a video. For a video, `src` is the poster. */
 export function workMedia(key: string): WorkMedia {
 	const { hash, width, height, widths, video } = find(key);
 	if (!width || !height || !widths) {
@@ -46,7 +44,6 @@ export function workMedia(key: string): WorkMedia {
 	};
 }
 
-/** A file that visitors download without a change, for example an SVG. */
 export function workFile(key: string): { href: string; bytes: number } {
 	const { hash, bytes } = find(key);
 	if (bytes === undefined) {
@@ -73,7 +70,6 @@ async function download(url: string, tries = 4): Promise<Buffer> {
 	}
 }
 
-/** The largest web copy of an image, as bytes. The build uses it for the share cards. */
 export async function fetchWorkMedia(key: string): Promise<Buffer> {
 	const { src } = workMedia(key);
 	return download(

@@ -12,7 +12,6 @@ export type StoryCardProps = {
 
 	label?: string;
 	cover?: string | null;
-	/** A cover that is not an image file of the site. */
 	media?: React.ReactNode;
 
 	publishedAt?: string;

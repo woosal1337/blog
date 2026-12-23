@@ -57,7 +57,6 @@ function planetStyle(p: { dx: number; dy: number; delay: number }) {
 	} as React.CSSProperties;
 }
 
-/** The orbits as a still drawing, for the share card. */
 export function orbitSvg() {
 	const rings = ORBITS.map(
 		(o, k) =>

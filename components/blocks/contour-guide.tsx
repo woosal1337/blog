@@ -8,7 +8,6 @@ type Point = { x: number; y: number };
 const path = (points: Point[]) =>
 	`M${points.map((p) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join("L")}Z`;
 
-/** The eight lines on their base circles, with the numbers that make them. */
 export async function ContourBlueprint() {
 	const { rings, offset } = await contourGeometry(SEED);
 	const bases = rings.map((_, c) => ({
@@ -80,7 +79,6 @@ export async function ContourBlueprint() {
 	);
 }
 
-/** The four waves that bend each circle, one at a time. */
 export async function ContourWaves() {
 	const { harmonics } = await contourGeometry(SEED);
 	return (
@@ -117,7 +115,6 @@ export async function ContourWaves() {
 	);
 }
 
-/** The same lines as height steps of one hill. */
 export async function ContourLayers() {
 	const { rings } = await contourGeometry(SEED);
 	const lift = 17;
@@ -177,14 +174,12 @@ export async function ContourLayers() {
 	);
 }
 
-/** Real pixel sizes. The small version keeps one line width, like the post icons. */
 export async function ContourSizes() {
 	const mark = await generateContour(SEED);
 	const small = await generateContour(SEED, "#f5f5f5", {
 		nonScalingStroke: true,
 		strokeWidth: 0.5,
 	});
-	// The box of the file has empty edges. Cut them, so the label gives the height of the mark.
 	const cut = (svg: string) =>
 		svg.replace(/viewBox="[^"]+"/, 'viewBox="40 22.5 198 198"');
 	return (

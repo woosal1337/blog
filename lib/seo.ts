@@ -29,12 +29,11 @@ export function postPreviewUrl(slug: string) {
 	return absoluteUrl(`/blog-og/${slug}?v=3`);
 }
 
-/** The share card of a tab or of a person on the shelf. See app/page-og. */
 export function pageCard(slug: string, alt: string) {
 	return { url: absoluteUrl(`/page-og/${slug}?v=1`), alt };
 }
 
-export function labPreviewUrl(slug: string) {
+function labPreviewUrl(slug: string) {
 	return absoluteUrl(`/lab-og/${slug}?v=1`);
 }
 
@@ -51,7 +50,6 @@ type PageMetadataOptions = {
 	socialDescription?: string;
 	path: string;
 	absoluteTitle?: boolean;
-	/** A share card of 1200 by 628. Without it, the page uses the card of the home page. */
 	image?: { url: string; alt: string };
 };
 
