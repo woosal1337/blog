@@ -2,7 +2,9 @@
 /og
   Content-Type: image/png
 /blog-og/*
-  Content-Type: image/png
+  Content-Type: image/jpeg
+/page-og/*
+  Content-Type: image/jpeg
 /blog-cover/*
   Content-Type: image/png
 /lab-og/*

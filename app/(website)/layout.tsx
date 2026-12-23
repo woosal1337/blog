@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 			{
 				url: SITE_IMAGE,
 				width: 1200,
-				height: 630,
+				height: 628,
 				alt: SITE_SOCIAL_TITLE,
 			},
 		],

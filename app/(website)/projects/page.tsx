@@ -3,7 +3,7 @@ import { FeatureCard } from "@/components/ds/feature-card";
 import { Reveal } from "@/components/ds/reveal";
 import { Section, Shell } from "@/components/ds/shell";
 import { NewLabel, SoonLabel } from "@/components/ds/tag";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, pageCard } from "@/lib/seo";
 import { allProjects } from "@/lib/utils";
 
 export const metadata = createPageMetadata({
@@ -13,6 +13,7 @@ export const metadata = createPageMetadata({
 	socialDescription:
 		"AI systems, local-first developer tools, agent infrastructure, and open-source software built by ege (e/acc).",
 	path: "/projects",
+	image: pageCard("projects", "The logos of the newest projects"),
 });
 
 function cardDate(date: string): string {
