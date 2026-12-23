@@ -29,7 +29,7 @@ Biome comes from the lockfile. Run `bun install` after a clone, before the check
 
 Three gates need an explanation:
 
-- **Build.** The check uses `NEXT_DIST_DIR=.next-verify`, so it does not touch the `.next` folder of a running development server. It compiles and prerenders each page, but it does not write the export: Next.js always uses `.next` for an export. The `deploy` job in `.github/workflows/deploy-cloudflare.yml` builds the export on each pull request, and the `verify` skill does it on your machine.
+- **Build.** The check uses `NEXT_DIST_DIR=.next-verify`, so it does not touch the `.next` folder of a running development server. It reads the media of the lab from the public address, so it needs no local media server. It compiles and prerenders each page, but it does not write the export: Next.js always uses `.next` for an export. The `deploy` job in `.github/workflows/deploy-cloudflare.yml` builds the export on each pull request, and the `verify` skill does it on your machine.
 - **Unused code.** `knip.json` names as entries the older components that no page uses today. [Decision 0001](decisions/0001-adopt-the-foundation-template.md) lists them. A new unused file, export or dependency fails, with four limits. knip skips the exports of an entry file. It takes each `tools/**/*.ts` as an entry, because people start those scripts by hand. It skips `videos/**` and `public/embed/**`. It does not report `server-only`, because Next.js supplies that package.
 - **Tools.** The Python tool checks leave out `tools/chrome-contour/`. Its script runs only inside Blender, and `bpy` does not exist outside it.
 
