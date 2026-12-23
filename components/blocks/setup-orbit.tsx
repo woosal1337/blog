@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { DrawingCard } from "@/components/ds/drawing-card";
 import type * as React from "react";
 
 const CX = 340;
@@ -162,26 +162,13 @@ export function OrbitField() {
 
 export function SetupOrbit({ className }: { className?: string }) {
 	return (
-		<Link
+		<DrawingCard
 			href="/setup"
-			aria-label="The setup, the machines, containers, MCP servers and tools I use every day"
+			title="Setup"
+			description="The machines, the mesh and the tools my agents and I use every day."
 			className={className}
 		>
-			<div className="group flex h-full flex-col rounded-[16px] border border-line bg-[#060606] p-1 transition-colors duration-200 ease-house hover:border-line-strong">
-				<div className="relative h-[150px] overflow-hidden rounded-[12px] bg-[#060606]">
-					<OrbitField />
-					<div
-						className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[#060606]"
-						aria-hidden="true"
-					/>
-				</div>
-				<div className="px-3.5 pb-3 pt-3.5">
-					<p className="font-ui text-[15px] font-medium text-ink">Setup</p>
-					<p className="mt-1 font-ui text-[14px] leading-snug text-ink-mute">
-						The machines, the mesh and the tools my agents and I use every day.
-					</p>
-				</div>
-			</div>
-		</Link>
+			<OrbitField />
+		</DrawingCard>
 	);
 }
