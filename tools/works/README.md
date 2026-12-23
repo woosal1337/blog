@@ -66,7 +66,7 @@ Every share card of the site comes from `lib/share-card.tsx`. The build makes th
 | --- | --- | --- |
 | A work | `app/lab-og` | Its cover |
 | A blog post | `app/blog-og` | The close view of its chrome mark |
-| A tab or a person | `app/page-og` | The newest content of the tab, or the portrait |
+| A tab or a person | `app/page-og` | The newest content of the tab, or the portrait, in a chrome frame |
 
 A video keeps its YouTube thumbnail. When you change the look of the cards, increase the number after `?v=` in `lib/seo.ts`. Apps then load the new image.
 
