@@ -78,6 +78,6 @@ A video keeps its YouTube thumbnail. When you change the look of the cards, incr
   rclone serve http r2:works-media --addr 127.0.0.1:3061 --read-only --vfs-cache-mode full
   ```
 
-- With `WORKS_MEDIA_URL`, the site uses that public address. The static export stops without it.
+- With `WORKS_MEDIA_URL`, the site uses that public address. The static export stops without it. The deploy workflow uses `https://works-media.chele.bi`, so an upload to `works-media` is public at once. `works-originals` is private.
 
 A static export writes its build to `.next`, also when `NEXT_DIST_DIR` has a different name. Build a local server that must keep running into its own folder: `NEXT_DIST_DIR=.next-dev bun run build`, then `NEXT_DIST_DIR=.next-dev bun run start`.
