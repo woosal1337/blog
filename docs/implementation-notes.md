@@ -73,6 +73,16 @@ These notes give the reasons that the code cannot show. The files are grouped by
 - `components/ds/loop-video.tsx` plays a silent loop only on the screen. With reduced motion, it waits for the reader. Low Power Mode on an iPhone blocks autoplay, and then the play button shows. A fast scroll only aborts the start.
 - In `components/blocks/contour-guide.tsx`, the size samples cut the empty edges of the file. So each label gives the height of the mark.
 
+## Drawing cards on the home page
+
+`components/ds/drawing-card.tsx` with `components/blocks/lab-hill.tsx` and `components/blocks/setup-orbit.tsx`:
+
+- A drawing is 680 by 150 px. A narrow card shows its middle.
+- The hill of the lab card is the contour mark of the site, turned by `TURN` and laid flat. Each line sits `LIFT` px higher than the line around it.
+- Each line has the fill of the card. The SVG draws the lowest line first, so a higher line covers the lines behind it.
+- A dotted trail goes from line to line to the top. `trailIndex` gives its place on each line, and `CAMPS` lists the lines with a dot.
+- With the pointer on the card, each line rises by `RISE` px for each step above the ground, so the hill grows.
+
 ## Lowercase text
 
 One rule in `app/globals.css` sets `text-transform: lowercase` on every element. It changes only the painted case. The source text, the metadata, logos, book covers and YouTube frames stay as they are.
