@@ -35,11 +35,6 @@ const person = {
 	url: absoluteUrl("/about"),
 	image: absoluteUrl("/avatar.png"),
 	jobTitle: "AI Engineer",
-	worksFor: {
-		"@type": "Organization",
-		name: "Refik Anadol Studio",
-		url: "https://refikanadolstudio.com/",
-	},
 	sameAs: PERSON_SAME_AS,
 };
 

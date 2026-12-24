@@ -44,11 +44,4 @@ export const BIO_TERMS: Record<string, BioLogo[]> = {
 		{ name: "Azerbaijani", glyph: "🇦🇿" },
 		{ name: "Russian", glyph: "🇷🇺" },
 	],
-	studio: [
-		{
-			name: "Refik Anadol Studio",
-			href: "https://refikanadolstudio.com/",
-			iconSrc: "/icons/refikanadol.png",
-		},
-	],
 };

@@ -41,17 +41,6 @@ export const formattedDate = (date: string) =>
 
 export const workExperience = [
 	{
-		title: "AI Engineer",
-		company: "Refik Anadol Studio",
-		url: "https://refikanadolstudio.com/",
-		type: "full-time",
-		period: "2026-now",
-		description:
-			"Media arts and AI studio pioneering generative AI and data-driven artworks.",
-		tags: ["ai", "generative", "media arts"],
-		active: true,
-	},
-	{
 		title: "Founding Engineer",
 		company: "Ahlatcı Holding",
 		url: "https://www.ahlatci.com.tr/",

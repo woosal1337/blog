@@ -33,7 +33,7 @@ export const metadata = createPageMetadata({
 	socialTitle: SITE_SOCIAL_TITLE,
 	description: SITE_DESCRIPTION,
 	socialDescription:
-		"AI engineer at Refik Anadol Studio building thoughtful tools across generative art, open source, and applied AI.",
+		"AI engineer building thoughtful tools across generative art, open source, and applied AI.",
 	path: "/",
 	absoluteTitle: true,
 });
@@ -83,14 +83,7 @@ export default async function HomePage() {
 
 				<BioProse className="mt-7 space-y-4 font-ui text-[16px] leading-[1.65]">
 					<p>
-						I&apos;m an AI engineer at{" "}
-						<IconLink
-							href="https://refikanadolstudio.com/"
-							iconSrc="/icons/refikanadol.png"
-						>
-							Refik Anadol Studio
-						</IconLink>
-						, working where code meets large scale{" "}
+						I&apos;m an AI engineer, working where code meets large scale{" "}
 						<span className={em}>generative</span> art while contributing to{" "}
 						<span className={em}>open source</span> on the side.
 					</p>
