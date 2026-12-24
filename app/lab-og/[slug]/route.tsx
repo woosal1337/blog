@@ -20,7 +20,9 @@ export async function GET(
 	return shareCard({
 		site: "chele.bi/lab",
 		title: work.title,
-		detail: formatPostDate(work.date),
+		detail: [work.shareNote, formatPostDate(work.date)]
+			.filter(Boolean)
+			.join(" · "),
 		art: await fetchWorkMedia(work.cover),
 	});
 }

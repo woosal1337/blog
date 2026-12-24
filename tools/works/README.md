@@ -47,8 +47,9 @@ Import these from `@/components/blocks/work-blocks`. Each one is optional.
 | Block | Use |
 | --- | --- |
 | `WorkHeader` | The header of a blog post, with the kind of the work and the cover |
+| `WorkPart` | The opener of one part, with links to the other parts. Use it for a work with two or more parts. |
 | `Plate` | One picture, video or live drawing, with a caption |
-| `Plates` | A row of 2, 3 or 4 plates. Use two for before and after. |
+| `Plates` | A row of 2, 3, 4 or 5 plates. Use two for before and after. |
 | `ClearSpace` | The free zone around a mark |
 | `Swatches` | Colors with a name, the hex value and the use |
 | `TypeSample` | One typeface at a large size |
@@ -67,6 +68,8 @@ Every share card of the site comes from `lib/share-card.tsx`. The build makes th
 | A work | `app/lab-og` | Its cover |
 | A blog post | `app/blog-og` | The close view of its chrome mark |
 | A tab or a person | `app/page-og` | The newest content of the tab, or the portrait, in a chrome frame |
+
+A work can set `shareNote` in `meta`. Its card shows that text before the date.
 
 A video keeps its YouTube thumbnail. When you change the look of the cards, increase the number after `?v=` in `lib/seo.ts`. Apps then load the new image.
 

@@ -1,4 +1,471 @@
 {
+	"arma/agriculture": {
+		"hash": "a5de6ae4",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/axis-first": {
+		"hash": "b0c161f4",
+		"width": 1628,
+		"height": 1894,
+		"widths": [640, 1280, 1628]
+	},
+	"arma/axis-now": {
+		"hash": "cf846381",
+		"width": 1628,
+		"height": 1894,
+		"widths": [640, 1280, 1628]
+	},
+	"arma/center": {
+		"hash": "fc743b1a",
+		"width": 2676,
+		"height": 1292,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/cover": {
+		"hash": "7e80eb7d",
+		"width": 2400,
+		"height": 1256,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/culture": {
+		"hash": "1e737104",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/defence": {
+		"hash": "ceae3ad6",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/defence-1": {
+		"hash": "e95a2de1",
+		"width": 1400,
+		"height": 1250,
+		"widths": [640, 1280, 1400]
+	},
+	"arma/defence-2": {
+		"hash": "d0289115",
+		"width": 1400,
+		"height": 1250,
+		"widths": [640, 1280, 1400]
+	},
+	"arma/defence-3": {
+		"hash": "b99e6cfa",
+		"width": 1400,
+		"height": 1250,
+		"widths": [640, 1280, 1400]
+	},
+	"arma/detail-agriculture": {
+		"hash": "72dfa757",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/detail-culture": {
+		"hash": "070a56b1",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/detail-defence": {
+		"hash": "7a269f33",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/detail-education": {
+		"hash": "a9d2487c",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/detail-foreign": {
+		"hash": "6a9232a4",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/detail-health": {
+		"hash": "8bb03005",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/detail-interior": {
+		"hash": "f3021b11",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/detail-justice": {
+		"hash": "b1e24795",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/detail-transport": {
+		"hash": "a4857462",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/detail-treasury": {
+		"hash": "f97c5af2",
+		"width": 1600,
+		"height": 1280,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/education": {
+		"hash": "a6488edd",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/first-education": {
+		"hash": "17fffe91",
+		"width": 1400,
+		"height": 1250,
+		"widths": [640, 1280, 1400]
+	},
+	"arma/first-treasury": {
+		"hash": "e95c3c7b",
+		"width": 1400,
+		"height": 1250,
+		"widths": [640, 1280, 1400]
+	},
+	"arma/foreign": {
+		"hash": "b95a44d5",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/front": {
+		"hash": "17f7ea18",
+		"width": 2400,
+		"height": 2688,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/health": {
+		"hash": "9dfd6316",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/horn-first": {
+		"hash": "b1b66f00",
+		"width": 1200,
+		"height": 1200,
+		"widths": [640, 1200]
+	},
+	"arma/horn-now": {
+		"hash": "6fe7f0d2",
+		"width": 1200,
+		"height": 1200,
+		"widths": [640, 1200]
+	},
+	"arma/interior": {
+		"hash": "6a7c5800",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/interior-silver": {
+		"hash": "a34f662e",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/justice": {
+		"hash": "f0e10bfc",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/loop-clay": {
+		"hash": "09c86d80",
+		"width": 1440,
+		"height": 1080,
+		"widths": [640, 1280, 1440],
+		"video": true
+	},
+	"arma/loop-defence": {
+		"hash": "ea24f8a3",
+		"width": 1440,
+		"height": 1080,
+		"widths": [640, 1280, 1440],
+		"video": true
+	},
+	"arma/loop-metal": {
+		"hash": "a8d1209a",
+		"width": 1440,
+		"height": 1080,
+		"widths": [640, 1280, 1440],
+		"video": true
+	},
+	"arma/loop-ten": {
+		"hash": "61053eec",
+		"width": 1440,
+		"height": 1080,
+		"widths": [640, 1280, 1440],
+		"video": true
+	},
+	"arma/loop-wire": {
+		"hash": "276cba8b",
+		"width": 1440,
+		"height": 1080,
+		"widths": [640, 1280, 1440],
+		"video": true
+	},
+	"arma/mark": {
+		"hash": "a5c79169",
+		"width": 900,
+		"height": 900,
+		"widths": [640, 900]
+	},
+	"arma/options-hilt": {
+		"hash": "4b6d7258",
+		"width": 1600,
+		"height": 1210,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/options-sword": {
+		"hash": "9b454a18",
+		"width": 1600,
+		"height": 1210,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/part-beads": {
+		"hash": "1825ff10",
+		"width": 1440,
+		"height": 1620,
+		"widths": [640, 1280, 1440]
+	},
+	"arma/part-clasp": {
+		"hash": "b122419a",
+		"width": 1440,
+		"height": 1620,
+		"widths": [640, 1280, 1440]
+	},
+	"arma/part-crescent": {
+		"hash": "70574dad",
+		"width": 1440,
+		"height": 1620,
+		"widths": [640, 1280, 1440]
+	},
+	"arma/part-explode": {
+		"hash": "0f2915c5",
+		"width": 2200,
+		"height": 1408,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/part-girih": {
+		"hash": "32b7e3a2",
+		"width": 1440,
+		"height": 1620,
+		"widths": [640, 1280, 1440]
+	},
+	"arma/part-oak": {
+		"hash": "8a78cd0f",
+		"width": 1440,
+		"height": 1620,
+		"widths": [640, 1280, 1440]
+	},
+	"arma/part-spear": {
+		"hash": "4de2e6e2",
+		"width": 1440,
+		"height": 1620,
+		"widths": [640, 1280, 1440]
+	},
+	"arma/part-torch": {
+		"hash": "48401f8e",
+		"width": 1440,
+		"height": 1620,
+		"widths": [640, 1280, 1440]
+	},
+	"arma/part-wheat": {
+		"hash": "720f7926",
+		"width": 1440,
+		"height": 1620,
+		"widths": [640, 1280, 1440]
+	},
+	"arma/part-wolf": {
+		"hash": "e33fb675",
+		"width": 1440,
+		"height": 1620,
+		"widths": [640, 1280, 1440]
+	},
+	"arma/pattern": {
+		"hash": "6d1cef7b",
+		"width": 2000,
+		"height": 1191,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/pattern-tiles": {
+		"hash": "34d9c152",
+		"width": 1600,
+		"height": 1389,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/pick-crane": {
+		"hash": "f0bfc067",
+		"width": 2328,
+		"height": 375,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/pick-eagle": {
+		"hash": "81404636",
+		"width": 2328,
+		"height": 375,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/pick-laurel": {
+		"hash": "1ec4b0f1",
+		"width": 1516,
+		"height": 560,
+		"widths": [640, 1280, 1516]
+	},
+	"arma/pick-oak": {
+		"hash": "7bafd8e1",
+		"width": 1144,
+		"height": 560,
+		"widths": [640, 1144]
+	},
+	"arma/pick-seven": {
+		"hash": "41a21f9c",
+		"width": 2662,
+		"height": 1050,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/pick-torch": {
+		"hash": "919d305e",
+		"width": 1424,
+		"height": 700,
+		"widths": [640, 1280, 1424]
+	},
+	"arma/pick-wheat": {
+		"hash": "973c25e2",
+		"width": 1144,
+		"height": 560,
+		"widths": [640, 1144]
+	},
+	"arma/pick-wolf": {
+		"hash": "691e8242",
+		"width": 2004,
+		"height": 668,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/process-cover": {
+		"hash": "4397c154",
+		"width": 2400,
+		"height": 1256,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/rank-board": {
+		"hash": "1ab911bb",
+		"width": 1100,
+		"height": 1232,
+		"widths": [640, 1100]
+	},
+	"arma/rank-high": {
+		"hash": "f17b3c8d",
+		"width": 1100,
+		"height": 1232,
+		"widths": [640, 1100]
+	},
+	"arma/rank-institution": {
+		"hash": "d3d2c0b5",
+		"width": 1100,
+		"height": 1232,
+		"widths": [640, 1100]
+	},
+	"arma/rank-ministry": {
+		"hash": "897225ea",
+		"width": 1100,
+		"height": 1232,
+		"widths": [640, 1100]
+	},
+	"arma/rank-state": {
+		"hash": "420961bb",
+		"width": 1100,
+		"height": 1232,
+		"widths": [640, 1100]
+	},
+	"arma/round-1": {
+		"hash": "b8f4b50c",
+		"width": 2448,
+		"height": 1956,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/silver": {
+		"hash": "33b09311",
+		"width": 2400,
+		"height": 2688,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/step-1-image": {
+		"hash": "6dc653ed",
+		"width": 1600,
+		"height": 1600,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/step-2-outline": {
+		"hash": "14136cb1",
+		"width": 1600,
+		"height": 1600,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/step-3-height": {
+		"hash": "bcce1eba",
+		"width": 1600,
+		"height": 1600,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/step-4-relief": {
+		"hash": "fc15c682",
+		"width": 1600,
+		"height": 1600,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/step-5-coin": {
+		"hash": "e5301ae6",
+		"width": 1600,
+		"height": 1600,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/step-6-metal": {
+		"hash": "740e526f",
+		"width": 1600,
+		"height": 1600,
+		"widths": [640, 1280, 1600]
+	},
+	"arma/symbols-cover": {
+		"hash": "2df84641",
+		"width": 2400,
+		"height": 1256,
+		"widths": [640, 1280, 2000]
+	},
+	"arma/transport": {
+		"hash": "4701dc5a",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/treasury": {
+		"hash": "649c9a68",
+		"width": 1800,
+		"height": 1608,
+		"widths": [640, 1280, 1800]
+	},
+	"arma/version-2": {
+		"hash": "3c2f98fa",
+		"width": 2400,
+		"height": 2688,
+		"widths": [640, 1280, 2000]
+	},
 	"chrome-spheres/bearing": {
 		"hash": "c2ffb1dc",
 		"width": 1024,

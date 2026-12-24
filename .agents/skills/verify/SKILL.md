@@ -86,8 +86,9 @@ Must fail: `/blog/no-such-post` answers with 404.
 ### lab
 
 1. Open `/lab` and click the first work. The work opens with its title.
-2. Go to the end of the page. Each picture of the work loads.
-3. Open `/setup`. It shows the machines and the tools.
+2. Go to the end of the page. Each picture from the site or from the media host loads. The icon of an outside link stays empty.
+3. If the work has parts, click the link to another part. The page moves to that part.
+4. Open `/setup`. It shows the machines and the tools.
 
 Must fail: `/lab/no-such-work` answers with 404.
 

@@ -1,0 +1,389 @@
+import {
+	ArmaBlueprint,
+	ArmaCrescent,
+	ArmaSizes,
+} from "@/components/blocks/arma-guide";
+import { Details } from "@/components/blocks/post-blocks";
+import {
+	Approach,
+	ClearSpace,
+	Plate,
+	Plates,
+	WorkHeader,
+	WorkPart,
+} from "@/components/blocks/work-blocks";
+import { createWorkMetadata } from "@/lib/seo";
+import { workMedia } from "@/lib/works-media";
+
+export const meta = {
+	title: "Arma",
+	date: "2026-12-24",
+	kind: "brand",
+	summary: "A concept coat of arms for Türkiye, drawn in 1926, redesigned and built in 3D.",
+	seoDescription:
+		"A concept coat of arms for Türkiye and ten ministries, drawn in 1926, redesigned and built in 3D, with the steps and the research behind it. Not official.",
+	tags: ["emblem", "3d", "blender", "concept"],
+	cover: "arma/process-cover",
+	coverAlt: "A lion on a coin in four states: image, relief, clay and metal",
+	shareNote: "Concept, not official",
+};
+
+export const metadata = createWorkMetadata(meta, "arma");
+
+export const parts = [
+	{ id: "the-guide", title: "The guide" },
+	{ id: "how-it-was-made", title: "How it was made" },
+	{ id: "the-research", title: "The research" },
+];
+
+<WorkHeader meta={meta} />
+
+Türkiye has a flag in law. It has *no coat of arms.* A jury chose a design in 1926, and the state did not adopt it. This work redesigns it and builds it in 3D.
+
+> This is my own concept. It is not official, and it has no link to the state. <span lang="tr">Resmî değildir.</span>
+
+<WorkPart parts={parts} index={0} />
+
+<Plate media="arma/loop-metal" alt="The coat of arms turns slowly from side to side" ratio="4/3" />
+
+### Nine parts
+
+<Plates cols={3}>
+	<Plate media="arma/part-wolf" alt="Close view of the wolf" caption="Wolf: will of the nation" ratio="4/5" />
+	<Plate media="arma/part-crescent" alt="Close view of the crescent and star" caption="Crescent and star: wisdom" ratio="4/5" />
+	<Plate media="arma/part-torch" alt="Close view of the torch" caption="Torch: science" ratio="4/5" />
+	<Plate media="arma/part-wheat" alt="Close view of the wheat" caption="Wheat: farming" ratio="4/5" />
+	<Plate media="arma/part-oak" alt="Close view of the oak" caption="Oak: custom" ratio="4/5" />
+	<Plate media="arma/part-spear" alt="Close view of the spear" caption="Spear: an old weapon" ratio="4/5" />
+	<Plate media="arma/part-clasp" alt="Close view of the clasp" caption="Clasp: land and custom" ratio="4/5" />
+	<Plate media="arma/part-beads" alt="Close view of the 81 beads" caption="81 beads: 81 provinces" ratio="4/5" />
+	<Plate media="arma/part-girih" alt="Close view of the knot pattern" caption="Knot pattern: the field" ratio="4/5" />
+</Plates>
+
+### Construction
+
+<Plate caption="One outline for every shield">
+	<ArmaBlueprint />
+</Plate>
+
+<Plate caption="The ratios of the flag law">
+	<ArmaCrescent />
+</Plate>
+
+<Plate media="arma/part-explode" alt="Six layers of the arms float apart: wreath, gold plate, pattern, red glass, rims, and the wolf with the crescent" caption="Six layers" />
+
+#### The knot pattern
+
+<Plates cols={2}>
+	<Plate media="arma/pattern-tiles" alt="A tile with ten sides and a bow tie, with their lines" caption="The two tiles" ratio="4/3" />
+	<Plate media="arma/pattern" alt="The ten-fold knot pattern over its tiles" caption="The field" ratio="4/3" />
+</Plates>
+
+#### Space and size
+
+<Plate caption="Keep x free on each side">
+	<ClearSpace
+		src={workMedia("arma/mark").src}
+		size={256}
+		bounds={[17.2, 0, 221.6, 256]}
+		space={34.5}
+	/>
+</Plate>
+
+<Plate caption="From 128 px, the 3D arms. Below that, the flat mark">
+	<ArmaSizes />
+</Plate>
+
+### 3D form
+
+<Plates cols={2}>
+	<Plate media="arma/loop-wire" alt="The wire net of the arms turns from side to side" caption="Wireframe" ratio="1/1" />
+	<Plate media="arma/loop-clay" alt="The arms in grey clay turn from side to side" caption="Clay" ratio="1/1" />
+</Plates>
+
+#### Finishes
+
+<Plates cols={2}>
+	<Plate media="arma/front" alt="The arms in gold, silver and red glass enamel" caption="Gold" ratio="8/9" />
+	<Plate media="arma/silver" alt="The arms in silver" caption="Silver" ratio="8/9" />
+</Plates>
+
+### Ministries
+
+Ten concepts. *None is official.*
+
+<Plate media="arma/cover" alt="The coat of arms in gold, silver and red enamel, with ten ministry shields around it" />
+
+The edge of the shield *shows the rank.*
+
+<Plates cols={5}>
+	<Plate media="arma/rank-state" alt="State arms with wreath and torch" caption="State" ratio="8/9" />
+	<Plate media="arma/rank-high" alt="Shield with torch and laurel" caption="High body" ratio="8/9" />
+	<Plate media="arma/rank-ministry" alt="Shield with laurel" caption="Ministry" ratio="8/9" />
+	<Plate media="arma/rank-institution" alt="Shield with beads" caption="Institution" ratio="8/9" />
+	<Plate media="arma/rank-board" alt="Shield with a plain edge" caption="Policy board" ratio="8/9" />
+</Plates>
+
+<Plate media="arma/loop-ten" alt="The symbol in the shield changes from ministry to ministry" caption="One shield, ten symbols" ratio="4/3" />
+
+<Plate media="arma/center" alt="Ten ministry shields with a dashed line on the axis and a dashed line through the center of each symbol" caption="One axis, one center" />
+
+#### Defence
+
+<Plates cols={2}>
+	<Plate media="arma/defence" alt="A silver eagle attacks with a drawn curved sword on blood red enamel" caption={<span lang="tr">Millî Savunma Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-defence" alt="The curved blade with a gold vine" caption="A gold vine on the kilij" ratio="1/1" />
+</Plates>
+
+#### Foreign Affairs
+
+<Plates cols={2}>
+	<Plate media="arma/foreign" alt="A silver crane with a gold letter flies in front of a gold globe on lapis blue enamel" caption={<span lang="tr">Dışişleri Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-foreign" alt="The ring of the globe with its marks" caption="The wind rose of Piri Reis" ratio="1/1" />
+</Plates>
+
+#### Interior
+
+<Plates cols={2}>
+	<Plate media="arma/interior" alt="A gold disc of 81 scales on granite grey enamel" caption={<span lang="tr">İçişleri Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-interior" alt="The border of the disc with small tulips" caption="24 tulips, 24 Oghuz tribes" ratio="1/1" />
+</Plates>
+
+#### Justice
+
+<Plates cols={2}>
+	<Plate media="arma/justice" alt="A silver arm holds a level blade with sugar and a bitter herb on deep violet enamel" caption={<span lang="tr">Adalet Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-justice" alt="The gold throne with three legs" caption="A throne with three legs" ratio="1/1" />
+</Plates>
+
+#### Treasury and Finance
+
+<Plates cols={2}>
+	<Plate media="arma/treasury" alt="A silver lion stands on a round gold coin on bottle green enamel" caption={<span lang="tr">Hazine ve Maliye Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-treasury" alt="The front of Anıtkabir below the ground line of the coin" caption="Anıtkabir, as on the banknotes" ratio="1/1" />
+</Plates>
+
+#### National Education
+
+<Plates cols={2}>
+	<Plate media="arma/education" alt="A silver horse leaps out of a gold book on cobalt blue enamel" caption={<span lang="tr">Millî Eğitim Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-education" alt="The open book with the Turkish alphabet" caption="The alphabet of 1928" ratio="1/1" />
+</Plates>
+
+#### Health
+
+<Plates cols={2}>
+	<Plate media="arma/health" alt="A silver snake winds around a gold cup on mint green enamel" caption={<span lang="tr">Sağlık Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-health" alt="The head of the snake above the rim of the cup" caption="The stone snake of Çankırı, 1235" ratio="1/1" />
+</Plates>
+
+#### Culture and Tourism
+
+<Plates cols={2}>
+	<Plate media="arma/culture" alt="A silver stag with gold antlers on turquoise enamel" caption={<span lang="tr">Kültür ve Turizm Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-culture" alt="The antlers with small monuments and tulips" caption="Göbekli Tepe, minarets, tulips" ratio="1/1" />
+</Plates>
+
+#### Agriculture and Forestry
+
+<Plates cols={2}>
+	<Plate media="arma/agriculture" alt="A silver bull with gold horns of wheat on leaf green enamel" caption={<span lang="tr">Tarım ve Orman Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-agriculture" alt="The head of the bull with its horns of wheat" caption="Horns of wheat" ratio="1/1" />
+</Plates>
+
+#### Transport and Infrastructure
+
+<Plates cols={2}>
+	<Plate media="arma/transport" alt="A silver leopard runs over a gold stone bridge on petrol blue enamel" caption={<span lang="tr">Ulaştırma ve Altyapı Bakanlığı</span>} ratio="1/1" fit="contain" />
+	<Plate media="arma/detail-transport" alt="The head and the front legs of the leopard on the bridge" caption="The Anatolian leopard" ratio="1/1" />
+</Plates>
+
+<WorkPart parts={parts} index={1} />
+
+### Drafts and rounds
+
+<Plate media="arma/symbols-cover" alt="Ten ministry shields in the middle, with drafts for other public bodies around them" caption="Ten finals, and some of the 79 drafts" />
+
+#### Round one, whole emblems
+
+<Plate media="arma/round-1" alt="Twenty images of a coat of arms with a wolf, a crescent, a star and a wreath, all different" caption="Round one, 20 options" />
+
+#### Round two, one part in each image
+
+The gold frame *marks the pick.*
+
+<Plates cols={2}>
+	<Plate media="arma/pick-wheat" alt="Four images of wheat, the first has a gold frame" caption={<><span lang="tr">Buğday</span>, wheat</>} ratio="2/1" fit="contain" />
+	<Plate media="arma/pick-oak" alt="Four images of oak, the fourth has a gold frame" caption={<><span lang="tr">Meşe</span>, oak</>} ratio="2/1" fit="contain" />
+	<Plate media="arma/pick-laurel" alt="Four images of laurel, the second has a gold frame" caption={<><span lang="tr">Defne</span>, laurel</>} ratio="2/1" fit="contain" />
+	<Plate media="arma/pick-torch" alt="Four images of a torch, the second has a gold frame" caption={<><span lang="tr">Meşale</span>, torch</>} ratio="2/1" fit="contain" />
+</Plates>
+
+<Plate media="arma/pick-wolf" alt="Eight images of a wolf, the sixth has a gold frame" caption={<><span lang="tr">Kurt</span>, wolf</>} />
+
+### From image to metal
+
+<Plates cols={2}>
+	<Plate media="arma/step-1-image" alt="A lion on an uneven coin in gold and silver" caption="1. Image" ratio="1/1" />
+	<Plate media="arma/step-2-outline" alt="The lion with a gold outline, and the coin in the dark" caption="2. Outline" ratio="1/1" />
+	<Plate media="arma/step-3-height" alt="The lion as a grey height map" caption="3. Height" ratio="1/1" />
+	<Plate media="arma/step-4-relief" alt="The lion as a white relief" caption="4. Relief" ratio="1/1" />
+	<Plate media="arma/step-5-coin" alt="The lion stands level on a round coin in clay" caption="5. Exact coin" ratio="1/1" />
+	<Plate media="arma/step-6-metal" alt="The silver lion on the gold coin on green enamel" caption="6. Metal" ratio="1/1" />
+</Plates>
+
+#### The state arms
+
+<Plates cols={2}>
+	<Plate media="arma/version-2" alt="The arms with a thin wolf" caption="Thin wolf" ratio="8/9" />
+	<Plate media="arma/front" alt="The arms with a heavy wolf" caption="Heavy wolf, final" ratio="8/9" />
+</Plates>
+
+### Picks for the ministries
+
+44 images, *nine picks.*
+
+<Plate media="arma/pick-seven" alt="Seven columns with four images each, one in each column has a gold frame" caption="Seven ministries, four options each" />
+
+<Plate media="arma/pick-eagle" alt="Four images of an eagle with a sword, the second has a gold frame" caption="Defence" />
+
+<Plate media="arma/pick-crane" alt="Four images of a crane with a letter, the fourth has a gold frame" caption="Foreign Affairs" />
+
+<Plates cols={2}>
+	<Plate media="arma/options-sword" alt="Four images of a sheathed sword with an olive branch" caption="Sword, not used" ratio="4/3" />
+	<Plate media="arma/options-hilt" alt="Four images of a sword hilt with the head of an eagle" caption="Hilt, not used" ratio="4/3" />
+</Plates>
+
+#### Defence, four times
+
+<Plates cols={2}>
+	<Plate media="arma/defence-1" alt="A closed sheath with an olive branch on green enamel" caption="1. At rest" ratio="1/1" fit="contain" />
+	<Plate media="arma/defence-2" alt="Two crossed swords on red enamel" caption="2. Crossed" ratio="1/1" fit="contain" />
+	<Plate media="arma/defence-3" alt="Two raised blades and a flame on red enamel" caption="3. On guard" ratio="1/1" fit="contain" />
+	<Plate media="arma/defence" alt="An eagle attacks with a sword on red enamel" caption="4. The eagle" ratio="1/1" fit="contain" />
+</Plates>
+
+<Plate media="arma/loop-defence" alt="The Defence shield turns from side to side" ratio="4/3" />
+
+#### Made again
+
+<Plates cols={2}>
+	<Plate media="arma/first-treasury" alt="A lion lies across an uneven coin" caption="Treasury, first" ratio="1/1" fit="contain" />
+	<Plate media="arma/treasury" alt="A lion stands on a round coin" caption="Now" ratio="1/1" fit="contain" />
+	<Plate media="arma/horn-first" alt="A thin wire hangs between the horns of the bull" caption="Agriculture, first" ratio="1/1" />
+	<Plate media="arma/horn-now" alt="Two clean horns of wheat" caption="Now" ratio="1/1" />
+	<Plate media="arma/first-education" alt="The Education shield in dark blue" caption="Education, first" ratio="1/1" fit="contain" />
+	<Plate media="arma/education" alt="The Education shield in clear cobalt blue" caption="Now" ratio="1/1" fit="contain" />
+</Plates>
+
+<Plates cols={2}>
+	<Plate media="arma/axis-first" alt="Four shields with a dashed axis. Their symbols do not share it" caption="First, placed by eye" ratio="1/1" fit="contain" />
+	<Plate media="arma/axis-now" alt="The same four shields. The book, the cup, the scale and the bridge stand on the axis" caption="Now, on one axis" ratio="1/1" fit="contain" />
+</Plates>
+
+<Plates cols={2}>
+	<Plate media="arma/interior" alt="The Interior shield with gold scales" caption="Interior, gold" ratio="1/1" fit="contain" />
+	<Plate media="arma/interior-silver" alt="The Interior shield with silver scales" caption="Interior, silver" ratio="1/1" fit="contain" />
+</Plates>
+
+<WorkPart parts={parts} index={2} />
+
+### The contest of 1926
+
+| Date | Event |
+| --- | --- |
+| 3 September 1925 | The education ministry proposes a contest |
+| 9 September 1925 | The cabinet accepts it with decision 2465 |
+| November 1925 | The history council names the signs. It rejects the wolf |
+| 23 November 1926 | The jury looks at 70 entries. <span lang="tr">Namık İsmail</span> is first, with a wolf |
+| 1 August 1928 | The last known meeting ends without a decision |
+
+Sources: [<span lang="tr">Ilıcak Yücel</span>, 2025](https://folkloredebiyat.org/DergiPdfDetay.aspx?ID=3859) and [Öztürk, 2015](https://dergipark.org.tr/en/download/article-file/623877). Öztürk dates the choice to 1927.
+
+<Details summary="What each sign meant">
+
+| Sign | Meaning then | In 1926 | Now |
+| --- | --- | --- | --- |
+| Crescent and star | Wisdom and learning | White | Gold, because white on red is the flag |
+| Wolf | The will of the nation, from the Oghuz epic | A flat white sign | A heavy animal in silver |
+| Spear | An old Turkish weapon | A thin line | A turned shaft with a blade |
+| Torch | The ideal of the nation, science and education | Cuts into the shield | Stands on two steps |
+| Wheat | The skill of the people in farming | Simple lines | 13 ears with 208 hairs |
+| Oak | The strength of custom | Flat leaves | A branch with veins and acorns |
+| Medal | The War of Independence | The state medal | A clasp, because I copy no state medal |
+| Border | None | None | 81 beads for 81 provinces |
+| Field | None | Plain red | A ten-fold knot pattern |
+
+</Details>
+
+### The law
+
+Five of 77 rules *shape the design.*
+
+| Rule for this concept | Source |
+| --- | --- |
+| The flag is never the base of an emblem | [Law 2893](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2893.pdf) |
+| The crescent and the star keep the ratios of the flag law | [Law 2893](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2893.pdf), annex |
+| No copy of the presidential sun with 16 stars | [Bylaw 85/9034](https://www.mevzuat.gov.tr/MevzuatMetin/2.5.859034.pdf) |
+| Only the state mint makes seals | [Regulation 84/8422](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.848422.pdf) |
+| No trademark filing | [Law 6769](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6769.pdf) |
+
+### More research
+
+<Details summary="What I read">
+
+| Subject | How many | What it changed |
+| --- | --- | --- |
+| Public bodies and forces | 111 | The 17 ministries share one round frame with 16 stars. I use no part of it |
+| Cities | 81 | They share no style, so the frame must do that job |
+| Rules of Turkish law | 77 | The crescent keeps its ratios, and the flag is never the base |
+| Emblem systems of other states | 17 | One fixed shield, and free art inside it |
+
+</Details>
+
+<Details summary="17 other states">
+
+| State | What stays the same | What changes | Smallest size | What I took |
+| --- | --- | --- | --- | --- |
+| [United Kingdom](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/362346/hmg_identity_system_guidelines_2012.pdf) | A color line, the royal arms, the name | The line color and the name | 20 mm, 5 mm and 30 px, with three drawings | One emblem needs three drawings |
+| [United States](https://www.law.cornell.edu/cfr/text/32/507.3) | One office that draws for all | The shape, the color and the art of a patch | The master is six times the real size | A stitch drawing is the master, not a logo |
+| [Netherlands](https://www.rijksoverheid.nl/themas/overheid-en-democratie/overheidscommunicatie/rijkshuisstijl-en-rijkswebsites) | A ribbon with the state arms | The name. The forces use orange | Not found | One planned exception for the forces |
+| [Germany](https://www.designtagebuch.de/cd-manuals/Bundesregierung-Corporate-Design-Manual.pdf) | The eagle, a color column, the name | The name | 75 percent, as a new drawing | Fill the small holes in the small drawing |
+| [Canada](https://www.canada.ca/en/treasury-board-secretariat/services/government-communications/design-standard/official-symbols-design-standard-fip.html) | The wordmark and one typeface | The flag or the arms, and the name | Ratios only | The frame shows the kind of body |
+| [Switzerland](https://www.bk.admin.ch/dam/de/sd-web/eKVJwRo-kF-Q/CD-Bund-Manual_DE_2026.pdf) | The shield and the name in four languages | The name of the office | 32 mm in print. Below that, words | State the size where the emblem stops |
+| [France](https://www.normandie.ars.sante.fr/system/files/2021-03/01_Charte_Etat.pdf) | Marianne, the name, the motto | The name | 2.5 mm and 20 px | Show the forbidden versions |
+| [Norway](https://files.nettsteder.regjeringen.no/wpuploads01/sites/561/2024/09/KDD_visuell-profil_profilhandbok.pdf) | The lion and the name | The level of ceremony | Not found | Three levels from one drawing |
+| [Sweden](https://data.riksdagen.se/dokument/sfs-1982-268.html) | Three crowns | The drawing style | No common rule | One sentence defines the emblem |
+| [Finland](https://www.presidentti.fi/en/presidency/symbols/) | The lion with a sword and nine roses | Not confirmed | Not found | An act describes the arms in words |
+| [Denmark](https://kontrapunkt.com/journal/crown-jewels-do-not-age) | The idea of a crown | A keyhole for finance, a book for education | Not found | Hide the story in one shared outline |
+| [Estonia](https://riigikantselei.ee/sites/default/files/documents/2025-02/valitsusasutuste%20visuaalse%20identiteedi%20rakendamine.pdf) | The full arms and three lions | The name | Not checked | One seal for authority, one figure for each day |
+| [Japan](https://www.tokyoupdates.metro.tokyo.lg.jp/en/post-293/) | Circles and straight lines | The motif | Not found | Limit the tools, not the subject |
+| [South Korea](https://fhi.forest.go.kr/file_down/%EC%A0%95%EB%B6%80%EC%83%81%EC%A7%95%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2017.pdf) | One round mark, built on one radius | The name | 8 mm and 20 px | Build every measure from one unit |
+| [Singapore](https://www.parliament.gov.sg/docs/default-source/default-document-library/national-symbols-bill-21-2022.pdf) | The arms and a lion head, in one act | The logos of the agencies | Not found | Keep the protected sign apart from the friendly one |
+| [Ukraine](https://mod.gov.ua/en/news/how-to-apply-for-the-development-of-a-shoulder-sleeve-insignia-step-by-step-guide) | A shield, and a version for the field | The art, with four colors at most | Not found | No text in an emblem |
+| [Kazakhstan](https://en.tengrinews.kz/laws_initiatives/kazakhstan-will-not-change-its-national-emblem-263588) | The national emblem | Not found | Not found | Leave the national sign, and build below it |
+
+</Details>
+
+<Details summary="Roots of the symbols">
+
+The meanings are my own reading. A historian must still check them.
+
+| Emblem | Root | Source |
+| --- | --- | --- |
+| State | The contest rules and the 1926 design | [<span lang="tr">Ilıcak Yücel</span>, 2025](https://folkloredebiyat.org/DergiPdfDetay.aspx?ID=3859), [Öztürk, 2015](https://dergipark.org.tr/en/download/article-file/623877) |
+| Pattern | Ten-fold girih tiles | [Lu and Steinhardt, 2007](https://pubmed.ncbi.nlm.nih.gov/17322056/) |
+| Defence | The eagle as a sign of power | [Uzgidim, 2017](https://dergipark.org.tr/tr/download/article-file/317204) |
+| Foreign Affairs | The crane that brings news, the map of Piri Reis | [Eke, 2013](https://dergipark.org.tr/en/pub/mahder/article/301930), [Erdem](https://erdem.gov.tr/tam-metin-pdf/981/tur) |
+| Interior | The round Ottoman shield | [Royal Armouries](https://royalarmouries.org/objects-and-stories/up-close-online-exhibition/shield-kalkan) |
+| Justice | Kutadgu Bilig, couplets 771 to 812 | [Çakmak and Tezcan, 2016](https://dergipark.org.tr/tr/download/article-file/269958) |
+| Treasury | Anıtkabir, the first coins of Lydia | [Anıtkabir](https://en.wikipedia.org/wiki/An%C4%B1tkabir), [Lydia](https://en.wikipedia.org/wiki/Lydia) |
+| Education | The law of 1 November 1928 | [Law 1353](https://www.mevzuat.gov.tr/MevzuatMetin/1.3.1353.pdf) |
+| Health | The stone snake of Çankırı, 1235 | [Bayhan, Salman and Çelik](https://dergipark.org.tr/en/download/article-file/29028) |
+| Culture | The stags of Alacahöyük, Göbekli Tepe | [Alacahöyük](https://en.wikipedia.org/wiki/Alaca_H%C3%B6y%C3%BCk_bronze_standards), [Göbekli Tepe](https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe) |
+| Agriculture | The bulls of Çatalhöyük, wheat from Karacadağ | [Çatalhöyük](https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk), [Archaeology, 1998](https://archive.archaeology.org/9801/newsbriefs/einkorn.html) |
+| Transport | The Malabadi Bridge, the Anatolian leopard | [Bridge](https://en.wikipedia.org/wiki/Malabadi_Bridge), [leopard](https://en.wikipedia.org/wiki/Panthera_pardus_tulliana) |
+
+</Details>
+
+<Approach tools={["Midjourney v9", "Real-ESRGAN", "MoGe-2", "Python", "Blender 5.2", "Cycles"]} />

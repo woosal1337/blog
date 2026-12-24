@@ -23,6 +23,44 @@ export function WorkHeader({ meta }: { meta: WorkFrontmatter }) {
 	);
 }
 
+export function WorkPart({
+	parts,
+	index,
+}: { parts: { id: string; title: string }[]; index: number }) {
+	const { id, title } = parts[index];
+	return (
+		<div className="mt-20 border-t border-line pt-10">
+			<h2
+				id={id}
+				data-toc-heading="2"
+				className="scroll-mt-24 font-ui text-[26px] font-semibold tracking-tight text-ink"
+			>
+				{title}
+			</h2>
+			<nav
+				aria-label={`Parts, from ${title}`}
+				className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-ui text-[13px]"
+			>
+				{parts.map((part, at) =>
+					at === index ? (
+						<span key={part.id} aria-current="true" className="text-ink">
+							{part.title}
+						</span>
+					) : (
+						<a
+							key={part.id}
+							href={`#${part.id}`}
+							className="text-ink-soft underline decoration-line underline-offset-[3px] transition-colors duration-200 ease-house hover:text-ink"
+						>
+							{part.title}
+						</a>
+					),
+				)}
+			</nav>
+		</div>
+	);
+}
+
 type PlateProps = {
 	media?: string;
 	alt?: string;
@@ -98,7 +136,7 @@ export function Plate({
 				{children}
 			</div>
 			{caption && (
-				<figcaption className="mt-2.5 font-ui text-[13px] leading-snug text-ink-soft">
+				<figcaption className="mt-2.5 text-center font-ui text-[13px] leading-snug text-ink-soft">
 					{caption}
 				</figcaption>
 			)}
@@ -110,6 +148,7 @@ const COLUMNS = {
 	2: "grid-cols-2",
 	3: "grid-cols-3",
 	4: "grid-cols-2 sm:grid-cols-4",
+	5: "grid-cols-3 sm:grid-cols-5",
 } as const;
 
 export function Plates({

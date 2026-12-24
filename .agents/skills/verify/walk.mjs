@@ -18,10 +18,9 @@ const browser = await chromium.launch();
 const context = await browser.newContext({
 	viewport: { width: 1280, height: 900 },
 });
+const hosts = [site, "https://works-media.chele.bi"];
 await context.route(
-	(url) =>
-		![site, "https://works-media.chele.bi"].includes(url.origin) &&
-		url.protocol.startsWith("http"),
+	(url) => !hosts.includes(url.origin) && url.protocol.startsWith("http"),
 	(route) => route.abort(),
 );
 const page = await context.newPage();
@@ -117,10 +116,23 @@ const flows = {
 		const pictures = page.locator("article img");
 		assert.ok(await pictures.count(), `${path} has pictures`);
 		for (const picture of await pictures.all()) {
+			const source = await picture.evaluate((image) => image.src);
+			if (!hosts.includes(new URL(source).origin)) continue;
 			await picture.scrollIntoViewIfNeeded();
 			await picture.evaluate((image) => image.decode());
 		}
 		await page.screenshot({ path: join(shots, "lab-work.png") });
+		const partLinks = page.locator('nav[aria-label^="Parts"] a');
+		if (await partLinks.count()) {
+			const link = partLinks.first();
+			const target = (await link.getAttribute("href")).slice(1);
+			await link.click();
+			await page.waitForURL(`${site}${path}#${target}`);
+			await page.waitForFunction((id) => {
+				const { top } = document.getElementById(id).getBoundingClientRect();
+				return top >= 0 && top < window.innerHeight;
+			}, target);
+		}
 		assert.equal((await fetchPath("/lab/no-such-work")).status, 404);
 		assert.equal(await open("/setup"), 200);
 		await page.getByRole("heading", { level: 1, name: /setup/i }).waitFor();

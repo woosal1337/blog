@@ -20,6 +20,7 @@ export type WorkFrontmatter = {
 	seoDescription?: string;
 	cover: string;
 	coverAlt: string;
+	shareNote?: string;
 	tags?: string[];
 	draft?: boolean;
 	hidden?: boolean;
