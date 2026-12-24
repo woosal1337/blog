@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import siteMedia from "../../data/site-media.json";
 import manifest from "../../data/works-media.json";
 import { workFile, workMedia } from "../../lib/works-media";
 
@@ -15,7 +16,10 @@ const used = Object.entries(manifest).flatMap(([key, entry]) => {
 	const images = srcSet.split(", ").map((item) => item.split(" ")[0]);
 	return video ? [...images, video] : images;
 });
-const names = new Set(used.map((url) => url.replace("/works-media/", "")));
+const names = new Set([
+	...used.map((url) => url.replace("/works-media/", "")),
+	...siteMedia.map((file) => `site/${file}`),
+]);
 
 const missing = [...names].filter((name) => !stored.has(name));
 assert.deepEqual(missing, [], "R2 does not have these files");

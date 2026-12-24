@@ -1,42 +1,34 @@
 import "server-only";
 
-import fs from "node:fs";
-import path from "node:path";
 import {
 	ContourLogoMotion,
 	type ContourLogoTrigger,
 } from "@/components/ds/contour-logo-motion";
-
-const contourMarkup = fs
-	.readFileSync(
-		path.join(
-			process.cwd(),
-			"public",
-			"contour-logo",
-			"contour-logo-white.svg",
-		),
-		"utf8",
-	)
-	.replaceAll("<path ", '<path pathLength="1" ');
+import { contourLogoMarkup } from "@/lib/contour-logo";
+import { siteMedia } from "@/lib/site-media";
 
 type AnimatedContourLogoProps = {
 	className?: string;
 	trigger?: ContourLogoTrigger;
 };
 
-export function AnimatedContourLogo({
+export async function AnimatedContourLogo({
 	className,
 	trigger = "load",
 }: AnimatedContourLogoProps) {
+	const contourMarkup = (await contourLogoMarkup()).replaceAll(
+		"<path ",
+		'<path pathLength="1" ',
+	);
 	return (
 		<ContourLogoMotion className={className} trigger={trigger}>
 			<span
 				className="contour-logo-motion__art"
-				// biome-ignore lint/security/noDangerouslySetInnerHtml: the markup comes from the repository's static contour SVG
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: the markup is the contour SVG of the site media, and lib/contour-logo.ts checks its hash
 				dangerouslySetInnerHTML={{ __html: contourMarkup }}
 			/>
 			<img
-				src="/contour-logo/contour-logo-chrome.png"
+				src={siteMedia("/contour-logo/contour-logo-chrome.png")}
 				alt=""
 				className="contour-logo-motion__chrome"
 				loading="lazy"

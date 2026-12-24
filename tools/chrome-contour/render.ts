@@ -12,7 +12,8 @@ import { CARD_FRAMES, contourFrame } from "../../lib/contour-frame";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
 const POSTS = path.join(ROOT, "app/(website)/blog/(post)");
-const OUT = path.join(ROOT, "public/chrome-contour");
+const LIST = path.join(ROOT, "data/site-media.json");
+const PUSH = path.join(ROOT, "tools/site-media/push.ts");
 const BLENDER =
 	process.env.BLENDER ?? "/Applications/Blender 5.2.app/Contents/MacOS/Blender";
 const VIEWS = [
@@ -31,6 +32,10 @@ function run(command: string, args: string[]) {
 			`${command} failed: ${result.error?.message ?? ""}\n${result.stdout ?? ""}${result.stderr ?? ""}`,
 		);
 	}
+}
+
+function listed(): string[] {
+	return JSON.parse(fs.readFileSync(LIST, "utf8"));
 }
 
 function postTitle(slug: string) {
@@ -57,15 +62,19 @@ const cards = [
 	...Object.keys(CARD_FRAMES).map((slug) => `frame-${slug}`),
 	"setup-orbits",
 ];
-fs.mkdirSync(OUT, { recursive: true });
-
 for (const slug of slugs.length ? slugs : [...posts, ...cards]) {
 	const svg = await drawing(slug);
 	const views = cards.includes(slug) ? VIEWS.slice(1) : VIEWS;
 	const names = views.map(({ kind }) => chromeContourName(slug, svg, kind));
+	const current = listed().filter(
+		(file) =>
+			!file.startsWith(`chrome-contour/${slug}.`) ||
+			names.includes(file.slice("chrome-contour/".length)),
+	);
+	fs.writeFileSync(LIST, JSON.stringify(current, null, "\t"));
 	for (const [i, view] of views.entries()) {
-		const target = path.join(OUT, names[i]);
-		if (fs.existsSync(target) && !force) {
+		const address = `chrome-contour/${names[i]}`;
+		if (current.includes(address) && !force) {
 			console.log(`${names[i]}: up to date`);
 			continue;
 		}
@@ -73,6 +82,7 @@ for (const slug of slugs.length ? slugs : [...posts, ...cards]) {
 		try {
 			const mark = path.join(tmp, "mark.svg");
 			const png = path.join(tmp, "out.png");
+			const target = path.join(tmp, names[i]);
 			fs.writeFileSync(mark, svg);
 			run(BLENDER, [
 				"-b",
@@ -94,14 +104,11 @@ for (const slug of slugs.length ? slugs : [...posts, ...cards]) {
 			} else {
 				await sharp(png).webp({ quality: 84, alphaQuality: 90 }).toFile(target);
 			}
+			run("bun", [PUSH, "--replace", address, target]);
 			console.log(`${names[i]}: rendered`);
 		} finally {
 			fs.rmSync(tmp, { recursive: true, force: true });
 		}
 	}
-	for (const old of fs.readdirSync(OUT)) {
-		if (old.startsWith(`${slug}.`) && !names.includes(old)) {
-			fs.rmSync(path.join(OUT, old));
-		}
-	}
 }
+run("bunx", ["biome", "format", "--write", LIST]);

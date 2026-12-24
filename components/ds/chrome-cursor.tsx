@@ -1,5 +1,6 @@
 "use client";
 
+import { siteMedia } from "@/lib/site-media";
 import { useEffect, useRef, useState } from "react";
 
 const PREFERENCE =
@@ -103,7 +104,7 @@ export function ChromeCursor() {
 	return (
 		<div ref={layer} aria-hidden="true" className="chrome-cursor" hidden>
 			<span>
-				<img alt="" draggable={false} src="/chrome-cursor.webp" />
+				<img alt="" draggable={false} src={siteMedia("/chrome-cursor.webp")} />
 			</span>
 		</div>
 	);

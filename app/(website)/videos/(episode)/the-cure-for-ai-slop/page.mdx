@@ -6,6 +6,7 @@ import {
 import { EpisodeChapters } from "@/components/blocks/episode-chapters";
 import { VideoObjectJsonLd } from "@/components/seo/json-ld";
 import { createEpisodeMetadata } from "@/lib/seo";
+import { siteMedia } from "@/lib/site-media";
 
 export const meta = {
 	episode: 1,
@@ -23,7 +24,7 @@ export const meta = {
 	socialDescription:
 		"You banned the em dash. You kept the slop. Testing a 1986 aerospace writing standard against AI slop, with the skill, linter, and data published.",
 	tags: ["ai", "writing", "claim test", "agent skills"],
-	thumbnail: "/videos/the-cure-for-ai-slop/thumbnail.jpg",
+	thumbnail: siteMedia("/videos/the-cure-for-ai-slop/thumbnail.jpg"),
 	thumbnailAlt:
 		"Episode title card: the cure for AI slop is a 1986 aircraft manual",
 	chapters: [

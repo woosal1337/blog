@@ -95,7 +95,7 @@ Must fail: `/lab/no-such-work` answers with 404.
 ### cards
 
 1. Open each address in `/sitemap.xml`. Each one names a share picture.
-2. Each share picture loads as an image that is at least 1200 px wide and smaller than 600 KB.
+2. Each share picture loads as an image that is at least 1200 px wide and smaller than 600 KB. A share picture is on the site or on the media host.
 
 Must fail: a page with no share picture stops the walk.
 
@@ -131,7 +131,7 @@ Must fail: with reduced motion, the page holds no chrome cursor.
 
 ### addresses
 
-1. Request each old address in `public/_redirects`. Each one answers with its status and its new address.
+1. Request each old address in `public/_redirects`. Each one answers with its status and its new address. The old address of a picture leads to the media host, and the picture answers there.
 2. Request each address in `/sitemap.xml`. Each one answers with 200.
 
 Must fail: a redirect to a page that does not exist stops the walk.

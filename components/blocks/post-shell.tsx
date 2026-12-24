@@ -6,6 +6,7 @@ import { PostStamp } from "@/components/blocks/post-stamp";
 import { PostToc } from "@/components/blocks/post-toc";
 import { PostTopBar } from "@/components/blocks/post-top-bar";
 import { ReadingProgress } from "@/components/blocks/reading-progress";
+import { contourLogoMarkup } from "@/lib/contour-logo";
 
 type PostShellProps = {
 	base: "/blog" | "/lab";
@@ -15,7 +16,7 @@ type PostShellProps = {
 	children: React.ReactNode;
 };
 
-export function PostShell({
+export async function PostShell({
 	base,
 	back,
 	items,
@@ -36,7 +37,7 @@ export function PostShell({
 					<article className="w-full min-w-0">
 						{children}
 						<div className="mt-20 flex justify-center">
-							<PostStamp entries={stamps} />
+							<PostStamp entries={stamps} logo={await contourLogoMarkup()} />
 						</div>
 					</article>
 				</div>

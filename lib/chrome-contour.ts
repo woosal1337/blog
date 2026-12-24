@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
 import { orbitSvg } from "@/components/blocks/setup-orbit";
+import files from "@/data/site-media.json";
 import { contourFrame } from "./contour-frame";
+import { siteMedia } from "./site-media";
+import { fetchMedia } from "./works-media";
 
 export function chromeContourName(slug: string, svg: string, kind = "png") {
 	const lines = [...svg.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]);
@@ -13,18 +14,18 @@ export function chromeContourName(slug: string, svg: string, kind = "png") {
 }
 
 function readRender(slug: string, svg: string, kind?: string) {
-	const name = chromeContourName(slug, svg, kind);
-	const file = path.join(process.cwd(), "public", "chrome-contour", name);
-	if (!fs.existsSync(file)) {
+	const file = `chrome-contour/${chromeContourName(slug, svg, kind)}`;
+	if (!files.includes(file)) {
 		throw new Error(
-			`public/chrome-contour/${name} is missing. Run: bun tools/chrome-contour/render.ts ${slug}`,
+			`The site media has no ${file}. Run: bun tools/chrome-contour/render.ts ${slug}`,
 		);
 	}
-	return fs.readFileSync(file);
+	return fetchMedia(siteMedia(file));
 }
 
-export function chromeContourSrc(slug: string, svg: string) {
-	return `data:image/png;base64,${readRender(slug, svg).toString("base64")}`;
+export async function chromeContourSrc(slug: string, svg: string) {
+	const render = await readRender(slug, svg);
+	return `data:image/png;base64,${render.toString("base64")}`;
 }
 
 export function chromeContourCloseUp(slug: string, svg: string) {

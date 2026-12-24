@@ -1,5 +1,6 @@
 import { getAllSlugs, getPostMeta } from "@/lib/blog";
 import { generateContour } from "@/lib/contour";
+import { siteMedia } from "@/lib/site-media";
 
 export const runtime = "nodejs";
 export const dynamic = "force-static";
@@ -15,7 +16,10 @@ export async function GET(
 	const { slug } = await params;
 	const post = await getPostMeta(slug);
 	if (!post) {
-		return Response.redirect(new URL("/favicon.png?v=11", request.url), 307);
+		return Response.redirect(
+			new URL(`${siteMedia("/favicon.png")}?v=11`, request.url),
+			307,
+		);
 	}
 
 	const svg = await generateContour(post.title, "#f5f5f5", {

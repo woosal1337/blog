@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
-import { join } from "node:path";
 import sharp from "sharp";
 
-const { data, info } = await sharp(
-	join(__dirname, "../../public/chrome-cursor.webp"),
-)
+async function sprite(file?: string) {
+	if (file) return file;
+	const url = `${process.env.WORKS_MEDIA_URL ?? "https://works-media.chele.bi"}/site/chrome-cursor.webp`;
+	const response = await fetch(url);
+	assert.ok(response.ok, `${url} answers with ${response.status}.`);
+	return Buffer.from(await response.arrayBuffer());
+}
+
+const { data, info } = await sharp(await sprite(process.argv[2]))
 	.raw()
 	.toBuffer({ resolveWithObject: true });
 

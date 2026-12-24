@@ -1,4 +1,7 @@
+import { spawnSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { deflateSync } from "node:zlib";
 
 const size = 128;
@@ -49,5 +52,13 @@ const png = Buffer.concat([
 	chunk("IDAT", deflateSync(pixels, { level: 9 })),
 	chunk("IEND", Buffer.alloc(0)),
 ]);
-writeFileSync(new URL("../public/grain.png", import.meta.url), png);
+const file = join(tmpdir(), "grain.png");
+writeFileSync(file, png);
 console.log(`Grain texture: ${size} × ${size}, ${png.length} bytes.`);
+process.exit(
+	spawnSync(
+		"bun",
+		[join(__dirname, "site-media/push.ts"), "--replace", "grain.png", file],
+		{ stdio: "inherit" },
+	).status ?? 1,
+);

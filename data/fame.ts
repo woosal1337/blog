@@ -1,3 +1,5 @@
+import { siteMedia } from "@/lib/site-media";
+
 type FameLink = {
 	label: string;
 	href: string;
@@ -30,7 +32,7 @@ export const fame: FamePerson[] = [
 		slug: "paul-graham",
 		name: "Paul Graham",
 		role: "Programmer and essayist",
-		portrait: "/wall/paul-graham.jpg",
+		portrait: siteMedia("/wall/paul-graham.jpg"),
 		portraitAlt: "Paul Graham at a desk, photographed by Gabor Cselle in 2007",
 		portraitPosition: "18% center",
 		credit: {
@@ -53,7 +55,7 @@ export const fame: FamePerson[] = [
 		slug: "george-hotz",
 		name: "George Hotz",
 		role: "Hacker",
-		portrait: "/wall/george-hotz.jpg",
+		portrait: siteMedia("/wall/george-hotz.jpg"),
 		portraitAlt:
 			"George Hotz on stage at TechCrunch Disrupt in 2016, photographed by Steve Jennings",
 		portraitPosition: "45% center",
@@ -77,7 +79,7 @@ export const fame: FamePerson[] = [
 		slug: "lex-fridman",
 		name: "Lex Fridman",
 		role: "Podcaster and researcher",
-		portrait: "/wall/lex-fridman.jpg",
+		portrait: siteMedia("/wall/lex-fridman.jpg"),
 		portraitAlt: "Lex Fridman teaching at MIT in 2018",
 		portraitPosition: "center 20%",
 		credit: {
@@ -100,7 +102,7 @@ export const fame: FamePerson[] = [
 		slug: "seth-godin",
 		name: "Seth Godin",
 		role: "Writer",
-		portrait: "/wall/seth-godin.jpg",
+		portrait: siteMedia("/wall/seth-godin.jpg"),
 		portraitAlt: "Seth Godin, photographed by Joi Ito in 2009",
 		portraitPosition: "center 16%",
 		credit: {
@@ -123,7 +125,7 @@ export const fame: FamePerson[] = [
 		slug: "robert-greene",
 		name: "Robert Greene",
 		role: "Writer",
-		portrait: "/wall/robert-greene.jpg",
+		portrait: siteMedia("/wall/robert-greene.jpg"),
 		portraitAlt: "Robert Greene, from his 2012 author photograph",
 		portraitPosition: "center 22%",
 		credit: {
@@ -147,7 +149,7 @@ export const fame: FamePerson[] = [
 		slug: "stephen-king",
 		name: "Stephen King",
 		role: "Writer",
-		portrait: "/wall/stephen-king.jpg",
+		portrait: siteMedia("/wall/stephen-king.jpg"),
 		portraitAlt: "Stephen King in 1984, photographed by Bernard Gotfryd",
 		portraitPosition: "center 20%",
 		credit: {
@@ -174,7 +176,7 @@ export const fame: FamePerson[] = [
 		slug: "nikola-tesla",
 		name: "Nikola Tesla",
 		role: "Inventor",
-		portrait: "/wall/nikola-tesla.jpg",
+		portrait: siteMedia("/wall/nikola-tesla.jpg"),
 		portraitAlt: "Nikola Tesla around 1890, from the Nikola Tesla Museum",
 		portraitPosition: "center 22%",
 		credit: {
@@ -200,7 +202,7 @@ export const fame: FamePerson[] = [
 		slug: "alan-turing",
 		name: "Alan Turing",
 		role: "Mathematician",
-		portrait: "/wall/alan-turing.jpg",
+		portrait: siteMedia("/wall/alan-turing.jpg"),
 		portraitAlt: "Alan Turing at sixteen, around 1928",
 		portraitPosition: "center 20%",
 		credit: {
@@ -227,7 +229,7 @@ export const fame: FamePerson[] = [
 		slug: "carl-sagan",
 		name: "Carl Sagan",
 		role: "Astronomer",
-		portrait: "/wall/carl-sagan.jpg",
+		portrait: siteMedia("/wall/carl-sagan.jpg"),
 		portraitAlt: "Carl Sagan standing beside a Viking lander, from NASA/JPL",
 		portraitPosition: "center 25%",
 		cardCrop: { zoom: 1.45, position: "50% 8%" },
@@ -257,7 +259,7 @@ export const fame: FamePerson[] = [
 		slug: "victor-hugo",
 		name: "Victor Hugo",
 		role: "Writer",
-		portrait: "/wall/victor-hugo.jpg",
+		portrait: siteMedia("/wall/victor-hugo.jpg"),
 		portraitAlt: "Victor Hugo around 1884, photographed by Nadar",
 		portraitPosition: "center 20%",
 		credit: {
@@ -283,7 +285,7 @@ export const fame: FamePerson[] = [
 		slug: "fyodor-dostoevsky",
 		name: "Fyodor Dostoevsky",
 		role: "Writer",
-		portrait: "/wall/fyodor-dostoevsky.jpg",
+		portrait: siteMedia("/wall/fyodor-dostoevsky.jpg"),
 		portraitAlt: "Fyodor Dostoevsky in 1876, photographed by Nikolai Dosse",
 		portraitPosition: "center 20%",
 		credit: {
@@ -313,7 +315,7 @@ export const fame: FamePerson[] = [
 		slug: "franz-kafka",
 		name: "Franz Kafka",
 		role: "Writer",
-		portrait: "/wall/franz-kafka.jpg",
+		portrait: siteMedia("/wall/franz-kafka.jpg"),
 		portraitAlt: "Franz Kafka in 1923",
 		portraitPosition: "center 20%",
 		credit: {
@@ -340,7 +342,7 @@ export const fame: FamePerson[] = [
 		slug: "arthur-schopenhauer",
 		name: "Arthur Schopenhauer",
 		role: "Philosopher",
-		portrait: "/wall/arthur-schopenhauer.jpg",
+		portrait: siteMedia("/wall/arthur-schopenhauer.jpg"),
 		portraitAlt: "Arthur Schopenhauer in 1859, photographed by Johann Schäfer",
 		portraitPosition: "center 20%",
 		credit: {
@@ -370,7 +372,7 @@ export const fame: FamePerson[] = [
 		slug: "friedrich-nietzsche",
 		name: "Friedrich Nietzsche",
 		role: "Philosopher",
-		portrait: "/wall/friedrich-nietzsche.jpg",
+		portrait: siteMedia("/wall/friedrich-nietzsche.jpg"),
 		portraitAlt:
 			"Friedrich Nietzsche in 1882, photographed by Gustav-Adolf Schultze",
 		portraitPosition: "center 18%",
@@ -400,7 +402,7 @@ export const fame: FamePerson[] = [
 		slug: "albert-camus",
 		name: "Albert Camus",
 		role: "Writer",
-		portrait: "/wall/albert-camus.jpg",
+		portrait: siteMedia("/wall/albert-camus.jpg"),
 		portraitAlt:
 			"Albert Camus at his desk, photographed by United Press International",
 		portraitPosition: "center 28%",
@@ -431,7 +433,7 @@ export const fame: FamePerson[] = [
 		slug: "plato",
 		name: "Plato",
 		role: "Philosopher",
-		portrait: "/wall/plato.jpg",
+		portrait: siteMedia("/wall/plato.jpg"),
 		portraitAlt:
 			"Roman marble bust of Plato in the Capitoline Museums, photographed by Marie-Lan Nguyen",
 		portraitPosition: "center 40%",
@@ -456,7 +458,7 @@ export const fame: FamePerson[] = [
 		slug: "aristotle",
 		name: "Aristotle",
 		role: "Philosopher",
-		portrait: "/wall/aristotle.jpg",
+		portrait: siteMedia("/wall/aristotle.jpg"),
 		portraitAlt:
 			"Roman marble bust of Aristotle in the Palazzo Altemps, photographed by Marie-Lan Nguyen",
 		portraitPosition: "center 20%",
@@ -487,7 +489,7 @@ export const fame: FamePerson[] = [
 		slug: "marcus-aurelius",
 		name: "Marcus Aurelius",
 		role: "Emperor and philosopher",
-		portrait: "/wall/marcus-aurelius.jpg",
+		portrait: siteMedia("/wall/marcus-aurelius.jpg"),
 		portraitAlt:
 			"Roman marble bust of Marcus Aurelius in the Louvre, photographed by Marie-Lan Nguyen",
 		portraitPosition: "center 15%",
@@ -515,7 +517,7 @@ export const fame: FamePerson[] = [
 		slug: "alexander-the-great",
 		name: "Alexander the Great",
 		role: "King and general",
-		portrait: "/wall/alexander-the-great.jpg",
+		portrait: siteMedia("/wall/alexander-the-great.jpg"),
 		portraitAlt:
 			"Marble head of Alexander the Great from Pergamon in the Istanbul Archaeology Museums, photographed by Marie-Lan Nguyen",
 		portraitPosition: "center 20%",
@@ -546,7 +548,7 @@ export const fame: FamePerson[] = [
 		slug: "sun-tzu",
 		name: "Sun Tzu",
 		role: "Strategist",
-		portrait: "/wall/sun-tzu.jpg",
+		portrait: siteMedia("/wall/sun-tzu.jpg"),
 		portraitAlt:
 			"Bronze statue of Sun Tzu holding a scroll at the Enchoen garden in Yurihama, Japan, photographed by 663highland",
 		portraitPosition: "center 20%",
@@ -571,7 +573,7 @@ export const fame: FamePerson[] = [
 		slug: "niccolo-machiavelli",
 		name: "Niccolò Machiavelli",
 		role: "Diplomat and writer",
-		portrait: "/wall/niccolo-machiavelli.jpg",
+		portrait: siteMedia("/wall/niccolo-machiavelli.jpg"),
 		portraitAlt: "Niccolò Machiavelli, painted by Santi di Tito",
 		portraitPosition: "center 20%",
 		credit: {

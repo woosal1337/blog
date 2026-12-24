@@ -147,10 +147,13 @@ const flows = {
 			const [, picture] =
 				html.match(/property="og:image" content="([^"]+)"/) ?? [];
 			assert.ok(picture, `${path} names a share picture`);
-			pictures.add(new URL(picture).pathname);
+			const { origin, href, pathname } = new URL(picture);
+			pictures.add(origin === hosts[1] ? href : pathname);
 		}
 		for (const path of pictures) {
-			const card = await fetchPath(path);
+			const card = path.startsWith("/")
+				? await fetchPath(path)
+				: await fetch(path);
 			assert.equal(card.status, 200, path);
 			assert.match(card.headers.get("content-type"), /^image\//, path);
 			const bytes = Buffer.from(await card.arrayBuffer());
@@ -252,7 +255,14 @@ const flows = {
 		for (const [from, to, status] of old) {
 			const answer = await fetchPath(from);
 			assert.equal(answer.status, Number(status), from);
-			assert.equal(new URL(answer.headers.get("location"), site).pathname, to);
+			const target = new URL(answer.headers.get("location"), site);
+			if (to.startsWith(hosts[1])) {
+				assert.equal(target.href, to, from);
+				const moved = await fetch(to, { method: "HEAD" });
+				if (moved.status !== 200) broken.push(to);
+				continue;
+			}
+			assert.equal(target.pathname, to);
 			if ((await fetchPath(to)).status !== 200) broken.push(to);
 		}
 		assert.deepEqual(

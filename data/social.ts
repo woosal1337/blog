@@ -1,3 +1,5 @@
+import { siteMedia } from "@/lib/site-media";
+
 export type SocialPlatform =
 	| "youtube"
 	| "x"
@@ -58,12 +60,12 @@ export const INSTAGRAM_FEED: SocialFeed = {
 	href: "https://www.instagram.com/woosal1337/",
 	items: [],
 	gallery: [
-		"/social/ig-1.jpg",
-		"/social/ig-2.jpg",
-		"/social/ig-3.jpg",
-		"/social/ig-4.jpg",
-		"/social/ig-5.jpg",
-		"/social/ig-6.jpg",
+		siteMedia("/social/ig-1.jpg"),
+		siteMedia("/social/ig-2.jpg"),
+		siteMedia("/social/ig-3.jpg"),
+		siteMedia("/social/ig-4.jpg"),
+		siteMedia("/social/ig-5.jpg"),
+		siteMedia("/social/ig-6.jpg"),
 	],
 };
 

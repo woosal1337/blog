@@ -1,3 +1,5 @@
+import { spawnSync } from "node:child_process";
+import os from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { reflect } from "../../lib/contour-surface";
@@ -78,6 +80,13 @@ for (const [row, path] of shapes.entries()) {
 const sprite = sharp(pixels, {
 	raw: { width: width * frames, height: width * 2, channels: 4 },
 }).resize(size * 2 * frames, size * 4);
-await sprite
-	.webp({ quality: 87, effort: 6 })
-	.toFile(join(__dirname, "../../public/chrome-cursor.webp"));
+const file = join(os.tmpdir(), "chrome-cursor.webp");
+await sprite.webp({ quality: 87, effort: 6 }).toFile(file);
+const bun = (script: string, ...args: string[]) =>
+	spawnSync("bun", [join(__dirname, script), ...args], { stdio: "inherit" })
+		.status ?? 1;
+const checked = bun("check-cursor.ts", file);
+process.exit(
+	checked ||
+		bun("../site-media/push.ts", "--replace", "chrome-cursor.webp", file),
+);

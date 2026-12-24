@@ -26,14 +26,6 @@ function loadForge() {
 	return forge;
 }
 
-let logo: Promise<string> | null = null;
-function loadLogoSvg() {
-	logo ??= fetch("/contour-logo/contour-logo-white.svg")
-		.then((r) => (r.ok ? r.text() : ""))
-		.catch(() => "");
-	return logo;
-}
-
 function inlineLogoImages(clone: SVGSVGElement, logoSvg: string) {
 	if (!logoSvg) return;
 	const doc = new DOMParser().parseFromString(logoSvg, "image/svg+xml");
@@ -45,7 +37,7 @@ function inlineLogoImages(clone: SVGSVGElement, logoSvg: string) {
 		'stroke="currentColor"',
 	);
 	for (const img of Array.from(clone.querySelectorAll("image"))) {
-		if (!img.getAttribute("href")?.startsWith("/contour-logo/")) continue;
+		if (!img.getAttribute("href")?.includes("/contour-logo/")) continue;
 		const x = Number(img.getAttribute("x") ?? 0);
 		const y = Number(img.getAttribute("y") ?? 0);
 		const w = Number(img.getAttribute("width") ?? vbw) || vbw;
@@ -121,9 +113,11 @@ function makeCanvasTransparent(host: HTMLElement): boolean {
 
 export function StickerStamp({
 	tilt,
+	logo,
 	children,
 }: {
 	tilt: number;
+	logo: string;
 	children: React.ReactNode;
 }) {
 	const boxRef = React.useRef<HTMLDivElement>(null);
@@ -153,11 +147,11 @@ export function StickerStamp({
 			const svg = boxRef.current?.querySelector("svg");
 			if (!svg || !host) return;
 			try {
-				const [mod, logoSvg] = await Promise.all([loadForge(), loadLogoSvg()]);
+				const mod = await loadForge();
 				if (cancelled) return;
 				const theme = resolvedTheme === "light" ? THEMES.light : THEMES.dark;
 				const ink = getComputedStyle(svg).color;
-				const markup = toStickerMarkup(svg, ink, theme.paper, logoSvg);
+				const markup = toStickerMarkup(svg, ink, theme.paper, logo);
 				host.addEventListener("peelend", onPeelEnd);
 				instance = await mod.createSticker(host, {
 					source: { type: "svg", svg: markup },
@@ -191,7 +185,7 @@ export function StickerStamp({
 			instance?.destroy();
 			setLive(false);
 		};
-	}, [resolvedTheme, tilt]);
+	}, [resolvedTheme, tilt, logo]);
 
 	return (
 		<div className="relative">

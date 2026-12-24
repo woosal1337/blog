@@ -8,6 +8,7 @@ import { Tag } from "@/components/ds/tag";
 import { ProfilePageJsonLd } from "@/components/seo/json-ld";
 import { formatTag } from "@/lib/blog-utils";
 import { createPageMetadata, pageCard } from "@/lib/seo";
+import { siteMedia } from "@/lib/site-media";
 import {
 	awards,
 	cn,
@@ -213,7 +214,7 @@ export default function AboutPage() {
 								href={fellowship.url}
 								iconSrc={
 									fellowship.org === "Türkiye Girişimcilik Vakfı"
-										? "/icons/girisimcilik-vakfi.png"
+										? siteMedia("/icons/girisimcilik-vakfi.png")
 										: undefined
 								}
 								iconClassName={
@@ -238,7 +239,7 @@ export default function AboutPage() {
 								href={award.url}
 								iconSrc={
 									award.name === "Teknofest"
-										? "/icons/teknofest.png"
+										? siteMedia("/icons/teknofest.png")
 										: undefined
 								}
 								title={`${award.name} · ${award.place}`}

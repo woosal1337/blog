@@ -10,6 +10,7 @@ import {
 	postPreviewUrl,
 	videoPreviewUrl,
 } from "@/lib/seo";
+import { siteMedia } from "@/lib/site-media";
 import type {
 	VideoEpisodeFrontmatter,
 	VideoEpisodeMeta,
@@ -33,7 +34,7 @@ const person = {
 	"@id": PERSON_ID,
 	name: SITE_NAME,
 	url: absoluteUrl("/about"),
-	image: absoluteUrl("/avatar.png"),
+	image: absoluteUrl(siteMedia("/avatar.png")),
 	jobTitle: "AI Engineer",
 	sameAs: PERSON_SAME_AS,
 };

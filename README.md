@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/contour-logo/contour-logo-white.svg">
-    <img src="public/contour-logo/contour-logo-black.svg" width="128" alt="chele.bi">
+    <source media="(prefers-color-scheme: dark)" srcset="https://works-media.chele.bi/site/contour-logo/contour-logo-white.svg">
+    <img src="https://works-media.chele.bi/site/contour-logo/contour-logo-black.svg" width="128" alt="chele.bi">
   </picture>
 </p>
 

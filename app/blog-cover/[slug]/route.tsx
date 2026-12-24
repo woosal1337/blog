@@ -19,7 +19,7 @@ export async function GET(
 	const title = post?.title ?? slug;
 
 	const svg = await generateContour(title, "#f5f5f5");
-	const dataUri = chromeContourSrc(slug, svg);
+	const dataUri = await chromeContourSrc(slug, svg);
 
 	return new ImageResponse(
 		<div

@@ -7,6 +7,7 @@ import { BackButton } from "@/components/ds/back-button";
 import { Reveal } from "@/components/ds/reveal";
 import { Section, Shell } from "@/components/ds/shell";
 import { createPageMetadata, pageCard } from "@/lib/seo";
+import { siteMedia } from "@/lib/site-media";
 import { Computer } from "lucide-react";
 import Image from "next/image";
 
@@ -204,7 +205,7 @@ const AGENTS: SetupItem[] = [
 		name: "Rex",
 		desc: "The terminal I work in. A server keeps every session, tab and pane, so a restart brings back the full history, and the agents open tabs and read panes through its CLI.",
 		href: "https://www.superlogical.com/rex",
-		image: "/icons/rex.png",
+		image: siteMedia("/icons/rex.png"),
 	},
 ];
 

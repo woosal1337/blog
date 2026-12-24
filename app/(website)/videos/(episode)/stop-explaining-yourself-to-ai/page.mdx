@@ -6,6 +6,7 @@ import {
 import { EpisodeChapters } from "@/components/blocks/episode-chapters";
 import { VideoObjectJsonLd } from "@/components/seo/json-ld";
 import { createEpisodeMetadata } from "@/lib/seo";
+import { siteMedia } from "@/lib/site-media";
 
 export const meta = {
 	episode: 2,
@@ -23,7 +24,7 @@ export const meta = {
 	socialDescription:
 		"The app remembers. You still explain yourself every morning. Here is the other half: records an agent can find, check, and update, with the templates and a worked example published.",
 	tags: ["ai", "agents", "memory", "obsidian", "workflow"],
-	thumbnail: "/videos/stop-explaining-yourself-to-ai/thumbnail.jpg",
+	thumbnail: siteMedia("/videos/stop-explaining-yourself-to-ai/thumbnail.jpg"),
 	thumbnailAlt: "Episode title card: stop explaining yourself to AI",
 	chapters: [
 		{ time: "0:00", title: "We've already talked about this" },

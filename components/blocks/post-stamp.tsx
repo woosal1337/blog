@@ -41,7 +41,10 @@ function assignStamps(slugs: string[]): Map<string, number> {
 
 type Entry = { slug: string; date: string };
 
-export function PostStamp({ entries }: { entries: Entry[] }) {
+export function PostStamp({
+	entries,
+	logo,
+}: { entries: Entry[]; logo: string }) {
 	const pathname = usePathname();
 	const slug = pathname.split("/").filter(Boolean).pop();
 	const entry = entries.find((e) => e.slug === slug);
@@ -82,7 +85,7 @@ export function PostStamp({ entries }: { entries: Entry[] }) {
 	const rotate = (h % 15) - 7;
 
 	return (
-		<StickerStamp tilt={rotate}>
+		<StickerStamp tilt={rotate} logo={logo}>
 			<div aria-hidden="true" className="text-ink-soft">
 				{variants[pick]}
 			</div>

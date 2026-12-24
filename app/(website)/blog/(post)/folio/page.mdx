@@ -1,4 +1,5 @@
 import { createPostMetadata } from "@/lib/seo";
+import { siteMedia } from "@/lib/site-media";
 
 export const meta = {
 	title: "Folio - who said what",
@@ -177,7 +178,7 @@ brew install --cask folio
 
 Or grab the notarized DMG from the releases page. The repo doubles as its own [Homebrew](https://docs.brew.sh/) tap, so `brew upgrade --cask folio` tracks new versions.
 
-Site. <IconLink href="https://folio.chele.bi" iconSrc="/folio-logo.png">folio.chele.bi</IconLink>
+Site. <IconLink href="https://folio.chele.bi" iconSrc={siteMedia("/folio-logo.png")}>folio.chele.bi</IconLink>
 
 Repo. [github.com/woosal1337/folio](https://github.com/woosal1337/folio)
 

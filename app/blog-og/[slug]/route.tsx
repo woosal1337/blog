@@ -21,7 +21,7 @@ export async function GET(
 		site: "chele.bi/blog",
 		title: post.title,
 		detail: formatPostDate(post.date),
-		art: chromeContourCloseUp(
+		art: await chromeContourCloseUp(
 			slug,
 			await generateContour(post.title, "#f5f5f5"),
 		),

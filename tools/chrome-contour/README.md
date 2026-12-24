@@ -12,7 +12,7 @@ bun tools/chrome-contour/render.ts the-post-slug
 
 - Without a slug, the command renders each post and each frame that has no up-to-date file.
 - `--force` renders again when a PNG is up to date.
-- The command makes two files in `public/chrome-contour/`, both with a transparent ground. `<slug>.<hash>.png` is the whole mark for the cover: 480 px, about 110 KB after oxipng. `<slug>.<hash>.card.webp` is a close view for the share card: 1200 by 628 px, about 160 KB.
+- The command makes two files and uploads them to the site media, as `chrome-contour/<name>`. Both have a transparent ground. The upload needs `rclone` with the remote `r2`, as `tools/site-media/README.md` says. `<slug>.<hash>.png` is the whole mark for the cover: 480 px, about 110 KB after oxipng. `<slug>.<hash>.card.webp` is a close view for the share card: 1200 by 628 px, about 160 KB.
 
 The hash comes from the contour lines of the title. A changed title thus needs a new render.
 
@@ -36,17 +36,17 @@ bun tools/chrome-contour/render.ts frame-the-person-slug
 
 ## The build check
 
-`app/blog-cover/[slug]/route.tsx` reads the PNG, `app/blog-og/[slug]/route.tsx` reads the close view, and `app/page-og/[slug]/route.tsx` reads the frames, all through `lib/chrome-contour.ts`. If a file is missing or has an old hash, `bun run build` stops with the command that makes it.
+`app/blog-cover/[slug]/route.tsx` reads the PNG, `app/blog-og/[slug]/route.tsx` reads the close view, and `app/page-og/[slug]/route.tsx` reads the frames, all through `lib/chrome-contour.ts`. The build downloads them from the site media. If `data/site-media.json` does not list a file, or lists an old hash, `bun run build` stops with the command that makes it.
 
 ## The other chrome files
 
-`render.py` also made these files. Each command starts with `Blender -b --factory-startup -P tools/chrome-contour/render.py --`.
+`render.py` also made these files of the site media. Each command starts with `Blender -b --factory-startup -P tools/chrome-contour/render.py --`. Download `contour-logo/contour-logo-white.svg` from the site media first, and upload the result with `tools/site-media/push.ts`.
 
 | File | Arguments | After the render |
 | --- | --- | --- |
-| `public/contour-logo/contour-logo-chrome.png` (footer, 404) | `OUT.png 480 128 tools/chrome-contour/env.jpg public/contour-logo/contour-logo-white.svg` | oxipng |
-| `public/contour-logo/contour-logo-chrome-large.webp` (404 background) | `OUT.png 2048 128 tools/chrome-contour/env.jpg public/contour-logo/contour-logo-white.svg` | `cwebp -q 78 -alpha_q 90` |
-| `public/avatar.png` (JSON-LD) | `OUT.png 1024 256 tools/chrome-contour/env.jpg public/contour-logo/contour-logo-white.svg` | put on `#101010`, oxipng |
+| `contour-logo/contour-logo-chrome.png` (footer, 404) | `OUT.png 480 128 tools/chrome-contour/env.jpg contour-logo-white.svg` | oxipng |
+| `contour-logo/contour-logo-chrome-large.webp` (404 background) | `OUT.png 2048 128 tools/chrome-contour/env.jpg contour-logo-white.svg` | `cwebp -q 78 -alpha_q 90` |
+| `avatar.png` (JSON-LD) | `OUT.png 1024 256 tools/chrome-contour/env.jpg contour-logo-white.svg` | put on `#101010`, oxipng |
 
 The flat SVG marks stay in use for small sizes and for all other places.
 
@@ -91,7 +91,7 @@ The mesh uses even angle steps, so the grid stays fine where the surface turns a
 
 ## Liquid chrome cursor
 
-Run `bun tools/chrome-contour/render-cursor.ts` to rebuild `public/chrome-cursor.webp`. Run `bun tools/chrome-contour/check-cursor.ts` to check the file.
+Run `bun tools/chrome-contour/render-cursor.ts` to rebuild `chrome-cursor.webp`. The command checks the new file first and uploads it to the site media only after the check passes. Run `bun tools/chrome-contour/check-cursor.ts` to check the file on the media host, or give it a file path.
 
 Each row has 64 frames. The first row holds the arrow. The second holds the hand. Each frame measures 56 by 56 pixels. The browser draws it at half size. If you change a shape, check its tip against the offsets in `app/globals.css`.
 

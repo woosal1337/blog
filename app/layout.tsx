@@ -16,6 +16,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { siteMedia } from "@/lib/site-media";
 
 export const viewport: Viewport = {
 	width: "device-width",
@@ -43,9 +44,19 @@ export const metadata: Metadata = {
 		telephone: false,
 	},
 	icons: {
-		icon: [{ url: "/favicon.png?v=11", sizes: "96x96", type: "image/png" }],
+		icon: [
+			{
+				url: `${siteMedia("/favicon.png")}?v=11`,
+				sizes: "96x96",
+				type: "image/png",
+			},
+		],
 		apple: [
-			{ url: "/apple-touch-icon.png?v=9", sizes: "180x180", type: "image/png" },
+			{
+				url: `${siteMedia("/apple-touch-icon.png")}?v=9`,
+				sizes: "180x180",
+				type: "image/png",
+			},
 		],
 	},
 	openGraph: {
@@ -106,7 +117,7 @@ export default function RootLayout({
 				<div
 					aria-hidden="true"
 					className="pointer-events-none fixed inset-0 z-[100] opacity-[0.06]"
-					style={{ backgroundImage: "url(/grain.png)" }}
+					style={{ backgroundImage: `url(${siteMedia("/grain.png")})` }}
 				/>
 				<ThemeProvider
 					attribute="class"

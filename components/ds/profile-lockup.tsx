@@ -1,6 +1,7 @@
 "use client";
 
 import { pointerLean } from "@/lib/pointer-lean";
+import { siteMedia } from "@/lib/site-media";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
@@ -11,7 +12,7 @@ type ProfileLockupProps = {
 	className?: string;
 };
 
-const PICTURE = { src: "/pfp.png", alt: "", width: 40, height: 40 };
+const PICTURE = { src: siteMedia("/pfp.png"), alt: "", width: 40, height: 40 };
 
 const REACH = 36;
 

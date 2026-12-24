@@ -5,6 +5,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import type { FrameWindow } from "./contour-frame";
+import { fetchMedia } from "./works-media";
 
 const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 628;
@@ -42,8 +43,8 @@ type ShareCard = {
 	  }
 );
 
-const load = (picture: Picture) =>
-	sharp(typeof picture === "string" ? path.join(PUBLIC, picture) : picture, {
+const load = async (picture: Picture) =>
+	sharp(typeof picture === "string" ? await fetchMedia(picture) : picture, {
 		density: 300,
 	}).ensureAlpha();
 
@@ -57,7 +58,7 @@ async function artLayer(picture: Picture, long: boolean) {
 		? [300, 32, 52, 76]
 		: [ART_LEFT, 20, 38, 64];
 	const fade = `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}"><linearGradient id="f"><stop offset="${solid}%" stop-opacity="0"/><stop offset="${dim}%" stop-opacity="0.2"/><stop offset="${clear}%"/></linearGradient><rect width="100%" height="100%" fill="url(#f)"/></svg>`;
-	const image = await load(picture)
+	const image = await (await load(picture))
 		.resize(CARD_WIDTH, CARD_HEIGHT)
 		.extract({ left: 0, top: 0, width: CARD_WIDTH - left, height: CARD_HEIGHT })
 		.extend({ left, background: "transparent" })
@@ -94,7 +95,7 @@ async function tilePicture(
 ) {
 	if (tile.logo) {
 		const size = 112;
-		const logo = await load(tile.picture)
+		const logo = await (await load(tile.picture))
 			.trim()
 			.resize(size * 2, size * 2, { fit: "contain", background: "transparent" })
 			.greyscale(grey)
@@ -103,7 +104,7 @@ async function tilePicture(
 		return { src: dataUri(logo), width: size, height: size };
 	}
 	const zoom = tile.zoom ?? 1;
-	const { data, info } = await load(tile.picture)
+	const { data, info } = await (await load(tile.picture))
 		.resize(Math.round(width * zoom), Math.round(height * zoom), {
 			fit: "outside",
 		})

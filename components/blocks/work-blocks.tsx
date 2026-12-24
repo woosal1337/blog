@@ -6,7 +6,7 @@ import { Tag } from "@/components/ds/tag";
 import { cn } from "@/lib/utils";
 import { formatBytes } from "@/lib/video-utils";
 import { WORK_KINDS, type WorkFrontmatter } from "@/lib/works";
-import { workFile, workMedia } from "@/lib/works-media";
+import { fetchMedia, workFile, workMedia } from "@/lib/works-media";
 import {
 	Children,
 	type ReactElement,
@@ -309,8 +309,11 @@ export function ClearSpace({
 	);
 }
 
-export function Misuse({ src }: { src: string }) {
-	const mask = `url(${src}) center / contain no-repeat`;
+export async function Misuse({ src }: { src: string }) {
+	const type = src.endsWith(".svg") ? "svg+xml" : src.split(".").pop();
+	const file = (await fetchMedia(src)).toString("base64");
+	const picture = `url(data:image/${type};base64,${file})`;
+	const mask = "var(--misuse-mark) center / contain no-repeat";
 	const cases: { rule: string; ground?: string; mark: React.CSSProperties }[] =
 		[
 			{ rule: "Do not stretch it", mark: { transform: "scaleX(1.4)" } },
@@ -341,7 +344,10 @@ export function Misuse({ src }: { src: string }) {
 			},
 		];
 	return (
-		<ul className="my-8 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4">
+		<ul
+			className="my-8 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4"
+			style={{ "--misuse-mark": picture } as React.CSSProperties}
+		>
 			{cases.map(({ rule, ground = "#0a0a0a", mark }) => (
 				<li key={rule}>
 					<div

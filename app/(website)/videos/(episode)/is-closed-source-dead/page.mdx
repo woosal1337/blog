@@ -5,6 +5,7 @@ import {
 import { EpisodeChapters } from "@/components/blocks/episode-chapters";
 import { VideoObjectJsonLd } from "@/components/seo/json-ld";
 import { createEpisodeMetadata } from "@/lib/seo";
+import { siteMedia } from "@/lib/site-media";
 
 export const meta = {
 	episode: 9,
@@ -22,7 +23,7 @@ export const meta = {
 	socialDescription:
 		"Reading closed software got cheap. Building a first rival got cheap. Finishing did not. Every source is published.",
 	tags: ["ai", "agents", "reverse-engineering", "open-source", "adobe"],
-	thumbnail: "/videos/is-closed-source-dead/thumbnail.jpg",
+	thumbnail: siteMedia("/videos/is-closed-source-dead/thumbnail.jpg"),
 	thumbnailAlt: "Episode title card: is closed source dead?",
 	chapters: [
 		{ time: "0:00", title: "Closed source is dead" },

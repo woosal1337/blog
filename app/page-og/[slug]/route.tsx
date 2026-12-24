@@ -38,7 +38,7 @@ const PAGES: Record<string, () => Promise<Response>> = {
 			detail: "essays on ai agents",
 			tiles: await Promise.all(
 				posts.map(async ({ slug, title }) => ({
-					picture: chromeContourCloseUp(
+					picture: await chromeContourCloseUp(
 						slug,
 						await generateContour(title, "#f5f5f5"),
 					),
@@ -107,7 +107,7 @@ const PAGES: Record<string, () => Promise<Response>> = {
 			site: "chele.bi",
 			title: "setup",
 			detail: "the machines and tools i use",
-			art: chromeOrbits(),
+			art: await chromeOrbits(),
 		}),
 	...Object.fromEntries(
 		fame.map((person) => [

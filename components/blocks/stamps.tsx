@@ -1,3 +1,5 @@
+import { siteMedia } from "@/lib/site-media";
+
 function Rough({
 	id,
 	seed = 7,
@@ -59,7 +61,7 @@ export function StampPassport({ className }: { className?: string }) {
 					</textPath>
 				</text>
 				<image
-					href="/contour-logo/contour-logo-white.svg"
+					href={siteMedia("/contour-logo/contour-logo-white.svg")}
 					x="64"
 					y="64"
 					width="72"
@@ -108,7 +110,7 @@ export function StampCheckpoint({
 					</tspan>
 				</text>
 				<image
-					href="/contour-logo/contour-logo-white.svg"
+					href={siteMedia("/contour-logo/contour-logo-white.svg")}
 					x="98"
 					y="92"
 					width="44"
@@ -190,7 +192,7 @@ export function StampEntry({
 					strokeWidth="2"
 				/>
 				<image
-					href="/contour-logo/contour-logo-white.svg"
+					href={siteMedia("/contour-logo/contour-logo-white.svg")}
 					x="18"
 					y="34"
 					width="52"

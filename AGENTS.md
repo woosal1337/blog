@@ -31,6 +31,7 @@ The package manager is Bun. The runtime needs Node 20 or later, and the checks n
 - `app/(website)/` is the main route group: home, about, blog, lab, projects, setup, stamps, videos, and wall. Its layout sets the site metadata.
 - `app/(website)/videos/` holds the YouTube episodes. Each episode is `(episode)/<slug>/page.mdx` with an exported `meta`: the video ID, the chapters, the sources, and the kit. `lib/videos.ts` finds the episodes as `lib/blog.ts` finds the posts. `[slug]/kit/[...file]` renders the files of `videos/<dir>/` as pages at build time, through `next-mdx-remote`. Keep `videos/` as the single source of the kits.
 - `app/(website)/lab/` holds art, images, designs, brand guides, and research. Each work is `(work)/<slug>/page.mdx` with an exported `meta`. `lib/works.ts` finds the works. The media is in Cloudflare R2, not in Git. Read `tools/works/README.md` before you add a work.
+- The pictures of the site are in Cloudflare R2, not in Git. `siteMedia()` in `lib/site-media.ts` gives the address of a picture, and `data/site-media.json` lists each one. Read `tools/site-media/README.md` before you add a picture.
 - `components/ds/` holds the design-system primitives. Use these before you make a new component.
 - `components/blocks/` holds the blocks of one domain, such as the post header and the stamps.
 - `components/ui/` holds the shadcn/ui primitives on Radix. `components.json` configures them.

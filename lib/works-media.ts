@@ -70,11 +70,14 @@ async function download(url: string, tries = 4): Promise<Buffer> {
 	}
 }
 
-export async function fetchWorkMedia(key: string): Promise<Buffer> {
-	const { src } = workMedia(key);
+export async function fetchMedia(url: string): Promise<Buffer> {
 	return download(
 		process.env.WORKS_MEDIA_URL
-			? src
-			: src.replace(BASE, "http://127.0.0.1:3061"),
+			? url
+			: url.replace(BASE, "http://127.0.0.1:3061"),
 	);
+}
+
+export async function fetchWorkMedia(key: string): Promise<Buffer> {
+	return fetchMedia(workMedia(key).src);
 }

@@ -1,5 +1,6 @@
 import { outboundProps } from "@/lib/analytics";
 import { postIconSrc } from "@/lib/blog-utils";
+import { siteMedia } from "@/lib/site-media";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import type * as React from "react";
@@ -7,8 +8,8 @@ import type * as React from "react";
 const ICON = "mr-[0.32em] inline-block h-[0.95em] w-[0.95em] align-[-0.12em]";
 
 const BLOG_ICON_OVERRIDES: Record<string, string> = {
-	elliptic: "/elliptic-logo.png",
-	folio: "/folio-logo.png",
+	elliptic: siteMedia("/elliptic-logo.png"),
+	folio: siteMedia("/folio-logo.png"),
 };
 
 export function blogIconSrc(href: string): string | null {

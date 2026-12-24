@@ -1,11 +1,14 @@
+import fs from "node:fs";
 import createMDX from "@next/mdx";
 import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
 import { rehypePrettyCodeOptions } from "./lib/mdx-options.mjs";
 
 const staticExport = process.env.STATIC_EXPORT === "1";
+const mediaUrl = process.env.WORKS_MEDIA_URL;
+const siteMedia = JSON.parse(fs.readFileSync("data/site-media.json", "utf8"));
 
-if (staticExport && !process.env.WORKS_MEDIA_URL) {
+if (staticExport && !mediaUrl) {
 	throw new Error(
 		"WORKS_MEDIA_URL is not set. The public site needs the public address of the works media.",
 	);
@@ -16,6 +19,7 @@ const nextConfig = {
 	distDir: process.env.NEXT_DIST_DIR || ".next",
 	pageExtensions: ["mdx", "ts", "tsx"],
 	reactStrictMode: false,
+	...(mediaUrl && { env: { WORKS_MEDIA_URL: mediaUrl } }),
 	async redirects() {
 		return [
 			{ source: "/gallery", destination: "/wall", permanent: true },
@@ -38,10 +42,15 @@ const nextConfig = {
 				destination: `/videos/the-cure-for-ai-slop/kit/${to}`,
 				permanent: true,
 			})),
+			...siteMedia.map((file) => ({
+				source: `/${file}`,
+				destination: `${mediaUrl ?? "/works-media"}/site/${file}`,
+				permanent: true,
+			})),
 		];
 	},
 	async rewrites() {
-		if (process.env.WORKS_MEDIA_URL) return [];
+		if (mediaUrl) return [];
 		return [
 			{
 				source: "/works-media/:path*",
@@ -58,8 +67,7 @@ const nextConfig = {
 		mdxRs: false,
 	},
 	images: {
-		unoptimized: staticExport,
-		minimumCacheTTL: 60 * 60 * 24 * 30,
+		unoptimized: true,
 	},
 };
 

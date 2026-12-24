@@ -17,6 +17,7 @@ import {
 } from "@/components/blocks/work-blocks";
 import { AnimatedContourLogo } from "@/components/ds/animated-contour-logo";
 import { createWorkMetadata } from "@/lib/seo";
+import { siteMedia } from "@/lib/site-media";
 
 export const meta = {
 	title: "Contour, the brand guide",
@@ -54,7 +55,7 @@ Eight circles, bent by four waves, *stacked into a hill.*
 
 <Plate caption="Keep x free on each side. It is two steps between the lines, 11 percent of the width.">
 	<ClearSpace
-		src="/contour-logo/contour-logo-white.svg"
+		src={siteMedia("/contour-logo/contour-logo-white.svg")}
 		size={256}
 		bounds={[45.5, 23.3, 187, 196.3]}
 		space={20.5}
@@ -69,13 +70,13 @@ Eight circles, bent by four waves, *stacked into a hill.*
 
 <Plates cols={3}>
 	<Plate caption="On paper" ground="#101010" ratio="1/1">
-		<img src="/contour-logo/contour-logo-white.svg" alt="White mark on a dark ground" className="absolute inset-0 size-full p-[4%]" />
+		<img src={siteMedia("/contour-logo/contour-logo-white.svg")} alt="White mark on a dark ground" className="absolute inset-0 size-full p-[4%]" />
 	</Plate>
 	<Plate caption="On ink" ground="#f5f5f5" ratio="1/1">
-		<img src="/contour-logo/contour-logo-black.svg" alt="Black mark on a light ground" className="absolute inset-0 size-full p-[4%]" />
+		<img src={siteMedia("/contour-logo/contour-logo-black.svg")} alt="Black mark on a light ground" className="absolute inset-0 size-full p-[4%]" />
 	</Plate>
 	<Plate caption="On cobalt" ground="#3061f6" ratio="1/1">
-		<img src="/contour-logo/contour-logo-white.svg" alt="White mark on a blue ground" className="absolute inset-0 size-full p-[4%]" />
+		<img src={siteMedia("/contour-logo/contour-logo-white.svg")} alt="White mark on a blue ground" className="absolute inset-0 size-full p-[4%]" />
 	</Plate>
 </Plates>
 
@@ -154,7 +155,7 @@ Chrome comes first. *One finish in each picture.*
 
 ## What to avoid
 
-<Misuse src="/contour-logo/contour-logo-white.svg" />
+<Misuse src={siteMedia("/contour-logo/contour-logo-white.svg")} />
 
 ## Files
 
