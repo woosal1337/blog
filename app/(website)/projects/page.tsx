@@ -9,9 +9,9 @@ import { allProjects } from "@/lib/utils";
 export const metadata = createPageMetadata({
 	title: "AI Systems and Open-Source Developer Projects",
 	description:
-		"AI systems, local-first developer tools, agent infrastructure, and open-source software designed and built by ege (e/acc).",
+		"AI systems, local-first developer tools, agent infrastructure, and open-source software designed and built by vusal (e/acc).",
 	socialDescription:
-		"AI systems, local-first developer tools, agent infrastructure, and open-source software built by ege (e/acc).",
+		"AI systems, local-first developer tools, agent infrastructure, and open-source software built by vusal (e/acc).",
 	path: "/projects",
 	image: pageCard("projects", "The logos of the newest projects"),
 });

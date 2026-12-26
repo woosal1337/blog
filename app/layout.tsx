@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	applicationName: SITE_NAME,
 	title: {
-		default: "ege (e/acc) — AI Engineer, Developer, and Researcher",
-		template: "%s · ege (e/acc)",
+		default: "vusal (e/acc) — AI Engineer, Developer, and Researcher",
+		template: "%s · vusal (e/acc)",
 	},
 	description: SITE_DESCRIPTION,
 	alternates: {

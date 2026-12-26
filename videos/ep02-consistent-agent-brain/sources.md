@@ -19,7 +19,7 @@ Check the relevant product page when you set up your agent. Product behavior can
 | [Codex memories](https://learn.chatgpt.com/docs/customization/memories) | Local memory controls. |
 | [Obsidian pricing](https://obsidian.md/pricing) | The app and optional services. |
 | [Obsidian sync](https://obsidian.md/help/sync-notes) | Device setup. |
-| [Elliptic](https://elliptic.sh/) | The task platform that Ege uses. Ege builds this project. |
-| [The previous video](https://youtu.be/uJblcC4lKYw) | The ASD-STE100 episode by Ege. |
+| [Elliptic](https://elliptic.sh/) | The task platform that Vusal uses. Vusal builds this project. |
+| [The previous video](https://youtu.be/uJblcC4lKYw) | The ASD-STE100 episode by Vusal. |
 
 The previous episode link comes from the published Studio record. The kit makes no claim about views. This kit is not an official OpenAI, Anthropic, Obsidian, or ASD product.

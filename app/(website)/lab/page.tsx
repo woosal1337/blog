@@ -10,7 +10,7 @@ import { workMedia } from "@/lib/works-media";
 export const metadata = createPageMetadata({
 	title: "Lab",
 	description:
-		"Art, images, videos, designs, brand guides and research by ege (e/acc), with notes on how each piece was made.",
+		"Art, images, videos, designs, brand guides and research by vusal (e/acc), with notes on how each piece was made.",
 	path: "/lab",
 	image: pageCard("lab", "The newest works of the lab"),
 });

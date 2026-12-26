@@ -6,7 +6,7 @@ import { createPageMetadata, pageCard } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
 	title: "Shelf",
-	description: "Books on ege (e/acc)'s shelf.",
+	description: "Books on vusal (e/acc)'s shelf.",
 	socialDescription: "Books on my shelf.",
 	path: "/wall",
 	image: pageCard("shelf", "Books from the shelf"),

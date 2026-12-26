@@ -45,9 +45,9 @@ const bytes = await sha256Bytes(`pi-scribble-logo:${seed}`);
 
 Two details matter here.
 
-First, the prefix. Hashing `pi-scribble-logo:ege` instead of a bare `ege` is domain separation. If some other tool ever hashes the same names for a different purpose, its outputs will not collide with these marks. The generator also appends a variant suffix to the seed, `:variant:2`, which acts as a version knob. Bump the variant and every mark changes at once, without touching the algorithm.
+First, the prefix. Hashing `pi-scribble-logo:vusal` instead of a bare `vusal` is domain separation. If some other tool ever hashes the same names for a different purpose, its outputs will not collide with these marks. The generator also appends a variant suffix to the seed, `:variant:2`, which acts as a version knob. Bump the variant and every mark changes at once, without touching the algorithm.
 
-Second, the avalanche effect. SHA-256 guarantees that `ege` and `egee` produce hash bytes that share nothing. That is what makes near-identical names produce completely unrelated marks. A hand-rolled checksum would leak similarity between inputs. A cryptographic hash erases it.
+Second, the avalanche effect. SHA-256 guarantees that `vusal` and `vusall` produce hash bytes that share nothing. That is what makes near-identical names produce completely unrelated marks. A hand-rolled checksum would leak similarity between inputs. A cryptographic hash erases it.
 
 The result is 32 bytes. Those bytes never draw anything directly. They steer a walk.
 

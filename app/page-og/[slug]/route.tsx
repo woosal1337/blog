@@ -26,7 +26,7 @@ const PAGES: Record<string, () => Promise<Response>> = {
 	home: async () =>
 		shareCard({
 			site: "chele.bi",
-			title: "ege (e/acc)",
+			title: "vusal (e/acc)",
 			detail: "ai, research, art",
 			art: await fetchWorkMedia("chrome-spheres/cover"),
 		}),

@@ -14,7 +14,7 @@ import Image from "next/image";
 export const metadata = createPageMetadata({
 	title: "Setup",
 	description:
-		"The setup ege (e/acc) runs day to day: the AI coding agents, skills, and knowledge tools he works with, and the self-hosted infrastructure underneath them.",
+		"The setup vusal (e/acc) runs day to day: the AI coding agents, skills, and knowledge tools he works with, and the self-hosted infrastructure underneath them.",
 	socialDescription:
 		"The setup: the agents, skills, and knowledge tools I use every day, and the infrastructure underneath.",
 	path: "/setup",

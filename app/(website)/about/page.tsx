@@ -18,9 +18,9 @@ import {
 } from "@/lib/utils";
 
 export const metadata = createPageMetadata({
-	title: "About ege (e/acc) — AI Engineer and Open-Source Developer",
+	title: "About vusal (e/acc) — AI Engineer and Open-Source Developer",
 	description:
-		"Meet ege (e/acc), an AI engineer building generative-art systems, agent infrastructure, and open-source developer tools.",
+		"Meet vusal (e/acc), an AI engineer building generative-art systems, agent infrastructure, and open-source developer tools.",
 	socialDescription:
 		"AI engineer building generative-art systems, agent infrastructure, and open-source developer tools.",
 	path: "/about",
@@ -160,11 +160,11 @@ export default function AboutPage() {
 					<BackButton className="mb-8" />
 					<Reveal immediate>
 						<h1 className="mb-6 font-ui text-[clamp(26px,4vw,34px)] font-semibold leading-[1.12] tracking-tight text-ink">
-							About ege (e/acc)
+							About vusal (e/acc)
 						</h1>
 						<BioProse className="space-y-5 font-ui text-[16px] leading-[1.65]">
 							<p>
-								I&apos;m Ege. I work as an AI engineer where code meets large
+								I&apos;m Vusal. I work as an AI engineer where code meets large
 								scale generative art, and I contribute to open source on the
 								side. Before that I shipped{" "}
 								<BioTerm id="payments">blockchain payments</BioTerm>, built a{" "}
