@@ -181,7 +181,9 @@ export async function ContourSizes() {
 		strokeWidth: 0.5,
 	});
 	const cut = (svg: string) =>
-		svg.replace(/viewBox="[^"]+"/, 'viewBox="40 22.5 198 198"');
+		svg
+			.replace(/viewBox="[^"]+"/, 'viewBox="40 22.5 198 198"')
+			.replace(/ role="img" aria-label="[^"]*"/, "");
 	return (
 		<ul className="flex flex-wrap items-end justify-around gap-x-8 gap-y-8 px-6 py-10">
 			{[
