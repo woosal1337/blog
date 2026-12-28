@@ -1,5 +1,6 @@
 import { BioProse, BioTerm } from "@/components/blocks/bio-prose";
 import { BackButton } from "@/components/ds/back-button";
+import { IconImage } from "@/components/ds/icon-image";
 import { IconLink } from "@/components/ds/icon-link";
 import { Reveal } from "@/components/ds/reveal";
 import { SectionLabel } from "@/components/ds/section-label";
@@ -48,12 +49,8 @@ function RowIcon({
 	}
 	if (!src) return null;
 	return (
-		<img
+		<IconImage
 			src={src}
-			alt=""
-			width={16}
-			height={16}
-			loading="lazy"
 			className={cn("size-4 shrink-0 rounded-[3px]", className)}
 		/>
 	);

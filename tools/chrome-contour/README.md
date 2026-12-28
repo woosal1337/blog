@@ -97,3 +97,14 @@ Run `bun tools/chrome-contour/render-cursor.ts` to rebuild `chrome-cursor.webp`.
 Each row has 64 frames. The first row holds the arrow. The second holds the hand. Each frame measures 56 by 56 pixels. The browser draws it at half size. If you change a shape, check its tip against the offsets in `app/globals.css`.
 
 `render-cursor.ts` solves the Poisson equation inside each outline and keeps the edge at zero height. Two waves tilt the surface normals, so the reflections move while the tip stays in place. A bright rim surrounds the dark parts of the metal.
+
+## Studio icon
+
+Run `bun tools/chrome-contour/render-studio.ts /tmp/refikanadol.webp` to render the loop.
+Use `tools/site-media/push.ts` to publish it as `icons/refikanadol.webp`.
+
+The renderer uses the square from `render.py` and the same light map as the cursor.
+Two waves change the depth of the surface. The edges stay fixed.
+The loop has 120 frames at 25 frames per second.
+Each frame measures 48 by 48 pixels.
+The browser uses `icons/refikanadol.png` when the reader prefers less motion or the browser lacks WebP support.

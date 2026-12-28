@@ -1,5 +1,6 @@
 "use client";
 
+import { IconImage } from "@/components/ds/icon-image";
 import { BIO_TERMS, type BioLogo } from "@/data/bio";
 import { cn } from "@/lib/utils";
 import * as React from "react";
@@ -72,12 +73,9 @@ function Mark({
 						{logo.glyph ? (
 							<span className="text-[24px] leading-none">{logo.glyph}</span>
 						) : src ? (
-							<img
+							<IconImage
 								src={src}
-								alt=""
-								width={24}
-								height={24}
-								loading="lazy"
+								size={24}
 								className={cn(
 									"size-6 rounded-[6px]",
 									logo.mono && "brightness-0 invert",

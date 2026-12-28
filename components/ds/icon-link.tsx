@@ -1,3 +1,4 @@
+import { IconImage } from "@/components/ds/icon-image";
 import { outboundProps } from "@/lib/analytics";
 import { postIconSrc } from "@/lib/blog-utils";
 import { siteMedia } from "@/lib/site-media";
@@ -200,14 +201,7 @@ export function IconLink({
 	iconSrc,
 }: IconLinkProps) {
 	const icon = iconSrc ? (
-		<img
-			src={iconSrc}
-			alt=""
-			width={16}
-			height={16}
-			loading="lazy"
-			className={cn(ICON, "rounded-[3px]")}
-		/>
+		<IconImage src={iconSrc} className={cn(ICON, "rounded-[3px]")} />
 	) : (
 		<LinkLeadingIcon href={iconHref ?? href} />
 	);
