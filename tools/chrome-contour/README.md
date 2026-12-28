@@ -47,6 +47,7 @@ bun tools/chrome-contour/render.ts frame-the-person-slug
 | `contour-logo/contour-logo-chrome.png` (footer, 404) | `OUT.png 480 128 tools/chrome-contour/env.jpg contour-logo-white.svg` | oxipng |
 | `contour-logo/contour-logo-chrome-large.webp` (404 background) | `OUT.png 2048 128 tools/chrome-contour/env.jpg contour-logo-white.svg` | `cwebp -q 78 -alpha_q 90` |
 | `avatar.png` (JSON-LD) | `OUT.png 1024 256 tools/chrome-contour/env.jpg contour-logo-white.svg` | put on `#101010`, oxipng |
+| `icons/refikanadol.png` | `OUT.png 512 128 tools/chrome-contour/env.jpg` (chrome square without an SVG) | crop to the square, resize to 64 px with premultiplied alpha, oxipng |
 
 The flat SVG marks stay in use for small sizes and for all other places.
 

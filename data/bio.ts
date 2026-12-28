@@ -1,3 +1,5 @@
+import { siteMedia } from "@/lib/site-media";
+
 export type BioLogo = {
 	name: string;
 	href?: string;
@@ -43,5 +45,12 @@ export const BIO_TERMS: Record<string, BioLogo[]> = {
 		{ name: "Turkish", glyph: "🇹🇷" },
 		{ name: "Azerbaijani", glyph: "🇦🇿" },
 		{ name: "Russian", glyph: "🇷🇺" },
+	],
+	studio: [
+		{
+			name: "Refik Anadol Studio",
+			href: "https://refikanadolstudio.com/",
+			iconSrc: siteMedia("/icons/refikanadol.png"),
+		},
 	],
 };

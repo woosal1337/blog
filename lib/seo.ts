@@ -9,7 +9,7 @@ export const SITE_SOCIAL_TITLE = "vusal (e/acc) - ai, research, art";
 export const SITE_HANDLE = "@woosal1337";
 export const SITE_IMAGE = "/page-og/home?v=2";
 export const SITE_DESCRIPTION =
-	"vusal (e/acc) is an AI engineer building thoughtful tools where code meets large-scale generative art — with writing on agent-native development, open source, and applied AI.";
+	"vusal (e/acc) is an AI engineer at Refik Anadol Studio, building thoughtful tools where code meets large-scale generative art — with writing on agent-native development, open source, and applied AI.";
 
 export const PERSON_ID = `${SITE_URL}/about#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;

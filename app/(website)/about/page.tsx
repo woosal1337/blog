@@ -20,7 +20,7 @@ import {
 export const metadata = createPageMetadata({
 	title: "About vusal (e/acc) — AI Engineer and Open-Source Developer",
 	description:
-		"Meet vusal (e/acc), an AI engineer building generative-art systems, agent infrastructure, and open-source developer tools.",
+		"Meet vusal (e/acc), an AI engineer at Refik Anadol Studio building generative-art systems, agent infrastructure, and open-source developer tools.",
 	socialDescription:
 		"AI engineer building generative-art systems, agent infrastructure, and open-source developer tools.",
 	path: "/about",
@@ -164,7 +164,8 @@ export default function AboutPage() {
 						</h1>
 						<BioProse className="space-y-5 font-ui text-[16px] leading-[1.65]">
 							<p>
-								I&apos;m Vusal. I work as an AI engineer where code meets large
+								I&apos;m Vusal. I work as an AI engineer at a{" "}
+								<BioTerm id="studio">studio</BioTerm> where code meets large
 								scale generative art, and I contribute to open source on the
 								side. Before that I shipped{" "}
 								<BioTerm id="payments">blockchain payments</BioTerm>, built a{" "}
@@ -195,6 +196,11 @@ export default function AboutPage() {
 							<ResumeRow
 								key={`${job.company}-${job.period}`}
 								href={job.url}
+								iconSrc={
+									job.company === "Refik Anadol Studio"
+										? siteMedia("/icons/refikanadol.png")
+										: undefined
+								}
 								title={`${job.title} · ${job.company}`}
 								right={job.period}
 								subtitle={job.description}
