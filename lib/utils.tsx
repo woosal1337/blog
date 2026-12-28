@@ -169,6 +169,14 @@ export const allProjects: Array<{
 	date?: string;
 }> = [
 	{
+		name: "Matter",
+		desc: "A visual archive of wearable art, tech and special editions. Browse by brand or collection and see where I found each piece.",
+		href: "https://studio.chele.bi",
+		logo: "https://studio.chele.bi/mark.svg",
+		external: true,
+		date: "2026-12-28",
+	},
+	{
 		name: "ade",
 		desc: "One profile for the agent setup across 10 coding agents. It captures MCP servers, skills, instructions, settings and plugins, then plans each change and applies it with a backup.",
 		href: "https://ade.chele.bi",
