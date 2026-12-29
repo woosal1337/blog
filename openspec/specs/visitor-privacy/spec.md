@@ -1,10 +1,9 @@
-# Spec Delta
+# visitor-privacy Specification
 
 ## Purpose
+Let readers open posts and play videos without a visit tracker.
 
-Let readers use the site without a visit tracker.
-
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Read pages without visitor tracking
 

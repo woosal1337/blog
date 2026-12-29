@@ -1,7 +1,6 @@
 import { AnimatedContourLogo } from "@/components/ds/animated-contour-logo";
 import { NAV_ITEMS } from "@/components/ds/nav-items";
 import { Shell } from "@/components/ds/shell";
-import { outboundProps } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -75,7 +74,6 @@ export function SiteFooter() {
 												: undefined
 										}
 										className={quietLink}
-										{...outboundProps(item.href)}
 									>
 										{item.label}
 									</a>

@@ -43,7 +43,7 @@ node .agents/skills/verify/walk.mjs http://127.0.0.1:8791 ~/.cache/blog-verify
 
 Each flow prints `<name>: ok`. The first problem stops the script with an exit code of 1.
 The screenshots are in `~/.cache/blog-verify/shots/`. Look at them, because the script does not judge the look.
-The script blocks each request to another host. So a walk sends no visit to the site analytics, and some icons on the setup page stay empty. Only the media of the lab may load from its own host.
+The script blocks each request to another host. Thus some icons on the setup page stay empty. Only the media of the lab may load from its own host.
 
 ## Check a change
 
@@ -66,6 +66,12 @@ Do this on the same branch as the change.
 - A step that failed for a reason outside the change gets the fix here, so the next run does not lose the time again.
 
 ## Flows
+
+### visitor-privacy
+
+Open a post and a video.
+Check that the pages load no tracker.
+Check that the links send no click events.
 
 ### pages
 

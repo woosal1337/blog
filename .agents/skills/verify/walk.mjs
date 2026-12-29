@@ -25,6 +25,10 @@ await context.route(
 );
 const page = await context.newPage();
 const problems = [];
+page.on("request", (request) => {
+	if (new URL(request.url()).pathname === "/oa.js")
+		problems.push(`${page.url()} requests a visit tracker`);
+});
 page.on("pageerror", (error) => problems.push(`${page.url()} ${error}`));
 page.on("response", (response) => {
 	if (response.url().startsWith(site) && response.status() >= 400)
@@ -41,6 +45,17 @@ async function fetchPath(path, options) {
 }
 
 const flows = {
+	async "visitor-privacy"() {
+		for (const path of ["/blog/contour", "/videos/the-cure-for-ai-slop"]) {
+			assert.equal(await open(path), 200, path);
+			assert.equal(
+				await page.locator("[data-collector], [data-oa-event]").count(),
+				0,
+				path,
+			);
+		}
+	},
+
 	async pages() {
 		for (const path of [
 			"/",

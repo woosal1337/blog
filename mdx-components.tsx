@@ -21,7 +21,6 @@ import {
 import { Kbd, KbdGroup } from "@/components/ds/kbd";
 import { Tag } from "@/components/ds/tag";
 import { ArticleJsonLd } from "@/components/seo/json-ld";
-import { outboundProps } from "@/lib/analytics";
 import { getPostMeta } from "@/lib/blog";
 import { formatPostDate, slugify } from "@/lib/blog-utils";
 import { cn } from "@/lib/utils";
@@ -322,7 +321,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 						className={cn(
 							"group/link whitespace-nowrap text-ink underline decoration-line underline-offset-[3px] transition-colors duration-200 ease-house hover:decoration-ink-soft",
 						)}
-						{...outboundProps(href)}
 						{...props}
 					>
 						<LinkLeadingIcon href={href} />

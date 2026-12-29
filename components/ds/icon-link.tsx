@@ -1,5 +1,4 @@
 import { IconImage } from "@/components/ds/icon-image";
-import { outboundProps } from "@/lib/analytics";
 import { postIconSrc } from "@/lib/blog-utils";
 import { siteMedia } from "@/lib/site-media";
 import { cn } from "@/lib/utils";
@@ -226,7 +225,6 @@ export function IconLink({
 				target={href.startsWith("http") ? "_blank" : undefined}
 				rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
 				className={cls}
-				{...outboundProps(href)}
 			>
 				{inner}
 			</a>

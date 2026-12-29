@@ -13,7 +13,7 @@
 		"lint": "next lint",
 		"typecheck": "next typegen && tsc --noEmit",
 		"test:privacy": "bun tests/acceptance/visitor-privacy.test.tsx",
-		"test": "bun tools/check-pointer-lean.ts && bun tools/chrome-contour/check-cursor.ts && bun tools/chrome-contour/check-live.ts"
+		"test": "bun tools/check-pointer-lean.ts && bun tools/chrome-contour/check-cursor.ts && bun tools/chrome-contour/check-live.ts && bun run test:privacy"
 	},
 	"dependencies": {
 		"@mdx-js/loader": "^3.0.1",

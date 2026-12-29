@@ -27,7 +27,7 @@ The package manager is Bun. The runtime needs Node 20 or later, and the checks n
 
 ## Architecture
 
-- `app/layout.tsx` is the root layout. It wraps the app in the providers and loads the site analytics from `lib/analytics.ts`.
+- `app/layout.tsx` is the root layout. It wraps the app in the providers.
 - `app/(website)/` is the main route group: home, about, blog, lab, projects, setup, stamps, videos, and wall. Its layout sets the site metadata.
 - `app/(website)/videos/` holds the YouTube episodes. Each episode is `(episode)/<slug>/page.mdx` with an exported `meta`: the video ID, the chapters, the sources, and the kit. `lib/videos.ts` finds the episodes as `lib/blog.ts` finds the posts. `[slug]/kit/[...file]` renders the files of `videos/<dir>/` as pages at build time, through `next-mdx-remote`. Keep `videos/` as the single source of the kits.
 - `app/(website)/lab/` holds art, images, designs, brand guides, and research. Each work is `(work)/<slug>/page.mdx` with an exported `meta`. `lib/works.ts` finds the works. The media is in Cloudflare R2, not in Git. Read `tools/works/README.md` before you add a work.
