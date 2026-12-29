@@ -171,8 +171,8 @@ export const allProjects: Array<{
 	{
 		name: "Matter",
 		desc: "A visual archive of wearable art, tech and special editions. Browse by brand or collection and see where I found each piece.",
-		href: "https://studio.chele.bi",
-		logo: "https://studio.chele.bi/mark.svg",
+		href: "https://matter.chele.bi",
+		logo: "https://matter.chele.bi/mark.svg",
 		external: true,
 		date: "2026-12-28",
 	},
